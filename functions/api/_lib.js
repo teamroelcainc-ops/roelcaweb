@@ -21,3 +21,10 @@ export async function sendMail(env, { to, subject, html, replyTo, attachments })
 }
 
 export const isEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(v || ''));
+
+// Firma HMAC-SHA256 (hex) para enlaces de aprobación y de valoración
+export async function sign(key, msg) {
+  const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(key), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const b = new Uint8Array(await crypto.subtle.sign('HMAC', k, new TextEncoder().encode(msg)));
+  return [...b].map((x) => x.toString(16).padStart(2, '0')).join('').slice(0, 32);
+}

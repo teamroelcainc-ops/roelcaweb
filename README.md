@@ -15,7 +15,12 @@ functions/api/
   cotizacion.js       POST: manda la cotización a Roelca y la confirmación al cliente
   empleo.js           POST: manda la solicitud de empleo con el currículum a RH
   datos.js            GET: clima de Nuevo Laredo, tipo de cambio DOF y tiempos de espera de carga
-  _lib.js             utilidades (correo, folios)
+  constancia.js       POST: solicitud de constancia laboral o comercial → RH / administración
+  buzon.js            POST: queja, sugerencia o felicitación → Gerencia
+  valoracion.js       POST: estrellas y comentario de un embarque → Gerencia (con enlaces Aprobar / No publicar)
+  aprobar.js          GET: enlace del correo de Gerencia para publicar o descartar un comentario
+  resenas.js          GET: comentarios aprobados que se muestran en "Opiniones"
+  _lib.js             utilidades (correo, folios, firmas)
 simulador/index.html  simulador con datos de ejemplo (fuente de la página)
 build.py              genera public/index.html a partir del simulador: python3 build.py
 ```
@@ -40,8 +45,16 @@ El código vive en `teamroelcainc-ops/roelcaweb`. Para cambiar la página se edi
 | `MAIL_COTIZACIONES` | correos que reciben cotizaciones, separados por coma |
 | `MAIL_RH` | correos que reciben solicitudes de empleo y de constancias laborales |
 | `MAIL_ADMIN` | correos que reciben solicitudes de constancias comerciales (si falta, se usa `MAIL_RH`) |
+| `MAIL_GERENCIA` | correos que reciben el buzón y las valoraciones |
+| `APPROVE_KEY` | texto secreto largo para firmar los enlaces de Aprobar / No publicar |
+| `RATE_KEY` | opcional: si se define, el enlace de valoración debe traer `t` firmado (lo genera RoelcApp) |
 | `BANXICO_TOKEN` | token gratuito de https://www.banxico.org.mx/SieAPIRest/ (tipo de cambio DOF, serie SF60653) |
 | `ROELCAPP_WEBHOOK`, `ROELCAPP_KEY` | opcional, Fase 2: para registrar cotizaciones en RoelcApp |
+
+Crear un espacio **KV** llamado `roelca-resenas` y ligarlo al proyecto con el nombre `RESENAS` (Settings → Functions → KV namespace bindings). Ahí se guardan las valoraciones pendientes y aprobadas. La sección "Opiniones" no aparece hasta que haya al menos un comentario aprobado.
+
+Enlace de valoración que se manda al cliente al cerrar el embarque (WhatsApp o correo):
+`https://www.roelca.com/#valorar?ref=LO-100871&emp=Nombre%20de%20la%20empresa`
 
 4. Probar con la dirección `*.pages.dev` que da Cloudflare antes de cambiar el dominio.
 

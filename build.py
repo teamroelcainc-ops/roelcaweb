@@ -98,6 +98,13 @@ const answer=q=>""")
 X(r"const answer=q=>\{window\._q=q;const t=q\.toLowerCase\(\);const h=KB\.find\(e=>e\[0\]\.some\(w=>t\.includes\(w\)\)\);return h\?\(typeof h\[1\]==='function'\?h\[1\]\(\):h\[1\]\):",
   "const answer=q=>{window._q=q;const t=q.toLowerCase();const h=KB.find(e=>e[0].some(w=>t.includes(w)));return h?(typeof h[1]==='function'?h[1]():h[1]):")
 R("const sendVerif=d=>{};", "const sendVerif=d=>{fetch(API+'/constancia',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).catch(()=>{})};")
+# buzón y valoraciones: correo a Gerencia; opiniones solo las aprobadas (/api/resenas)
+post = lambda path: "d=>{fetch(API+'/%s',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).catch(()=>{})}" % path
+R("const sendBuzon=d=>{};", "const sendBuzon=" + post('buzon') + ";")
+R("const sendRate=d=>{};", "const sendRate=" + post('valoracion') + ";")
+R("const SIM=true;", "const SIM=false;")
+X(r"const RVS=\[ //[^\n]*\n.*?\];\n", "const RVS=[];\n")
+R("drawRvs();\n", "drawRvs();\nfetch(API+'/resenas').then(r=>r.ok?r.json():[]).then(a=>{a.forEach(x=>RVS.push({n:x.n,c:x.c,a:x.firma,f:new Date(x.fecha+'T12:00').toLocaleDateString(lang==='en'?'en-US':'es-MX',{month:'long',year:'numeric'})}));drawRvs()}).catch(()=>{});\n")
 X(r"const REFDB=\{.*?\};", "const REFDB={lab:[],com:[]}; // Fase 2: se consulta en RoelcApp")
 
 # ---------- 5. real submissions ----------
