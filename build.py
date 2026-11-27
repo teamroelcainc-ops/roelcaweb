@@ -100,7 +100,7 @@ X(r"const answer=q=>\{window\._q=q;const t=q\.toLowerCase\(\);const h=KB\.find\(
 R("const sendVerif=d=>{};", "const sendVerif=d=>{fetch(API+'/constancia',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).catch(()=>{})};")
 # buzón y valoraciones: correo a Gerencia; opiniones solo las aprobadas (/api/resenas)
 post = lambda path: "d=>{fetch(API+'/%s',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).catch(()=>{})}" % path
-R("const sendBuzon=d=>{};", "const sendBuzon=" + post('buzon') + ";")
+R("const sendBuzon=d=>{};", "const sendBuzon=fd=>{fetch(API+'/buzon',{method:'POST',body:fd}).catch(()=>{})};")
 R("const sendRate=d=>{};", "const sendRate=" + post('valoracion') + ";")
 R("const SIM=true;", "const SIM=false;")
 X(r"const RVS=\[ //[^\n]*\n.*?\];\n", "const RVS=[];\n")
