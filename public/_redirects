@@ -1,0 +1,11 @@
+# Ligas del WordPress anterior -> secciones nuevas (para no perder posicionamiento en Google)
+/historia/aviso-de-privacidad/  /#privacidad  301
+/historia/aviso-de-privacidad   /#privacidad  301
+/historia/*                     /#nosotros    301
+/historia                       /#nosotros    301
+/servicios/*                    /#servicio    301
+/servicios                      /#servicio    301
+/contacto/*                     /#contacto    301
+/contacto                       /#contacto    301
+/wp-login.php                   /             301
+/wp-admin/*                     /             301
