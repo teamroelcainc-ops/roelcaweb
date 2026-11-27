@@ -97,7 +97,7 @@ if(!FEATURES.alta){const e=KB.find(k=>k[0][0]==='alta');if(e)e[1]=()=>tt('Para d
 const answer=q=>""")
 X(r"const answer=q=>\{window\._q=q;const t=q\.toLowerCase\(\);const h=KB\.find\(e=>e\[0\]\.some\(w=>t\.includes\(w\)\)\);return h\?\(typeof h\[1\]==='function'\?h\[1\]\(\):h\[1\]\):",
   "const answer=q=>{window._q=q;const t=q.toLowerCase();const h=KB.find(e=>e[0].some(w=>t.includes(w)));return h?(typeof h[1]==='function'?h[1]():h[1]):")
-R("if(!flow){if(/referenc/.test(t)){flow={s:'type'};", "if(!flow){if(/referenc/.test(t)&&!FEATURES.referencias)return [RH()];if(/referenc/.test(t)){flow={s:'type'};")
+R("if(!flow){if(/referenc|recomend|recommend/.test(t)){flow={s:'type'};", "if(!flow){if(/referenc|recomend|recommend/.test(t)&&!FEATURES.referencias)return [RH()];if(/referenc|recomend|recommend/.test(t)){flow={s:'type'};")
 R("(En el simulador prueba con Juan Pérez López, operador, o con Transportes del Norte, proveedor.)", "")
 R("(In the simulator try Juan Pérez López, driver, or Transportes del Norte, supplier.)", "")
 X(r"const REFDB=\{.*?\};", "const REFDB={lab:[],com:[]}; // Fase 2: se consulta en RoelcApp")
