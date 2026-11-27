@@ -65,7 +65,7 @@ R('.logo{', '''.screen{min-height:calc(100svh - 106px);display:flex;flex-directi
 .logo{''', 1)
 
 # ---------- 4. features not live yet (phase 2): portal, alta, references ----------
-FEAT = "const FEATURES={portal:false,alta:false,referencias:false}; // Fase 2: se activan al conectar RoelcApp\nconst API='/api';\n"
+FEAT = "const FEATURES={portal:false,alta:false}; // Fase 2: se activan al conectar RoelcApp\nconst API='/api';\n"
 R("const $=s=>document.querySelector(s)", FEAT + "const $=s=>document.querySelector(s)")
 hide_js = r"""
 /* Producción: módulos de Fase 2 ocultos, datos en vivo, pantallas */
@@ -97,9 +97,7 @@ if(!FEATURES.alta){const e=KB.find(k=>k[0][0]==='alta');if(e)e[1]=()=>tt('Para d
 const answer=q=>""")
 X(r"const answer=q=>\{window\._q=q;const t=q\.toLowerCase\(\);const h=KB\.find\(e=>e\[0\]\.some\(w=>t\.includes\(w\)\)\);return h\?\(typeof h\[1\]==='function'\?h\[1\]\(\):h\[1\]\):",
   "const answer=q=>{window._q=q;const t=q.toLowerCase();const h=KB.find(e=>e[0].some(w=>t.includes(w)));return h?(typeof h[1]==='function'?h[1]():h[1]):")
-R("if(!flow){if(/referenc|recomend|recommend/.test(t)){flow={s:'type'};", "if(!flow){if(/referenc|recomend|recommend/.test(t)&&!FEATURES.referencias)return [RH()];if(/referenc|recomend|recommend/.test(t)){flow={s:'type'};")
-R("(En el simulador prueba con Juan Pérez López, operador, o con Transportes del Norte, proveedor.)", "")
-R("(In the simulator try Juan Pérez López, driver, or Transportes del Norte, supplier.)", "")
+R("const sendVerif=d=>{};", "const sendVerif=d=>{fetch(API+'/constancia',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).catch(()=>{})};")
 X(r"const REFDB=\{.*?\};", "const REFDB={lab:[],com:[]}; // Fase 2: se consulta en RoelcApp")
 
 # ---------- 5. real submissions ----------

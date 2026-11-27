@@ -38,7 +38,8 @@ El código vive en `teamroelcainc-ops/roelcaweb`. Para cambiar la página se edi
 | `RESEND_API_KEY` | la llave de Resend |
 | `MAIL_FROM` | `Roelca <cotizaciones@roelca.com>` |
 | `MAIL_COTIZACIONES` | correos que reciben cotizaciones, separados por coma |
-| `MAIL_RH` | correos que reciben solicitudes de empleo |
+| `MAIL_RH` | correos que reciben solicitudes de empleo y de constancias laborales |
+| `MAIL_ADMIN` | correos que reciben solicitudes de constancias comerciales (si falta, se usa `MAIL_RH`) |
 | `BANXICO_TOKEN` | token gratuito de https://www.banxico.org.mx/SieAPIRest/ (tipo de cambio DOF, serie SF60653) |
 | `ROELCAPP_WEBHOOK`, `ROELCAPP_KEY` | opcional, Fase 2: para registrar cotizaciones en RoelcApp |
 
