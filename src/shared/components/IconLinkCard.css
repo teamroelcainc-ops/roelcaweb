@@ -1,0 +1,70 @@
+.icon-link-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-surface-border);
+  border-radius: 20px;
+  color: var(--color-text);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 28px;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s,
+    transform 0.2s;
+}
+
+.icon-link-card:hover {
+  border-color: var(--color-accent);
+  box-shadow: 0 12px 28px rgb(11 18 32 / 8%);
+  transform: translateY(-4px);
+}
+
+.icon-link-card--button {
+  position: relative;
+}
+
+.icon-link-card--button:focus-within {
+  border-color: var(--color-accent);
+}
+
+.icon-link-card__action {
+  color: var(--color-accent-text);
+  font-weight: 600;
+}
+
+.icon-link-card__action--button {
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  padding: 0;
+  text-align: left;
+}
+
+.icon-link-card__action--button::after {
+  border-radius: 20px;
+  content: '';
+  inset: 0;
+  position: absolute;
+}
+
+.icon-link-card__description {
+  color: var(--color-text-muted);
+  flex: 1;
+  margin: 0;
+}
+
+.icon-link-card__icon {
+  background: var(--color-navy);
+  border-radius: 12px;
+  color: var(--color-accent);
+  display: grid;
+  height: 46px;
+  place-items: center;
+  width: 46px;
+}
+
+.icon-link-card__title {
+  font-size: 24px;
+}

@@ -1,0 +1,31 @@
+// Direcciones y secciones del sitio. Nunca se escriben a mano en los componentes.
+
+/** Entrada a RoelcApp. `?entrar=1` le dice a la app que la persona viene de la web. */
+export const APP_SIGN_IN_URL = 'https://app.roelca.com/?entrar=1';
+
+export const WHATSAPP_NUMBER = '528671964690';
+
+/** Funciones de Cloudflare Pages (carpeta functions/api). */
+export const API_ROUTES = {
+  certificate: '/api/constancia',
+  feedback: '/api/buzon',
+  jobApplication: '/api/empleo',
+  liveData: '/api/datos',
+  quote: '/api/cotizacion',
+  reviews: '/api/resenas',
+} as const;
+
+export const SECTION_IDS = {
+  home: 'inicio',
+  about: 'nosotros',
+  services: 'servicio',
+  security: 'seguridad',
+  solutions: 'soluciones',
+  portal: 'portal',
+  reviews: 'opiniones',
+  faq: 'faq',
+  contact: 'contacto',
+  jobs: 'empleo',
+} as const;
+
+export type SectionId = (typeof SECTION_IDS)[keyof typeof SECTION_IDS];

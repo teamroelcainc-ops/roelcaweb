@@ -1,0 +1,41 @@
+.pill-group {
+  border: 0;
+  margin: 0 0 14px;
+  min-width: 0;
+  padding: 0;
+}
+
+.pill-group__label {
+  color: var(--color-text-on-dark-body);
+  font-size: 14px;
+  margin-bottom: 8px;
+  padding: 0;
+}
+
+.pill-group__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pill-group__pill {
+  background: transparent;
+  border: 1px solid var(--color-border-control);
+  border-radius: 999px;
+  color: var(--color-text-on-dark-soft);
+  cursor: pointer;
+  font-size: 14px;
+  min-height: 44px;
+  padding: 10px 16px;
+}
+
+.pill-group__pill:hover {
+  border-color: var(--color-accent);
+}
+
+.pill-group__pill--selected {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-navy);
+  font-weight: 600;
+}

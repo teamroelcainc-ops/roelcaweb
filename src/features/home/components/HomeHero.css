@@ -1,0 +1,49 @@
+.home-hero {
+  background: var(--color-navy);
+  color: var(--color-white);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  /* Alto de la pantalla menos el encabezado fijo. */
+  min-height: calc(100svh - 106px);
+}
+
+.home-hero__grid {
+  align-items: center;
+  display: grid;
+  gap: 48px;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  padding-bottom: 72px;
+  padding-top: 72px;
+  width: 100%;
+}
+
+.home-hero__title {
+  font-size: clamp(38px, 5.4vw, 64px);
+  margin: 18px 0;
+}
+
+.home-hero__tagline {
+  color: var(--color-accent);
+  font: 600 clamp(18px, 2.2vw, 24px) var(--font-heading);
+  letter-spacing: 0.5px;
+  margin: 0 0 8px;
+}
+
+.home-hero__established {
+  color: var(--color-text-on-dark-muted);
+  font-size: 13px;
+  letter-spacing: 3px;
+  margin: 0 0 30px;
+  text-transform: uppercase;
+}
+
+.home-hero__quote {
+  min-width: 200px;
+}
+
+@media (max-width: 860px) {
+  .home-hero__grid {
+    grid-template-columns: 1fr;
+  }
+}

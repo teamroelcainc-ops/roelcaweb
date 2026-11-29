@@ -65,11 +65,14 @@ R('.logo{', '''.screen{min-height:calc(100svh - 106px);display:flex;flex-directi
 .logo{''', 1)
 
 # ---------- 4. features not live yet (phase 2): portal, alta, references ----------
-FEAT = "const FEATURES={portal:false,alta:false}; // Fase 2: se activan al conectar RoelcApp\nconst API='/api';\n"
+# "Iniciar sesión" del encabezado entra a RoelcApp (la parte privada). ?entrar=1 le dice a la app que la
+# persona viene de la web: sin eso, la app regresa a la web a quien llega sin sesión.
+APP_URL = 'https://app.roelca.com/?entrar=1'
+FEAT = "const FEATURES={portal:false,alta:false}; // Fase 2: se activan al conectar RoelcApp\nconst API='/api';\nconst APP_URL='" + APP_URL + "';\n"
 R("const $=s=>document.querySelector(s)", FEAT + "const $=s=>document.querySelector(s)")
 hide_js = r"""
 /* Producción: módulos de Fase 2 ocultos, datos en vivo, pantallas */
-if(!FEATURES.portal){$$('.hlogin,[data-login]').forEach(e=>e.remove())}
+if(!FEATURES.portal){$$('[data-login]').forEach(e=>e.remove());$$('.hlogin').forEach(e0=>{const e=e0.cloneNode(true);e0.replaceWith(e);e.removeAttribute('data-tab');e.removeAttribute('data-mode');e.href=APP_URL})}
 const waTo=(es,en)=>'https://wa.me/528671964690?text='+encodeURIComponent(tt(es,en));
 const waLink=(el0,es,en)=>{const el=el0.cloneNode(true);el0.replaceWith(el);el.removeAttribute('data-tab');el.removeAttribute('data-mode');el.setAttribute('target','_blank');el.setAttribute('rel','noopener');el.href=waTo(es,en);el.addEventListener('click',()=>{el.href=waTo(es,en)})};
 if(!FEATURES.portal){$$('.tab[data-t="mirror"]').forEach(e=>e.remove());$$('a[data-tab="mirror"]').forEach(a=>waLink(a,'Hola Roelca, quiero consultar mi embarque. Referencia: ','Hi Roelca, I would like to check my shipment. Reference: '));

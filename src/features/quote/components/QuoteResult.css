@@ -1,0 +1,28 @@
+.quote-result {
+  background: var(--color-navy);
+  border-radius: 14px;
+  margin-top: 16px;
+  padding: 18px;
+}
+
+.quote-result__hint {
+  color: var(--color-text-on-dark-muted);
+  font-size: 13px;
+  margin: 10px 0 0;
+}
+
+.quote-result__title {
+  color: var(--color-success);
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.quote-result--failed .quote-result__title {
+  color: var(--color-accent);
+}
+
+.quote-result__whatsapp {
+  margin-top: 12px;
+}

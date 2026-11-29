@@ -1,0 +1,25 @@
+.service-configurator__add {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  width: 100%;
+}
+
+.service-configurator__legend {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.service-configurator__summary {
+  background: var(--color-navy);
+  border-radius: 14px;
+  margin: 4px 0 16px;
+  padding: 18px;
+}
+
+.service-configurator__summary-label {
+  color: var(--color-text-on-dark-muted);
+  font-size: 13px;
+  margin: 0 0 4px;
+}

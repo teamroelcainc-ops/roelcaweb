@@ -1,0 +1,18 @@
+{
+  // Sitio público de Roelca en Cloudflare Workers: la página estática de dist/ y un servidor mínimo
+  // (worker/index.js) para /api/* (correos de los formularios, clima, tipo de cambio, opiniones).
+  "name": "roelcaweb",
+  "compatibility_date": "2026-07-29",
+  "main": "worker/index.js",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    // Solo /api/* pasa por el servidor; la página se entrega directo, sin costo de ejecución.
+    "run_worker_first": ["/api/*"],
+  },
+
+  // Opiniones de clientes: crear el espacio KV «roelca-resenas», pegar aquí su id y quitar los «//».
+  // Sin esto el sitio funciona igual; solo no aparece la sección Opiniones.
+  // ,"kv_namespaces": [{ "binding": "RESENAS", "id": "PEGAR_ID_DEL_KV" }]
+}

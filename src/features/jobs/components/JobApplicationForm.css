@@ -1,0 +1,122 @@
+.job-application {
+  background: var(--color-navy);
+  border: 1px solid var(--color-border-dark);
+  border-radius: 20px;
+  color: var(--color-white);
+  margin-top: 22px;
+  padding: clamp(18px, 3vw, 30px);
+}
+
+.job-application__document {
+  cursor: pointer;
+  display: inline-flex;
+}
+
+/* La casilla sigue ahí para teclado y lectores de pantalla; lo que se ve es la etiqueta redonda. */
+.job-application__document input {
+  height: 1px;
+  opacity: 0;
+  position: absolute;
+  width: 1px;
+}
+
+.job-application__document span {
+  border: 1px solid var(--color-border-control);
+  border-radius: 999px;
+  color: var(--color-text-on-dark-soft);
+  font-size: 14px;
+  min-height: 44px;
+  padding: 10px 16px;
+}
+
+.job-application__document input:checked + span {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-navy);
+  font-weight: 600;
+}
+
+.job-application__document input:focus-visible + span {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.job-application__documents {
+  border: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 14px;
+  min-width: 0;
+  padding: 0;
+}
+
+.job-application__documents legend {
+  color: var(--color-text-on-dark-body);
+  font-size: 14px;
+  margin-bottom: 8px;
+  padding: 0;
+}
+
+.job-application__fields {
+  border: 0;
+  margin: 0;
+  min-width: 0;
+  padding: 0;
+}
+
+.job-application__heading {
+  font-size: 24px;
+  margin-bottom: 6px;
+}
+
+.job-application__hint {
+  color: var(--color-text-on-dark-muted);
+  font-size: 13px;
+  margin: 0 0 16px;
+}
+
+.job-application__privacy {
+  align-items: flex-start;
+  color: var(--color-text-on-dark-body);
+  display: flex;
+  font-size: 14px;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.job-application__privacy input {
+  flex: none;
+  height: 20px;
+  margin-top: 1px;
+  width: 20px;
+}
+
+.job-application__read-privacy {
+  display: block;
+  font-size: 14px;
+  margin: 0 0 6px 30px;
+}
+
+.job-application__result {
+  background: var(--color-navy-raised);
+  border-radius: 14px;
+  margin: 16px 0 0;
+  padding: 18px;
+}
+
+.job-application__result .job-application__hint {
+  margin: 10px 0 0;
+}
+
+.job-application__result-title {
+  color: var(--color-success);
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.job-application__submit {
+  margin-top: 10px;
+  width: 100%;
+}

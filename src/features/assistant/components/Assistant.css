@@ -1,0 +1,63 @@
+.assistant__bubble {
+  animation: assistant-bubble-in 0.6s ease 1.2s both;
+  background: var(--color-surface);
+  border: 1px solid var(--color-surface-border);
+  border-radius: 14px 14px 4px;
+  bottom: 70px;
+  box-shadow: 0 6px 18px rgb(0 0 0 / 18%);
+  color: var(--color-navy);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 8px 12px;
+  position: fixed;
+  right: 100px;
+  white-space: nowrap;
+  z-index: 30;
+}
+
+.assistant__launcher {
+  background: none;
+  border: 0;
+  bottom: 10px;
+  cursor: pointer;
+  filter: drop-shadow(0 6px 10px rgb(0 0 0 / 35%));
+  height: 100px;
+  padding: 0;
+  position: fixed;
+  right: 10px;
+  width: 92px;
+  z-index: 30;
+}
+
+.assistant__mascot {
+  animation: assistant-mascot-bob 2.8s ease-in-out infinite;
+  display: block;
+  height: 100%;
+  object-fit: contain;
+  width: 100%;
+}
+
+@keyframes assistant-bubble-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* También lo usa el personaje de la bienvenida del chat. */
+@keyframes assistant-mascot-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-4%);
+  }
+}

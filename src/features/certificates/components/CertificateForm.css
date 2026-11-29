@@ -1,0 +1,45 @@
+.certificate-form {
+  margin-top: 14px;
+}
+
+.certificate-form__failed {
+  color: var(--color-error-on-light);
+  margin: 10px 0 0;
+}
+
+.certificate-form__failed:empty {
+  display: none;
+}
+
+.certificate-form__group {
+  border: 0;
+  margin: 0;
+  min-width: 0;
+  padding: 0;
+}
+
+.certificate-form__hint {
+  color: var(--color-text-muted);
+  font-size: 13px;
+  margin: 0 0 12px;
+}
+
+.certificate-form__relationship {
+  margin-bottom: 14px;
+}
+
+.certificate-form__relationship .field__error {
+  color: var(--color-error-on-light);
+  display: block;
+  margin-top: -8px;
+}
+
+.certificate-form__sent {
+  font-size: 17px;
+  line-height: 1.5;
+  margin: 18px 0 4px;
+}
+
+.certificate-form__submit {
+  width: 100%;
+}

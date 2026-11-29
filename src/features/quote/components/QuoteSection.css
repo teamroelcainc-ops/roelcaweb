@@ -1,0 +1,85 @@
+.quote {
+  background: var(--color-navy);
+  color: var(--color-white);
+}
+
+.quote__card {
+  background: var(--color-navy-raised);
+  border: 1px solid var(--color-border-dark);
+  border-radius: 20px;
+  padding: clamp(18px, 3vw, 30px);
+}
+
+.quote__heading {
+  font-size: 24px;
+  margin-bottom: 6px;
+}
+
+.quote__hint {
+  color: var(--color-text-on-dark-muted);
+  font-size: 13px;
+  margin: 0 0 16px;
+}
+
+.quote__list {
+  background: var(--color-navy);
+  border-radius: 14px;
+  margin-top: 16px;
+  padding: 18px 18px 2px;
+}
+
+.quote__list-title {
+  color: var(--color-text-on-dark-body);
+  font-size: 14px;
+  margin: 0 0 4px;
+}
+
+.quote__remove {
+  background: none;
+  border: 1px solid var(--color-border-control);
+  border-radius: 8px;
+  color: var(--color-text-on-dark-soft);
+  cursor: pointer;
+  flex: none;
+  height: 36px;
+  width: 36px;
+}
+
+.quote__remove:hover {
+  border-color: var(--color-accent);
+  color: var(--color-white);
+}
+
+.quote__service {
+  align-items: flex-start;
+  border-bottom: 1px solid var(--color-border-dark);
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  padding: 10px 0;
+}
+
+.quote__service b {
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.quote__service-detail {
+  color: var(--color-text-on-dark-muted);
+  display: block;
+  margin-top: 4px;
+  white-space: pre-line;
+}
+
+.quote__services {
+  list-style: none;
+  margin: 0 0 10px;
+  padding: 0;
+}
+
+.quote__status {
+  color: var(--color-success);
+  font-size: 14px;
+  margin: 12px 0 0;
+  min-height: 1.5em;
+}

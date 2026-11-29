@@ -1,0 +1,52 @@
+.location-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-surface-border);
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px;
+}
+
+.location-card__description {
+  color: var(--color-text-muted);
+  flex: 1;
+  font-size: 15px;
+  margin: 0;
+}
+
+.location-card__icon {
+  color: var(--color-accent-text);
+}
+
+.location-card__link {
+  align-items: center;
+  border: 1px solid var(--color-control-border-light);
+  border-radius: 10px;
+  color: var(--color-text);
+  display: inline-flex;
+  font-size: 14px;
+  font-weight: 600;
+  min-height: 44px;
+  padding: 10px 14px;
+}
+
+.location-card__link:hover {
+  border-color: var(--color-navy);
+}
+
+.location-card__link--primary {
+  background: var(--color-navy);
+  border-color: var(--color-navy);
+  color: var(--color-white);
+}
+
+.location-card__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.location-card__title {
+  font-size: 21px;
+}

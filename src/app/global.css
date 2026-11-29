@@ -1,0 +1,247 @@
+/* Variables y estilos base del sitio. Los valores vienen de la página actual (la versión anterior del sitio). */
+:root {
+  color-scheme: light;
+
+  --color-accent: #f5a524;
+  --color-accent-text: #9a6200;
+  --color-background: #f4f5f7;
+  --color-border-control: #3a4a68;
+  --color-border-dark: #1e2a40;
+  --color-border-dark-strong: #2c3a57;
+  --color-brand-blue: #29abe2;
+  --color-brand-orange: #f7941d;
+  --color-control-border-light: #cbd2df;
+  --color-error: #ff9b9b;
+  --color-error-on-light: #b3261e;
+  --color-navy: #0b1220;
+  --color-navy-bubble: #1a2640;
+  --color-navy-deep: #070c16;
+  --color-navy-raised: #111a2c;
+  --color-notice-background: #fff4dc;
+  --color-notice-text: #5a3b00;
+  --color-star-empty: #d5dae3;
+  --color-success: #9fe3b8;
+  --color-surface: #fff;
+  --color-surface-border: #e2e6ee;
+  --color-surface-muted: #e9ecf2;
+  --color-text: #0b1220;
+  --color-text-muted: #4a5672;
+  --color-text-on-dark-body: #b7c2d6;
+  --color-text-on-dark-faint: #6f7e9c;
+  --color-text-on-dark-muted: #8e9bb5;
+  --color-text-on-dark-soft: #c9d2e3;
+  --color-whatsapp: #25d366;
+  --color-white: #fff;
+
+  --font-body: Inter, system-ui, sans-serif;
+  --font-heading: 'Space Grotesk', sans-serif;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+
+  --width-content: 1240px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 112px;
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-text);
+  font: 16px/1.55 var(--font-body);
+  margin: 0;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  line-height: 1.08;
+  margin: 0;
+  text-wrap: balance;
+}
+
+a {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Sección de la página: aire arriba y abajo. */
+.band {
+  padding-bottom: clamp(48px, 7vw, 96px);
+  padding-top: clamp(48px, 7vw, 96px);
+}
+
+.button {
+  align-items: center;
+  background: var(--color-accent);
+  border: 0;
+  border-radius: 12px;
+  color: var(--color-navy);
+  cursor: pointer;
+  display: inline-flex;
+  font-weight: 600;
+  gap: var(--space-2);
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 22px;
+}
+
+.button--ghost {
+  background: transparent;
+  border: 1px solid var(--color-border-control);
+  color: var(--color-white);
+}
+
+.button--whatsapp {
+  background: var(--color-whatsapp);
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.eyebrow {
+  color: var(--color-accent-text);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  margin: 0;
+}
+
+.eyebrow--on-dark {
+  color: var(--color-accent);
+}
+
+/* Campos de formulario sobre fondo oscuro (cotizador, contacto…). */
+.field {
+  color: var(--color-text-on-dark-body);
+  display: flex;
+  flex: 1 1 200px;
+  flex-direction: column;
+  font-size: 14px;
+  gap: 7px;
+  margin-bottom: 14px;
+}
+
+.field input,
+.field select,
+.field textarea {
+  background: var(--color-navy);
+  border: 1px solid var(--color-border-dark-strong);
+  border-radius: 10px;
+  color: var(--color-white);
+  font-size: 16px;
+  min-height: 48px;
+  padding: 13px;
+}
+
+.field textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.field [aria-invalid='true'] {
+  border-color: var(--color-error);
+}
+
+.field__error {
+  color: var(--color-error);
+  font-size: 13px;
+}
+
+/* Los mismos campos sobre fondo claro (ventanas). */
+.field--on-light {
+  color: var(--color-text-muted);
+}
+
+.field--on-light input,
+.field--on-light select,
+.field--on-light textarea {
+  background: var(--color-surface);
+  border-color: var(--color-control-border-light);
+  color: var(--color-text);
+}
+
+.field--on-light [aria-invalid='true'] {
+  border-color: var(--color-error-on-light);
+}
+
+.field--on-light .field__error {
+  color: var(--color-error-on-light);
+}
+
+.form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 12px;
+}
+
+/* Un botón que se ve como enlace: para acciones (abrir una ventana) que van entre enlaces. */
+.link-button {
+  background: none;
+  border: 0;
+  color: var(--color-accent);
+  cursor: pointer;
+  padding: 0;
+}
+
+.section-lead {
+  color: var(--color-text-muted);
+  font-size: 19px;
+  margin: 0 0 28px;
+  max-width: 640px;
+}
+
+.section-title {
+  font-size: clamp(30px, 4vw, 44px);
+  margin: 8px 0 28px;
+}
+
+/* Ancho de contenido de toda la página. */
+.wrap {
+  margin: 0 auto;
+  max-width: var(--width-content);
+  padding-left: max(4vw, 16px);
+  padding-right: max(4vw, 16px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

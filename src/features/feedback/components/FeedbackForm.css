@@ -1,0 +1,41 @@
+.feedback-form__failed {
+  color: var(--color-error-on-light);
+  margin: 10px 0 0;
+}
+
+.feedback-form__failed:empty {
+  display: none;
+}
+
+.feedback-form__group {
+  border: 0;
+  margin: 0;
+  min-width: 0;
+  padding: 0;
+}
+
+.feedback-form__heading {
+  font: 600 15px var(--font-heading);
+  margin: 6px 0 10px;
+}
+
+.feedback-form__hint {
+  color: var(--color-text-muted);
+  font-size: 13px;
+  margin: 0 0 12px;
+}
+
+.feedback-form__intro {
+  color: var(--color-text-muted);
+  margin: 12px 0 14px;
+}
+
+.feedback-form__sent {
+  font-size: 17px;
+  line-height: 1.5;
+  margin: 18px 0 4px;
+}
+
+.feedback-form__submit {
+  width: 100%;
+}

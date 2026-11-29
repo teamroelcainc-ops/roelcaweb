@@ -1,0 +1,8 @@
+# Las funciones del servidor conservan su formato original.
+dist
+dist-prerender
+test-results
+playwright-report
+functions
+package-lock.json
+worker

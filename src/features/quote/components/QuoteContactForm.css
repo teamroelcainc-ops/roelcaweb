@@ -1,0 +1,21 @@
+.quote-contact {
+  margin-top: 16px;
+}
+
+.quote-contact__fields {
+  border: 1px solid var(--color-border-dark-strong);
+  border-radius: 14px;
+  margin: 0 0 14px;
+  min-width: 0;
+  padding: 12px 16px 0;
+}
+
+.quote-contact__fields legend {
+  color: var(--color-white);
+  font-weight: 600;
+  padding: 0 6px;
+}
+
+.quote-contact__submit {
+  width: 100%;
+}

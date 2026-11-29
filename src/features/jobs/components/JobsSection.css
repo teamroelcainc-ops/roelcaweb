@@ -1,0 +1,35 @@
+.jobs {
+  padding-top: 0;
+}
+
+.jobs__apply {
+  margin-top: 8px;
+}
+
+.jobs__back {
+  align-items: center;
+  color: var(--color-accent-text);
+  display: inline-flex;
+  font-weight: 600;
+  margin-bottom: 12px;
+  min-height: 44px;
+}
+
+.jobs__empty {
+  color: var(--color-text-muted);
+  font-size: 16px;
+  margin: 10px 0 0;
+}
+
+.jobs__vacancies {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.jobs__vacancies > li {
+  display: grid;
+}

@@ -1,0 +1,47 @@
+.dialog {
+  border: 0;
+  border-radius: 18px;
+  color: var(--color-text);
+  max-height: 86vh;
+  padding: 0;
+  width: min(760px, calc(100vw - 24px));
+}
+
+.dialog::backdrop {
+  background: rgb(5 9 18 / 70%);
+}
+
+.dialog__body {
+  padding: 6px 22px 22px;
+}
+
+.dialog__close {
+  background: transparent;
+  border: 1px solid var(--color-control-border-light);
+  border-radius: 12px;
+  color: var(--color-text);
+  cursor: pointer;
+  font-weight: 600;
+  min-height: 44px;
+  padding: 10px 16px;
+}
+
+.dialog__close:hover {
+  border-color: var(--color-navy);
+}
+
+.dialog__header {
+  align-items: center;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-surface-border);
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  padding: 18px 22px;
+  position: sticky;
+  top: 0;
+}
+
+.dialog__title {
+  font-size: 22px;
+}

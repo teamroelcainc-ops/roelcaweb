@@ -1,0 +1,12 @@
+.section-heading {
+  align-items: baseline;
+  display: flex;
+  font-size: clamp(30px, 4vw, 44px);
+  margin: 8px 0 6px;
+}
+
+.section-heading__initial {
+  color: var(--color-accent);
+  font: 700 1.6em/1 var(--font-heading);
+  margin-right: 1px;
+}

@@ -349,6 +349,7 @@ footer a,footer span{color:var(--soft);display:block;margin:6px 0}footer#pie .wr
 {
 const FEATURES={portal:false,alta:false}; // Fase 2: se activan al conectar RoelcApp
 const API='/api';
+const APP_URL='https://app.roelca.com/?entrar=1';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let lang='es';try{lang=localStorage.getItem('rl-lang')||'es'}catch(_){}
@@ -696,7 +697,7 @@ const setLang=l=>{lang=l;try{localStorage.setItem('rl-lang',l)}catch(_){}documen
 $$('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
 
 /* Producción: módulos de Fase 2 ocultos, datos en vivo, pantallas */
-if(!FEATURES.portal){$$('.hlogin,[data-login]').forEach(e=>e.remove())}
+if(!FEATURES.portal){$$('[data-login]').forEach(e=>e.remove());$$('.hlogin').forEach(e0=>{const e=e0.cloneNode(true);e0.replaceWith(e);e.removeAttribute('data-tab');e.removeAttribute('data-mode');e.href=APP_URL})}
 const waTo=(es,en)=>'https://wa.me/528671964690?text='+encodeURIComponent(tt(es,en));
 const waLink=(el0,es,en)=>{const el=el0.cloneNode(true);el0.replaceWith(el);el.removeAttribute('data-tab');el.removeAttribute('data-mode');el.setAttribute('target','_blank');el.setAttribute('rel','noopener');el.href=waTo(es,en);el.addEventListener('click',()=>{el.href=waTo(es,en)})};
 if(!FEATURES.portal){$$('.tab[data-t="mirror"]').forEach(e=>e.remove());$$('a[data-tab="mirror"]').forEach(a=>waLink(a,'Hola Roelca, quiero consultar mi embarque. Referencia: ','Hi Roelca, I would like to check my shipment. Reference: '));

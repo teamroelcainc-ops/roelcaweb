@@ -1,0 +1,43 @@
+.contact__call {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  margin-bottom: 14px;
+}
+
+.contact__hint {
+  color: var(--color-text-muted);
+  font-size: 13px;
+  margin: 10px 0 0;
+}
+
+.contact__lead {
+  color: var(--color-text-muted);
+  font-size: 19px;
+  margin: 0;
+  max-width: 640px;
+}
+
+.contact__locations {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.contact__locations > li {
+  display: grid;
+}
+
+.contact__office {
+  color: var(--color-text-muted);
+  display: flex;
+  flex-direction: column;
+  font-size: 15px;
+  font-style: normal;
+  gap: 4px;
+  margin: 0 0 26px;
+}

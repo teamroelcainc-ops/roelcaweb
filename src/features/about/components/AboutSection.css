@@ -1,0 +1,39 @@
+.about__topics {
+  background: var(--color-surface-muted);
+  border-radius: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 22px;
+  padding: 6px;
+  width: fit-content;
+}
+
+.about__topic {
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  font-weight: 600;
+  min-height: 44px;
+  padding: 10px 16px;
+}
+
+.about__topic:hover {
+  color: var(--color-text);
+}
+
+.about__topic--active,
+.about__topic--active:hover {
+  background: var(--color-navy);
+  color: var(--color-white);
+}
+
+.about__body {
+  color: var(--color-text-muted);
+  font-size: 19px;
+  line-height: 1.65;
+  margin: 0;
+  max-width: 760px;
+}

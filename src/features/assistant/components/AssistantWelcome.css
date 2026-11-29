@@ -1,0 +1,58 @@
+.assistant-welcome {
+  background: var(--color-navy-bubble);
+  border: 1px solid var(--color-border-dark-strong);
+  border-radius: 18px;
+  padding: 16px 16px 18px;
+  text-align: center;
+}
+
+.assistant-welcome__category {
+  border: 1px solid var(--color-border-control);
+  border-radius: 999px;
+  color: var(--color-text-on-dark-muted);
+  display: inline-block;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  margin-right: 6px;
+  padding: 1px 8px;
+}
+
+.assistant-welcome__fact {
+  animation: assistant-welcome-fade-in 1.4s ease;
+  color: var(--color-text-on-dark-soft);
+  font-size: 13.5px;
+  font-style: italic;
+  line-height: 1.5;
+  margin: 0;
+  opacity: 0.72;
+}
+
+.assistant-welcome__greeting {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
+  margin: 0 0 10px;
+}
+
+.assistant-welcome__mascot {
+  animation: assistant-mascot-bob 2.8s ease-in-out infinite;
+  display: block;
+  height: 140px;
+  margin: 0 auto 8px;
+  object-fit: contain;
+  width: 130px;
+}
+
+@keyframes assistant-welcome-fade-in {
+  from {
+    filter: blur(3px);
+    opacity: 0;
+  }
+
+  to {
+    filter: blur(0);
+    opacity: 0.72;
+  }
+}
