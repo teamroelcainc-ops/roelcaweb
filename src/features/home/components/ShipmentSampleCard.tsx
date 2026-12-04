@@ -48,7 +48,7 @@ const TEXT = {
   },
 } satisfies Record<string, BilingualText>;
 
-const SAMPLE_REFERENCE = 'TR-102345';
+const SAMPLE_REFERENCE = 'TR-123456-001';
 
 const ShipmentSampleCard = () => {
   const { t } = useLanguage();

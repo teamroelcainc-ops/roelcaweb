@@ -227,7 +227,7 @@ const FeedbackForm = () => {
             <div className="form-row">
               <label className="field field--on-light">
                 {t(TEXT.reference)}
-                <input placeholder="TR-102345" {...register('reference')} />
+                <input placeholder="TR-123456-001" {...register('reference')} />
               </label>
               <label className="field field--on-light">
                 {t(TEXT.serviceDate)}

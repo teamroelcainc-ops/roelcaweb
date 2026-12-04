@@ -94,6 +94,8 @@ textarea {
 
 /* Sección de la página: aire arriba y abajo. */
 .band {
+  /* Cada sección llena la pantalla (menos el encabezado fijo): nunca se ven dos a la vez. */
+  min-height: calc(100svh - 106px);
   padding-bottom: clamp(48px, 7vw, 96px);
   padding-top: clamp(48px, 7vw, 96px);
 }
