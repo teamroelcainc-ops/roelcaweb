@@ -1,11 +1,10 @@
 import { useState } from 'react';
 import logoUrl from '../../../assets/logo.webp';
-import { APP_SIGN_IN_URL, SECTION_IDS } from '../../../shared/constants/site';
+import { APP_SIGN_IN_URL, PARTNER_SIGN_UP_URL, SECTION_IDS } from '../../../shared/constants/site';
 import { useLanguage } from '../../../shared/i18n/LanguageContext';
 import { LANGUAGES } from '../../../shared/i18n/language';
 import type { BilingualText, Language } from '../../../shared/i18n/language';
 import { useLiveData } from '../../../shared/liveData/LiveDataContext';
-import { buildWhatsAppUrl } from '../../../shared/utils/buildWhatsAppUrl';
 import { IS_BROWSER } from '../../../shared/utils/environment';
 import { formatLongDate } from '../../../shared/utils/formatLongDate';
 import './SiteHeader.css';
@@ -25,10 +24,6 @@ const TEXT = {
   openMenu: { es: 'Abrir menú', en: 'Open menu' },
   closeMenu: { es: 'Cerrar menú', en: 'Close menu' },
   register: { es: 'Regístrate', en: 'Sign up' },
-  registerMessage: {
-    es: 'Hola Roelca, quiero darme de alta como cliente / proveedor.',
-    en: 'Hi Roelca, I would like to sign up as a customer / supplier.',
-  },
   signIn: { es: 'Iniciar sesión', en: 'Sign in' },
   quote: { es: 'Cotizar', en: 'Get a quote' },
   exchangeRate: { es: 'Tipo de cambio DOF hoy:', en: "Today's DOF exchange rate:" },
@@ -42,8 +37,8 @@ const SiteHeader = () => {
 
   // La fecha es la del visitante: al generar la página al compilar no se escribe ninguna.
   const todayLabel = IS_BROWSER ? formatLongDate(new Date(), language) : '';
-  // El alta en línea llega con RoelcApp; mientras tanto abre WhatsApp con el mensaje listo.
-  const registerUrl = buildWhatsAppUrl(t(TEXT.registerMessage));
+  // El alta de socios es en RoelcApp: el cliente o proveedor se registra y confirma su correo con un código.
+  const registerUrl = PARTNER_SIGN_UP_URL;
   const navClassName = `site-header__nav${isMenuOpen ? ' site-header__nav--open' : ''}`;
 
   const closeMenu = () => setIsMenuOpen(false);
@@ -147,7 +142,7 @@ const SiteHeader = () => {
               {t(link.label)}
             </a>
           ))}
-          <a href={registerUrl} onClick={closeMenu} rel="noopener" target="_blank">
+          <a href={registerUrl} onClick={closeMenu}>
             {t(TEXT.register)}
           </a>
         </nav>

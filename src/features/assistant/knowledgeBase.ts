@@ -166,8 +166,8 @@ export const KNOWLEDGE_BASE: readonly KnowledgeEntry[] = [
     id: 'signUp',
     keywords: ['alta', 'registr', 'proveedor', 'sign up', 'register', 'onboard', 'become a supplier', 'carrier'],
     answer: {
-      es: 'Para darte de alta como cliente o proveedor, escríbenos por WhatsApp al +52 867 196 4690 y te enviamos los requisitos.',
-      en: 'To sign up as a customer or supplier, message us on WhatsApp at +52 867 196 4690 and we will send you the requirements.',
+      es: 'Para darte de alta como cliente o proveedor, presiona «Regístrate» arriba en la página: llenas tus datos, confirmas tu correo con un código y completas tu expediente en línea. Si prefieres, escríbenos por WhatsApp al +52 867 196 4690.',
+      en: 'To sign up as a customer or supplier, click «Sign up» at the top of the page: fill in your details, confirm your email with a code and complete your file online. If you prefer, message us on WhatsApp at +52 867 196 4690.',
     },
   },
   {
