@@ -5,7 +5,7 @@ import { createContext, useContext } from 'react';
 // App decide qué componente pinta para cada nombre. El asistente también se abre así, aunque no sea una
 // ventana modal: solo puede haber una cosa abierta a la vez.
 
-export const DIALOG_NAMES = ['assistant', 'certificate', 'feedback', 'privacy'] as const;
+export const DIALOG_NAMES = ['assistant', 'certificate', 'feedback', 'privacy', 'tracking'] as const;
 export type DialogName = (typeof DIALOG_NAMES)[number];
 
 export type DialogsContextValue = {

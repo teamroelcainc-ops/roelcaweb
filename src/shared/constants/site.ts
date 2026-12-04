@@ -3,6 +3,9 @@
 /** Entrada a RoelcApp. `?entrar=1` le dice a la app que la persona viene de la web. */
 export const APP_SIGN_IN_URL = 'https://app.roelca.com/?entrar=1';
 
+/** Cuenta Espejo: función de RoelcApp que dice en qué estatus va un servicio (referencia + número de caja). */
+export const TRACKING_URL = 'https://us-central1-roelcaapp.cloudfunctions.net/consultarReferencia';
+
 export const WHATSAPP_NUMBER = '528671964690';
 
 /** Funciones de Cloudflare Pages (carpeta functions/api). */

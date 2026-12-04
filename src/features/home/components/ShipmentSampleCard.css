@@ -114,6 +114,13 @@
   padding: 12px;
 }
 
+.shipment-sample__action--button {
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+  width: 100%;
+}
+
 .shipment-sample__action:hover {
   border-color: var(--color-border-control);
 }

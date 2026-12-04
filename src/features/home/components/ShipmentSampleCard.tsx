@@ -1,3 +1,4 @@
+import { useDialogs } from '../../../shared/dialogs/DialogsContext';
 import { useLanguage } from '../../../shared/i18n/LanguageContext';
 import type { BilingualText } from '../../../shared/i18n/language';
 import { buildWhatsAppUrl } from '../../../shared/utils/buildWhatsAppUrl';
@@ -13,16 +14,13 @@ const STEPS: readonly { label: BilingualText; time: string; state: StepState }[]
   { label: { es: 'Entregado', en: 'Delivered' }, time: '', state: 'pending' },
 ];
 
-// El portal en línea llega con RoelcApp; mientras tanto cada acción abre WhatsApp con el mensaje listo.
+const MIRROR_ACCOUNT = {
+  title: { es: 'Cuenta Espejo', en: 'Mirror Account' },
+  hint: { es: 'Consulta con tu referencia', en: 'Check with your reference' },
+} satisfies Record<string, BilingualText>;
+
+// El POD y la factura llegan con RoelcApp; mientras tanto cada acción abre WhatsApp con el mensaje listo.
 const ACTIONS: readonly { title: BilingualText; hint: BilingualText; message: BilingualText }[] = [
-  {
-    title: { es: 'Cuenta Espejo', en: 'Mirror Account' },
-    hint: { es: 'Consulta con tu referencia', en: 'Check with your reference' },
-    message: {
-      es: 'Hola Roelca, quiero consultar mi embarque. Referencia: ',
-      en: 'Hi Roelca, I would like to check my shipment. Reference: ',
-    },
-  },
   {
     title: { es: 'Descarga tu POD', en: 'Download your POD' },
     hint: { es: 'Prueba de entrega', en: 'Proof of delivery' },
@@ -52,6 +50,7 @@ const SAMPLE_REFERENCE = 'TR-123456-001';
 
 const ShipmentSampleCard = () => {
   const { t } = useLanguage();
+  const { openDialog } = useDialogs();
 
   return (
     <article className="shipment-sample">
@@ -77,6 +76,13 @@ const ShipmentSampleCard = () => {
       </ol>
 
       <ul className="shipment-sample__actions">
+        <li>
+          {/* Cuenta Espejo: la consulta del estatus se hace en la página (RoelcApp responde). */}
+          <button className="shipment-sample__action shipment-sample__action--button" onClick={() => openDialog('tracking')} type="button">
+            <b>{t(MIRROR_ACCOUNT.title)}</b>
+            <span>{t(MIRROR_ACCOUNT.hint)}</span>
+          </button>
+        </li>
         {ACTIONS.map((action) => (
           <li key={action.title.es}>
             <a className="shipment-sample__action" href={buildWhatsAppUrl(t(action.message))} rel="noopener" target="_blank">
