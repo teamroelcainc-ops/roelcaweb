@@ -37,11 +37,37 @@
   color: var(--color-accent);
 }
 
-.site-header__languages {
+.site-header__account {
   align-items: center;
   display: inline-flex;
-  gap: 4px;
+  gap: 14px;
   margin-left: auto;
+}
+
+.site-header__sign-in {
+  align-items: center;
+  color: var(--color-white);
+  display: inline-flex;
+  font-size: 13px;
+  font-weight: 600;
+  gap: 6px;
+  min-height: 32px;
+}
+
+.site-header__sign-in svg {
+  color: var(--color-accent);
+}
+
+.site-header__sign-in:hover {
+  color: var(--color-accent);
+}
+
+.site-header__languages {
+  align-items: center;
+  border-left: 1px solid var(--color-border-dark-strong);
+  display: inline-flex;
+  gap: 4px;
+  padding-left: 10px;
 }
 
 .site-header__language {
@@ -123,8 +149,7 @@
   color: var(--color-white);
 }
 
-.site-header__quote,
-.site-header__sign-in {
+.site-header__quote {
   font-size: 15px;
   min-height: 44px;
   padding: 10px 16px;

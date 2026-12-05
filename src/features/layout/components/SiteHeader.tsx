@@ -102,19 +102,39 @@ const SiteHeader = () => {
             </span>
           )}
 
-          <div aria-label={t(TEXT.languageGroup)} className="site-header__languages" role="group">
-            {LANGUAGES.map((option) => (
-              <button
-                aria-pressed={option === language}
-                className={`site-header__language${option === language ? ' site-header__language--active' : ''}`}
-                key={option}
-                lang={option}
-                onClick={() => changeLanguage(option)}
-                type="button"
+          <div className="site-header__account">
+            {/* Iniciar sesión vive en la barra de arriba, junto al idioma: el menú queda para las secciones y Cotizar. */}
+            <a className="site-header__sign-in" href={APP_SIGN_IN_URL}>
+              <svg
+                aria-hidden="true"
+                fill="none"
+                height="15"
+                stroke="currentColor"
+                strokeLinecap="round"
+                strokeWidth="2"
+                viewBox="0 0 24 24"
+                width="15"
               >
-                {LANGUAGE_NAMES[option]}
-              </button>
-            ))}
+                <circle cx="12" cy="8" r="4" />
+                <path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" />
+              </svg>
+              {t(TEXT.signIn)}
+            </a>
+
+            <div aria-label={t(TEXT.languageGroup)} className="site-header__languages" role="group">
+              {LANGUAGES.map((option) => (
+                <button
+                  aria-pressed={option === language}
+                  className={`site-header__language${option === language ? ' site-header__language--active' : ''}`}
+                  key={option}
+                  lang={option}
+                  onClick={() => changeLanguage(option)}
+                  type="button"
+                >
+                  {LANGUAGE_NAMES[option]}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       </div>
@@ -146,23 +166,6 @@ const SiteHeader = () => {
             {t(TEXT.register)}
           </a>
         </nav>
-
-        <a className="button button--ghost site-header__sign-in" href={APP_SIGN_IN_URL}>
-          <svg
-            aria-hidden="true"
-            fill="none"
-            height="18"
-            stroke="currentColor"
-            strokeLinecap="round"
-            strokeWidth="2"
-            viewBox="0 0 24 24"
-            width="18"
-          >
-            <circle cx="12" cy="8" r="4" />
-            <path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" />
-          </svg>
-          {t(TEXT.signIn)}
-        </a>
 
         <a className="button site-header__quote" href={`#${SECTION_IDS.portal}`}>
           {t(TEXT.quote)}
