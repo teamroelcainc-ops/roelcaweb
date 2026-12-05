@@ -10,18 +10,25 @@ describe('secuencia del cotizador', () => {
     expect(getQuoteProgress(EMPTY_SERVICE_DRAFT)).toEqual({ visibleSteps: [], isComplete: false });
   });
 
-  it('cruce: una pregunta a la vez, en orden', () => {
+  it('cruce: una pregunta a la vez, en el orden del nombre (operación, remolque, carga, aduana)', () => {
     expect(getQuoteProgress(draft({ serviceType: 'crossing' })).visibleSteps).toEqual(['operation']);
-    expect(getQuoteProgress(draft({ serviceType: 'crossing', operation: 'import' })).visibleSteps).toEqual(['operation', 'customs']);
+    expect(getQuoteProgress(draft({ serviceType: 'crossing', operation: 'import' })).visibleSteps).toEqual(['operation', 'trailer']);
+    expect(getQuoteProgress(draft({ serviceType: 'crossing', operation: 'import', trailer: 'dryVan' })).visibleSteps).toEqual([
+      'operation',
+      'trailer',
+      'load',
+    ]);
 
     const complete = draft({ serviceType: 'crossing', operation: 'import', customs: 'laredo240', load: 'loaded', trailer: 'dryVan' });
-    expect(getQuoteProgress(complete)).toEqual({ visibleSteps: ['operation', 'customs', 'load', 'trailer'], isComplete: true });
+    expect(getQuoteProgress(complete)).toEqual({ visibleSteps: ['operation', 'trailer', 'load', 'customs'], isComplete: true });
   });
 
   it('flete nacional no pasa por aduana', () => {
-    const progress = getQuoteProgress(draft({ serviceType: 'freight', freightType: 'direct', operation: 'domestic' }));
-    expect(progress.visibleSteps).toEqual(['freightType', 'operation', 'places', 'load']);
-    expect(progress.isComplete).toBe(false);
+    const progress = getQuoteProgress(
+      draft({ serviceType: 'freight', freightType: 'direct', operation: 'domestic', trailer: 'dryVan', load: 'loaded' }),
+    );
+    expect(progress.visibleSteps).toEqual(['freightType', 'operation', 'trailer', 'load', 'places']);
+    expect(progress.isComplete).toBe(true);
   });
 
   it('flete consolidado no pide remolque: queda completo al elegir la carga', () => {
@@ -33,14 +40,14 @@ describe('secuencia del cotizador', () => {
       load: 'loaded',
     });
     expect(getQuoteProgress(consolidated)).toEqual({
-      visibleSteps: ['freightType', 'operation', 'customs', 'places', 'load'],
+      visibleSteps: ['freightType', 'operation', 'load', 'customs', 'places'],
       isComplete: true,
     });
   });
 
-  it('movimiento: ciudad, lugares, carga y remolque', () => {
+  it('movimiento: ciudad, lugares, remolque y carga', () => {
     const move = draft({ serviceType: 'localMove', moveCity: 'laredoTx', load: 'empty', trailer: 'flatbed' });
-    expect(getQuoteProgress(move)).toEqual({ visibleSteps: ['moveCity', 'movePlaces', 'load', 'trailer'], isComplete: true });
+    expect(getQuoteProgress(move)).toEqual({ visibleSteps: ['moveCity', 'movePlaces', 'trailer', 'load'], isComplete: true });
   });
 
   it('otro servicio solo pide la descripción', () => {

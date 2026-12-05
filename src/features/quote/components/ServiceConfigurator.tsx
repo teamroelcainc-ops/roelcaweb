@@ -104,6 +104,8 @@ const ServiceConfigurator = ({ initialServiceType = null, onAdd }: ServiceConfig
         value={draft.serviceType}
       />
 
+      {/* El orden de las preguntas es el del nombre del servicio: operación, remolque, carga, aduana y ruta
+          (quoteFlow.ts). Cada servicio usa solo las suyas; este orden sirve para los tres. */}
       {visibleSteps.includes('otherDescription') && (
         <label className="field">
           {t(TEXT.otherDescription)}
@@ -134,31 +136,6 @@ const ServiceConfigurator = ({ initialServiceType = null, onAdd }: ServiceConfig
         />
       )}
 
-      {visibleSteps.includes('operation') && (
-        <PillGroup
-          label={t(TEXT.operation)}
-          onChange={(operation) => update({ operation })}
-          options={toOptions(operationValues, OPERATION_TYPE_LABELS)}
-          value={draft.operation}
-        />
-      )}
-
-      {visibleSteps.includes('customs') && (
-        <PillGroup
-          label={t(TEXT.customs)}
-          onChange={(customs) => update({ customs })}
-          options={toOptions(CUSTOMS_OFFICES, CUSTOMS_OFFICE_LABELS)}
-          value={draft.customs}
-        />
-      )}
-
-      {visibleSteps.includes('places') && (
-        <>
-          <PlaceFields legend={t(TEXT.origin)} onChange={(origin) => update({ origin })} place={draft.origin} />
-          <PlaceFields legend={t(TEXT.destination)} onChange={(destination) => update({ destination })} place={draft.destination} />
-        </>
-      )}
-
       {visibleSteps.includes('movePlaces') && (
         <div className="form-row">
           <label className="field">
@@ -182,23 +159,13 @@ const ServiceConfigurator = ({ initialServiceType = null, onAdd }: ServiceConfig
         </div>
       )}
 
-      {visibleSteps.includes('load') && (
-        <>
-          <PillGroup label={t(TEXT.load)} onChange={(load) => update({ load })} options={loadOptions} value={draft.load} />
-          {draft.load === 'hazmat' && (
-            <label className="field">
-              {t(TEXT.unNumber)}
-              <input
-                onChange={(event) => update({ unNumber: event.target.value })}
-                pattern={UN_NUMBER_PATTERN}
-                placeholder={t(TEXT.unNumberPlaceholder)}
-                required
-                title={t(TEXT.unNumberHelp)}
-                value={draft.unNumber}
-              />
-            </label>
-          )}
-        </>
+      {visibleSteps.includes('operation') && (
+        <PillGroup
+          label={t(TEXT.operation)}
+          onChange={(operation) => update({ operation })}
+          options={toOptions(operationValues, OPERATION_TYPE_LABELS)}
+          value={draft.operation}
+        />
       )}
 
       {visibleSteps.includes('trailer') && (
@@ -220,6 +187,41 @@ const ServiceConfigurator = ({ initialServiceType = null, onAdd }: ServiceConfig
               />
             </label>
           )}
+        </>
+      )}
+
+      {visibleSteps.includes('load') && (
+        <>
+          <PillGroup label={t(TEXT.load)} onChange={(load) => update({ load })} options={loadOptions} value={draft.load} />
+          {draft.load === 'hazmat' && (
+            <label className="field">
+              {t(TEXT.unNumber)}
+              <input
+                onChange={(event) => update({ unNumber: event.target.value })}
+                pattern={UN_NUMBER_PATTERN}
+                placeholder={t(TEXT.unNumberPlaceholder)}
+                required
+                title={t(TEXT.unNumberHelp)}
+                value={draft.unNumber}
+              />
+            </label>
+          )}
+        </>
+      )}
+
+      {visibleSteps.includes('customs') && (
+        <PillGroup
+          label={t(TEXT.customs)}
+          onChange={(customs) => update({ customs })}
+          options={toOptions(CUSTOMS_OFFICES, CUSTOMS_OFFICE_LABELS)}
+          value={draft.customs}
+        />
+      )}
+
+      {visibleSteps.includes('places') && (
+        <>
+          <PlaceFields legend={t(TEXT.origin)} onChange={(origin) => update({ origin })} place={draft.origin} />
+          <PlaceFields legend={t(TEXT.destination)} onChange={(destination) => update({ destination })} place={draft.destination} />
         </>
       )}
 

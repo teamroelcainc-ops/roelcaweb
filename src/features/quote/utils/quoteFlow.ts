@@ -1,15 +1,16 @@
 import type { ServiceDraft, ServiceType } from '../types';
 
-// Qué preguntas ve el visitante y en qué orden, según el servicio. Es la misma secuencia de la página
-// actual: cada pregunta aparece cuando la anterior ya tiene respuesta.
+// Qué preguntas ve el visitante y en qué orden, según el servicio: cada pregunta aparece cuando la anterior
+// ya tiene respuesta. El orden es el del nombre del servicio («Cruce de Importación - Caja - Cargada -
+// 240 Laredo - …»): operación, remolque, carga, aduana y al final la ruta.
 
 export type QuoteStep =
   'otherDescription' | 'freightType' | 'moveCity' | 'operation' | 'customs' | 'places' | 'movePlaces' | 'load' | 'trailer';
 
 const STEPS_BY_SERVICE: Readonly<Record<ServiceType, readonly QuoteStep[]>> = {
-  crossing: ['operation', 'customs', 'load', 'trailer'],
-  freight: ['freightType', 'operation', 'customs', 'places', 'load', 'trailer'],
-  localMove: ['moveCity', 'movePlaces', 'load', 'trailer'],
+  crossing: ['operation', 'trailer', 'load', 'customs'],
+  freight: ['freightType', 'operation', 'trailer', 'load', 'customs', 'places'],
+  localMove: ['moveCity', 'movePlaces', 'trailer', 'load'],
   other: ['otherDescription'],
 };
 

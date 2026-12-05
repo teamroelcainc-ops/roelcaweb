@@ -18,9 +18,9 @@ const stubServer = (quoteResponse: () => Response) => {
 const addImportCrossing = async (user: ReturnType<typeof userEvent.setup>) => {
   await user.click(screen.getByRole('button', { name: 'Cruce' }));
   await user.click(screen.getByRole('button', { name: 'Importación' }));
-  await user.click(screen.getByRole('button', { name: '240 - Laredo' }));
-  await user.click(screen.getByRole('button', { name: 'Cargado' }));
   await user.click(screen.getByRole('button', { name: 'Caja' }));
+  await user.click(screen.getByRole('button', { name: 'Cargado' }));
+  await user.click(screen.getByRole('button', { name: '240 - Laredo' }));
   await user.click(screen.getByRole('button', { name: '+ Agregar a la cotización' }));
 };
 
