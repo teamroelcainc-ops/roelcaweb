@@ -16,9 +16,10 @@ type QuoteResultProps = {
 
 const TEXT = {
   sentHint: {
-    es: 'Un ejecutivo de Roelca te enviará el precio. También puedes enviarla por WhatsApp.',
-    en: 'A Roelca agent will send you the price. You can also send it via WhatsApp.',
+    es: 'Revisa tu correo y da clic en «Confirmar mi correo». Si prefieres, recibe tu cotización por WhatsApp.',
+    en: 'Check your inbox and click «Confirm my email». If you prefer, get your quote on WhatsApp.',
   },
+  whatsAppSent: { es: 'Recibir mi cotización por WhatsApp', en: 'Get my quote on WhatsApp' },
   failedTitle: { es: 'No pudimos enviar tu solicitud por correo', en: 'We could not send your request by email' },
   failedHint: {
     es: 'Envíanosla por WhatsApp y te respondemos enseguida.',
@@ -40,7 +41,7 @@ const QuoteResult = ({ outcome }: QuoteResultProps) => {
       <p className="quote-result__title">{wasSent ? sentTitle : t(TEXT.failedTitle)}</p>
       <p className="quote-result__hint">{t(wasSent ? TEXT.sentHint : TEXT.failedHint)}</p>
       <a className="button button--whatsapp quote-result__whatsapp" href={outcome.whatsAppUrl} rel="noopener" target="_blank">
-        {t(TEXT.whatsApp)}
+        {t(wasSent ? TEXT.whatsAppSent : TEXT.whatsApp)}
       </a>
     </div>
   );

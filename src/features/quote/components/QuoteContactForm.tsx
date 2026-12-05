@@ -3,6 +3,7 @@ import { useForm } from 'react-hook-form';
 import { useFieldErrors } from '../../../shared/forms/useFieldErrors';
 import { useLanguage } from '../../../shared/i18n/LanguageContext';
 import type { BilingualText } from '../../../shared/i18n/language';
+import PhoneField from '../../../shared/forms/PhoneField';
 import { EMPTY_QUOTE_CONTACT, quoteContactSchema } from '../contactSchema';
 import type { QuoteContact } from '../contactSchema';
 import './QuoteContactForm.css';
@@ -31,7 +32,10 @@ const ERROR_MESSAGES: Record<string, BilingualText> = {
   emailRequired: { es: 'Escribe tu correo.', en: 'Enter your email.' },
   emailInvalid: { es: 'Revisa el correo: le falta algo.', en: 'Check the email address: something is missing.' },
   whatsappRequired: { es: 'Escribe tu WhatsApp.', en: 'Enter your WhatsApp number.' },
-  whatsappInvalid: { es: 'El WhatsApp lleva al menos 10 dígitos.', en: 'The WhatsApp number needs at least 10 digits.' },
+  whatsappInvalid: {
+    es: 'El WhatsApp lleva 10 dígitos (sin la lada).',
+    en: 'The WhatsApp number needs 10 digits (without the country code).',
+  },
   tooLong: { es: 'Es demasiado largo.', en: 'This is too long.' },
 };
 
@@ -79,17 +83,15 @@ const QuoteContactForm = ({ serviceCount, onSubmit }: QuoteContactFormProps) => 
             {renderError('email')}
           </label>
 
-          <label className="field">
-            WhatsApp
-            <input
-              autoComplete="tel"
-              placeholder={t(TEXT.whatsappPlaceholder)}
-              type="tel"
-              {...errorProps('whatsapp')}
-              {...register('whatsapp')}
-            />
-            {renderError('whatsapp')}
-          </label>
+          <PhoneField
+            country={register('countryCode')}
+            error={renderError('whatsapp')}
+            errorAttributes={errorProps('whatsapp')}
+            id="quote-whatsapp"
+            label="WhatsApp"
+            phone={register('whatsapp')}
+            placeholder={t(TEXT.whatsappPlaceholder)}
+          />
         </div>
       </fieldset>
 

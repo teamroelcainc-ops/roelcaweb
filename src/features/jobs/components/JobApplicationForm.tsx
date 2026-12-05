@@ -2,6 +2,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { useDialogs } from '../../../shared/dialogs/DialogsContext';
+import PhoneField from '../../../shared/forms/PhoneField';
 import { useFieldErrors } from '../../../shared/forms/useFieldErrors';
 import { useLanguage } from '../../../shared/i18n/LanguageContext';
 import type { BilingualText } from '../../../shared/i18n/language';
@@ -59,7 +60,7 @@ const ERROR_MESSAGES: Record<string, BilingualText> = {
   positionRequired: { es: 'Elige un puesto.', en: 'Choose a position.' },
   nameRequired: { es: 'Escribe tu nombre completo.', en: 'Enter your full name.' },
   phoneRequired: { es: 'Escribe tu teléfono.', en: 'Enter your phone number.' },
-  phoneInvalid: { es: 'El teléfono lleva al menos 10 dígitos.', en: 'The phone number needs at least 10 digits.' },
+  phoneInvalid: { es: 'El teléfono lleva 10 dígitos (sin la lada).', en: 'The phone number needs 10 digits (without the country code).' },
   emailInvalid: { es: 'Revisa el correo: le falta algo.', en: 'Check the email address: something is missing.' },
   resumeType: {
     es: 'El currículum debe ser PDF, Word o una foto (JPG o PNG).',
@@ -138,11 +139,15 @@ const JobApplicationForm = ({ initialPosition }: JobApplicationFormProps) => {
               <input autoComplete="name" {...errorProps('fullName')} {...register('fullName')} />
               {renderError('fullName')}
             </label>
-            <label className="field">
-              {t(TEXT.phone)}
-              <input autoComplete="tel" placeholder={t(TEXT.phonePlaceholder)} type="tel" {...errorProps('phone')} {...register('phone')} />
-              {renderError('phone')}
-            </label>
+            <PhoneField
+              country={register('countryCode')}
+              error={renderError('phone')}
+              errorAttributes={errorProps('phone')}
+              id="job-phone"
+              label={t(TEXT.phone)}
+              phone={register('phone')}
+              placeholder={t(TEXT.phonePlaceholder)}
+            />
           </div>
 
           <div className="form-row">
