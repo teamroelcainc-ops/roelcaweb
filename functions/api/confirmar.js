@@ -1,21 +1,22 @@
 import { esc, sendMail, firmaConfirmarValida } from './_lib.js';
 
 // Confirmación de correo de una cotización (botón «Confirmar mi correo» del correo al cliente).
-// GET  /api/confirmar?f&e&l&s → página con el botón Confirmar. No confirma solo: Outlook y otros revisan
-//      los enlaces de los correos abriéndolos, y eso no debe contar como confirmación.
+// GET  /api/confirmar?f&e&l&s → página que confirma sola en cuanto la abre una persona: un script manda el
+//      formulario (POST). Los revisores de enlaces de Outlook y antivirus abren el enlace sin ejecutar scripts,
+//      así que eso no cuenta como confirmación. Sin scripts, queda el botón «Confirmar».
 // POST /api/confirmar (formulario) → valida la firma y avisa a Roelca «✅ Correo confirmado · folio».
 
 const WHATSAPP_ROELCA = '528671964690';
 
 const TEXTO = {
   es: {
-    titulo: 'Confirma tu correo', boton: 'Confirmar', listo: '¡Listo! Tu correo quedó confirmado.',
+    titulo: 'Confirmando tu correo…', boton: 'Confirmar', listo: '¡Listo! Tu correo quedó confirmado.',
     detalle: (f) => `Un ejecutivo de Roelca te enviará el precio de tu cotización ${f}.`,
     invalido: 'Este enlace no es válido o está incompleto. Escríbenos por WhatsApp y te ayudamos.',
     whatsapp: 'Escríbenos por WhatsApp', volver: 'Ir a roelca.com', mensaje: (f) => `Hola Roelca, mi folio es ${f}`,
   },
   en: {
-    titulo: 'Confirm your email', boton: 'Confirm', listo: 'Done! Your email is confirmed.',
+    titulo: 'Confirming your email…', boton: 'Confirm', listo: 'Done! Your email is confirmed.',
     detalle: (f) => `A Roelca agent will send you the price for your quote ${f}.`,
     invalido: 'This link is not valid or is incomplete. Message us on WhatsApp and we will help you.',
     whatsapp: 'Message us on WhatsApp', volver: 'Go to roelca.com', mensaje: (f) => `Hi Roelca, my quote number is ${f}`,
@@ -42,8 +43,9 @@ export async function onRequestGet({ request, env }) {
   const t = TEXTO[d.lang];
   if (!(await firmaConfirmarValida(env, d))) return pagina(d.lang, `<p>${t.invalido}</p>${boton(`https://wa.me/${WHATSAPP_ROELCA}`, t.whatsapp, true)}`);
   return pagina(d.lang, `<h1 style="font-size:22px;margin:0 0 8px">${t.titulo}</h1><p style="color:#41506b">${esc(d.correo)} · ${esc(d.folio)}</p>
-<form method="post" action="/api/confirmar"><input type="hidden" name="f" value="${esc(d.folio)}"><input type="hidden" name="e" value="${esc(d.correo)}"><input type="hidden" name="l" value="${d.lang}"><input type="hidden" name="s" value="${esc(d.firma)}">
-<button type="submit" style="margin-top:12px;padding:14px 28px;border:0;border-radius:10px;background:#f5a524;color:#0b1220;font-weight:bold;font-size:16px;cursor:pointer">${t.boton}</button></form>`);
+<form id="confirmar" method="post" action="/api/confirmar"><input type="hidden" name="f" value="${esc(d.folio)}"><input type="hidden" name="e" value="${esc(d.correo)}"><input type="hidden" name="l" value="${d.lang}"><input type="hidden" name="s" value="${esc(d.firma)}">
+<button type="submit" style="margin-top:12px;padding:14px 28px;border:0;border-radius:10px;background:#f5a524;color:#0b1220;font-weight:bold;font-size:16px;cursor:pointer">${t.boton}</button></form>
+<script>setTimeout(function(){if(!navigator.webdriver)document.getElementById('confirmar').submit()},500)</script>`);
 }
 
 export async function onRequestPost({ request, env }) {
