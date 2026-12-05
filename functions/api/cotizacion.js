@@ -1,4 +1,4 @@
-import { json, esc, folio, sendMail, isEmail } from './_lib.js';
+import { json, esc, folio, sendMail, isEmail, plantillaCliente, primerCorreo } from './_lib.js';
 
 // POST /api/cotizacion  { lang, servicios:[{leyenda_es, leyenda_en, detalle}], contacto:{nombre, empresa, correo, whatsapp} }
 export async function onRequestPost({ request, env }) {
@@ -19,13 +19,14 @@ export async function onRequestPost({ request, env }) {
     html: `<h2>Cotización ${f}</h2><p><b>${esc(c.nombre)}</b> ${c.empresa ? '· ' + esc(c.empresa) : ''}<br>Correo: ${esc(c.correo)}<br>WhatsApp: ${esc(c.whatsapp)}<br>Idioma: ${en ? 'inglés' : 'español'}</p><ol>${lista}</ol>`,
   });
   // 2) Confirmación al cliente
+  //    Sale desde el buzón de cotizaciones (mismo remitente y respuesta): Outlook marca un Reply-To distinto.
   await sendMail(env, {
     to: c.correo,
-    replyTo: env.MAIL_COTIZACIONES || 'cotizaciones@roelca.com',
+    from: `Roelca Cotizaciones <${primerCorreo(env.MAIL_COTIZACIONES, 'cotizaciones@roelca.com')}>`,
     subject: en ? `Your quote request ${f} · Roelca` : `Tu solicitud de cotización ${f} · Roelca`,
-    html: en
-      ? `<p>Hi ${esc(c.nombre)}, we received your request:</p><ol>${lista}</ol><p>A Roelca agent will send you the price shortly. Questions? WhatsApp +52 867 196 4690.</p>`
-      : `<p>Hola ${esc(c.nombre)}, recibimos tu solicitud:</p><ol>${lista}</ol><p>Un ejecutivo de Roelca te enviará el precio en breve. ¿Dudas? WhatsApp +52 867 196 4690.</p>`,
+    html: plantillaCliente(en
+      ? `<p>Hi ${esc(c.nombre)},</p><p>We received your quote request <b>${f}</b>:</p><ol>${lista}</ol><p>A Roelca agent will send you the price shortly. You can reply to this email or message us on WhatsApp at +52 867 196 4690.</p><p>Thank you,<br>Roelca team</p>`
+      : `<p>Hola ${esc(c.nombre)}:</p><p>Recibimos tu solicitud de cotización <b>${f}</b>:</p><ol>${lista}</ol><p>Un ejecutivo de Roelca te enviará el precio en breve. Puedes responder a este correo o escribirnos por WhatsApp al +52 867 196 4690.</p><p>Gracias,<br>Equipo Roelca</p>`, en),
   });
   // 3) Fase 2: registrar en RoelcApp (si ya existe el webhook)
   if (env.ROELCAPP_WEBHOOK) {
