@@ -41,8 +41,9 @@ const TEXT = {
   updated: { es: '● Actualizado hace 5 min', en: '● Updated 5 min ago' },
   status: { es: 'En cruce', en: 'Crossing now' },
   description: {
-    es: 'Cruce de Importación · Caja cargada · 240 Laredo',
-    en: 'Import crossing · Loaded dry van · 240 Laredo',
+    // Mismo renglón que arma la cotización (serviceLegend), con la ruta al final.
+    es: 'Cruce de Importación - Caja - Cargada - 240 Laredo - Laredo - Nuevo Laredo',
+    en: 'Crossing (Import) - Dry van - Loaded - 240 Laredo - Laredo - Nuevo Laredo',
   },
 } satisfies Record<string, BilingualText>;
 
