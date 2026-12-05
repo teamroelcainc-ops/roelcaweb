@@ -43,7 +43,7 @@ const TEXT = {
   description: {
     // Mismo renglón que arma la cotización (serviceLegend), con la ruta al final.
     es: 'Cruce de Importación - Caja - Cargada - 240 Laredo - Laredo - Nuevo Laredo',
-    en: 'Crossing (Import) - Dry van - Loaded - 240 Laredo - Laredo - Nuevo Laredo',
+    en: 'Import - Cross-Border - Dry Van - Loaded - 240 Laredo - Laredo - Nuevo Laredo',
   },
 } satisfies Record<string, BilingualText>;
 
