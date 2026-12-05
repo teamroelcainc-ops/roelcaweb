@@ -12,7 +12,12 @@ export const quoteContactSchema = z
   .object({
     name: z.string().trim().min(1, 'nameRequired').max(120, 'tooLong'),
     company: z.string().trim().max(160, 'tooLong'),
-    email: z.string().trim().min(1, 'emailRequired').regex(EMAIL_PATTERN, 'emailInvalid').max(160, 'tooLong'),
+    /** Opcional: el contacto principal es el WhatsApp. Si lo escribe, también le llega la cotización por correo. */
+    email: z
+      .string()
+      .trim()
+      .max(160, 'tooLong')
+      .refine((value) => value === '' || EMAIL_PATTERN.test(value), 'emailInvalid'),
     countryCode: countryCodeSchema,
     whatsapp: z.string().trim().min(1, 'whatsappRequired').max(40, 'tooLong'),
   })

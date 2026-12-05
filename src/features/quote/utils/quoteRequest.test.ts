@@ -33,6 +33,7 @@ describe('solicitud a /api/cotizacion', () => {
         { leyenda_es: services[1]?.legend.es, leyenda_en: services[1]?.legend.en, detalle: 'Origen: Monterrey\nDestino: Laredo' },
       ],
       contacto: { nombre: 'Ana Pérez', empresa: 'Acme', correo: 'ana@acme.com', whatsapp: '+528671964690' },
+      verificacion: '',
     });
   });
 });

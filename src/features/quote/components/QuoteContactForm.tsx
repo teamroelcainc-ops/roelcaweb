@@ -1,27 +1,34 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useForm } from 'react-hook-form';
+import { useState } from 'react';
+import { useForm, useWatch } from 'react-hook-form';
 import { useFieldErrors } from '../../../shared/forms/useFieldErrors';
 import { useLanguage } from '../../../shared/i18n/LanguageContext';
 import type { BilingualText } from '../../../shared/i18n/language';
 import PhoneField from '../../../shared/forms/PhoneField';
+import { nationalDigits } from '../../../shared/forms/phone';
+import WhatsAppVerification from './WhatsAppVerification';
 import { EMPTY_QUOTE_CONTACT, quoteContactSchema } from '../contactSchema';
 import type { QuoteContact } from '../contactSchema';
 import './QuoteContactForm.css';
 
 type QuoteContactFormProps = {
   serviceCount: number;
-  /** Envía la cotización. El formulario queda bloqueado hasta que termina; quien lo usa lo retira al terminar. */
-  onSubmit: (contact: QuoteContact) => Promise<void>;
+  /**
+   * Envía la cotización con la credencial del SMS (vacía si el SMS no estuvo disponible). El formulario queda
+   * bloqueado hasta que termina; quien lo usa lo retira al terminar.
+   */
+  onSubmit: (contact: QuoteContact, smsToken: string) => Promise<void>;
 };
 
 const TEXT = {
   legend: { es: 'Tus datos', en: 'Your details' },
   name: { es: 'Nombre', en: 'Name' },
   company: { es: 'Empresa', en: 'Company' },
-  email: { es: 'Correo', en: 'Email' },
-  emailPlaceholder: { es: 'Aquí te llega tu cotización', en: 'Your quote will arrive here' },
+  email: { es: 'Correo (opcional)', en: 'Email (optional)' },
+  emailPlaceholder: { es: 'Si también la quieres por correo', en: 'If you also want it by email' },
   whatsappPlaceholder: { es: '10 dígitos', en: '10 digits' },
-  submit: { es: 'Solicitar cotización', en: 'Request a quote' },
+  submit: { es: 'Cotizar por WhatsApp', en: 'Quote via WhatsApp' },
+  verifyFirst: { es: 'Verifica tu WhatsApp para cotizar.', en: 'Verify your WhatsApp to get a quote.' },
   services: { es: 'servicios', en: 'services' },
   sending: { es: 'Enviando…', en: 'Sending…' },
 } satisfies Record<string, BilingualText>;
@@ -29,7 +36,6 @@ const TEXT = {
 /** Texto de cada clave de error de quoteContactSchema. */
 const ERROR_MESSAGES: Record<string, BilingualText> = {
   nameRequired: { es: 'Escribe tu nombre.', en: 'Enter your name.' },
-  emailRequired: { es: 'Escribe tu correo.', en: 'Enter your email.' },
   emailInvalid: { es: 'Revisa el correo: le falta algo.', en: 'Check the email address: something is missing.' },
   whatsappRequired: { es: 'Escribe tu WhatsApp.', en: 'Enter your WhatsApp number.' },
   whatsappInvalid: {
@@ -45,14 +51,23 @@ const QuoteContactForm = ({ serviceCount, onSubmit }: QuoteContactFormProps) => 
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
+    control,
   } = useForm<QuoteContact>({ resolver: zodResolver(quoteContactSchema), defaultValues: EMPTY_QUOTE_CONTACT });
+  const [verified, setVerified] = useState({ phone: '', token: '' });
+  const [isSmsUnavailable, setIsSmsUnavailable] = useState(false);
+
+  const [whatsapp, countryCode] = useWatch({ control, name: ['whatsapp', 'countryCode'] });
+  const digits = nationalDigits(whatsapp, countryCode);
+  const phone = digits ? `${countryCode}${digits}` : null;
+  const isVerified = verified.phone !== '' && verified.phone === phone;
+  const canSubmit = isVerified || isSmsUnavailable;
 
   const submitLabel = serviceCount > 1 ? `${t(TEXT.submit)} (${serviceCount} ${t(TEXT.services)})` : t(TEXT.submit);
 
   const { errorProps, renderError } = useFieldErrors(errors, ERROR_MESSAGES);
 
   return (
-    <form className="quote-contact" noValidate onSubmit={handleSubmit(onSubmit)}>
+    <form className="quote-contact" noValidate onSubmit={handleSubmit((contact) => onSubmit(contact, isVerified ? verified.token : ''))}>
       <fieldset className="quote-contact__fields" disabled={isSubmitting}>
         <legend>{t(TEXT.legend)}</legend>
 
@@ -71,6 +86,25 @@ const QuoteContactForm = ({ serviceCount, onSubmit }: QuoteContactFormProps) => 
         </div>
 
         <div className="form-row">
+          {/* WhatsApp y su paso «Verificar» van juntos: en celular el correo queda después. */}
+          <div className="quote-contact__phone-column">
+            <PhoneField
+              country={register('countryCode')}
+              error={renderError('whatsapp')}
+              errorAttributes={errorProps('whatsapp')}
+              id="quote-whatsapp"
+              label="WhatsApp"
+              phone={register('whatsapp')}
+              placeholder={t(TEXT.whatsappPlaceholder)}
+            />
+            <WhatsAppVerification
+              phone={phone}
+              verifiedPhone={verified.phone}
+              onUnavailable={() => setIsSmsUnavailable(true)}
+              onVerified={(verifiedPhone, token) => setVerified({ phone: verifiedPhone, token })}
+            />
+          </div>
+
           <label className="field">
             {t(TEXT.email)}
             <input
@@ -82,20 +116,11 @@ const QuoteContactForm = ({ serviceCount, onSubmit }: QuoteContactFormProps) => 
             />
             {renderError('email')}
           </label>
-
-          <PhoneField
-            country={register('countryCode')}
-            error={renderError('whatsapp')}
-            errorAttributes={errorProps('whatsapp')}
-            id="quote-whatsapp"
-            label="WhatsApp"
-            phone={register('whatsapp')}
-            placeholder={t(TEXT.whatsappPlaceholder)}
-          />
         </div>
       </fieldset>
 
-      <button className="button quote-contact__submit" disabled={isSubmitting} type="submit">
+      {!canSubmit && <p className="quote-contact__hint">{t(TEXT.verifyFirst)}</p>}
+      <button className="button button--whatsapp quote-contact__submit" disabled={isSubmitting || !canSubmit} type="submit">
         {isSubmitting ? t(TEXT.sending) : submitLabel}
       </button>
     </form>

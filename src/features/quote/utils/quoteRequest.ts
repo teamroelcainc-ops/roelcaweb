@@ -8,9 +8,16 @@ export type QuoteRequest = {
   lang: Language;
   servicios: { leyenda_es: string; leyenda_en: string; detalle: string }[];
   contacto: { nombre: string; empresa: string; correo: string; whatsapp: string };
+  /** Credencial de Firebase al confirmar el código por SMS: el servidor la revisa y marca el WhatsApp verificado. */
+  verificacion: string;
 };
 
-export const buildQuoteRequest = (language: Language, services: readonly QuotedService[], contact: QuoteContact): QuoteRequest => ({
+export const buildQuoteRequest = (
+  language: Language,
+  services: readonly QuotedService[],
+  contact: QuoteContact,
+  smsToken = '',
+): QuoteRequest => ({
   lang: language,
   servicios: services.map((service) => ({
     leyenda_es: service.legend.es,
@@ -25,6 +32,7 @@ export const buildQuoteRequest = (language: Language, services: readonly QuotedS
     correo: contact.email,
     whatsapp: phoneE164(contact.whatsapp, contact.countryCode),
   },
+  verificacion: smsToken,
 });
 
 const DETAIL_INDENT = '\n   ';

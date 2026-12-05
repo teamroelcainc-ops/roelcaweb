@@ -19,9 +19,9 @@ describe('datos de contacto de la cotización', () => {
     });
   });
 
-  it('la empresa es opcional; nombre, correo y WhatsApp no', () => {
+  it('la empresa y el correo son opcionales; nombre y WhatsApp no', () => {
     expect(firstError({ ...valid, name: '   ' })).toBe('nameRequired');
-    expect(firstError({ ...valid, email: '' })).toBe('emailRequired');
+    expect(firstError({ ...valid, email: '' })).toBeUndefined();
     expect(firstError({ ...valid, whatsapp: '' })).toBe('whatsappRequired');
   });
 
