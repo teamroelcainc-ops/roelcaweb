@@ -16,9 +16,14 @@ type QuoteResultProps = {
 
 const TEXT = {
   sentHint: {
-    es: 'Un ejecutivo de Roelca te enviará el precio. También puedes enviarla por WhatsApp.',
-    en: 'A Roelca agent will send you the price. You can also send it via WhatsApp.',
+    es: 'Manda el mensaje que se abrió en WhatsApp y un ejecutivo de Roelca te responde con el precio.',
+    en: 'Send the message that opened in WhatsApp and a Roelca agent will reply with the price.',
   },
+  emailHint: {
+    es: 'También te enviamos una copia por correo: da clic en «Confirmar mi correo».',
+    en: 'We also emailed you a copy: click «Confirm my email».',
+  },
+  whatsAppSent: { es: 'Abrir WhatsApp para enviar', en: 'Open WhatsApp to send' },
   failedTitle: { es: 'No pudimos enviar tu solicitud por correo', en: 'We could not send your request by email' },
   failedHint: {
     es: 'Envíanosla por WhatsApp y te respondemos enseguida.',
@@ -32,15 +37,15 @@ const QuoteResult = ({ outcome }: QuoteResultProps) => {
   const { language, t } = useLanguage();
 
   const wasSent = outcome.folio !== '';
-  const sentTitle =
-    language === 'en' ? `Request ${outcome.folio} sent to ${outcome.email}` : `Solicitud ${outcome.folio} enviada a ${outcome.email}`;
+  const sentTitle = language === 'en' ? `Quote request ${outcome.folio}` : `Solicitud de cotización ${outcome.folio}`;
 
   return (
     <div className={`quote-result${wasSent ? '' : ' quote-result--failed'}`} role="status">
       <p className="quote-result__title">{wasSent ? sentTitle : t(TEXT.failedTitle)}</p>
       <p className="quote-result__hint">{t(wasSent ? TEXT.sentHint : TEXT.failedHint)}</p>
+      {wasSent && outcome.email && <p className="quote-result__hint">{t(TEXT.emailHint)}</p>}
       <a className="button button--whatsapp quote-result__whatsapp" href={outcome.whatsAppUrl} rel="noopener" target="_blank">
-        {t(TEXT.whatsApp)}
+        {t(wasSent ? TEXT.whatsAppSent : TEXT.whatsApp)}
       </a>
     </div>
   );

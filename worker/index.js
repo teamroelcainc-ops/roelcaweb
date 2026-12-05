@@ -3,6 +3,7 @@
 // vive en functions/api/ y aquí solo se reparte la solicitud. Lo demás lo sirve Cloudflare tal cual.
 import * as aprobar from '../functions/api/aprobar.js';
 import * as buzon from '../functions/api/buzon.js';
+import * as confirmar from '../functions/api/confirmar.js';
 import * as constancia from '../functions/api/constancia.js';
 import * as cotizacion from '../functions/api/cotizacion.js';
 import * as datos from '../functions/api/datos.js';
@@ -13,6 +14,7 @@ import * as valoracion from '../functions/api/valoracion.js';
 const ROUTES = {
   '/api/aprobar': aprobar,
   '/api/buzon': buzon,
+  '/api/confirmar': confirmar,
   '/api/constancia': constancia,
   '/api/cotizacion': cotizacion,
   '/api/datos': datos,

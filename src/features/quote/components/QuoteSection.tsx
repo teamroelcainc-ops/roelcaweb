@@ -49,20 +49,20 @@ const QuoteSection = () => {
   };
 
   // Si el correo no sale (sin conexión, servidor caído), la cotización no se pierde: se ofrece por WhatsApp.
-  const sendQuote = async (contact: QuoteContact) => {
+  // Cotizar = registrar el folio (aviso a Roelca por correo) y abrir WhatsApp con la cotización lista.
+  const sendQuote = async (contact: QuoteContact, smsToken: string) => {
     let folio = '';
 
     try {
-      folio = await submitQuote(buildQuoteRequest(language, services, contact));
+      folio = await submitQuote(buildQuoteRequest(language, services, contact, smsToken));
     } catch {
       folio = '';
     }
 
-    setOutcome({
-      folio,
-      email: contact.email,
-      whatsAppUrl: buildWhatsAppUrl(buildQuoteWhatsAppMessage(language, services, contact, folio)),
-    });
+    const whatsAppUrl = buildWhatsAppUrl(buildQuoteWhatsAppMessage(language, services, contact, folio));
+    // Si el navegador bloquea la ventana, queda el botón grande de la pantalla de resultado.
+    window.open(whatsAppUrl, '_blank', 'noopener');
+    setOutcome({ folio, email: contact.email, whatsAppUrl });
     setServices([]);
     setWasJustAdded(false);
   };

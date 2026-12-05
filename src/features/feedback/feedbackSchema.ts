@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { DEFAULT_COUNTRY_CODE, countryCodeSchema, nationalDigits } from '../../shared/forms/phone';
 
 // Buzón: queja, sugerencia o felicitación para Gerencia. El servidor (/api/buzon) vuelve a validar:
 // esto es para avisar al visitante antes de enviar, no una medida de seguridad.
@@ -34,6 +35,7 @@ export const feedbackSchema = z
     contact: z.string().trim().max(160, 'tooLong'),
     name: z.string().trim().max(120, 'tooLong'),
     company: z.string().trim().max(160, 'tooLong'),
+    countryCode: countryCodeSchema,
     phone: z.string().trim().max(40, 'tooLong'),
     email: z.string().trim().max(160, 'tooLong'),
     reference: z.string().trim().max(60, 'tooLong'),
@@ -57,7 +59,7 @@ export const feedbackSchema = z
     if (feedback.company === '') addIssue('company', 'companyRequired');
 
     if (feedback.phone === '') addIssue('phone', 'phoneRequired');
-    else if (!isPhone(feedback.phone)) addIssue('phone', 'phoneInvalid');
+    else if (nationalDigits(feedback.phone, feedback.countryCode) === null) addIssue('phone', 'phoneInvalid');
 
     if (feedback.email === '') addIssue('email', 'emailRequired');
     else if (!isEmail(feedback.email)) addIssue('email', 'emailInvalid');
@@ -75,6 +77,7 @@ export const EMPTY_FEEDBACK: Feedback = {
   contact: '',
   name: '',
   company: '',
+  countryCode: DEFAULT_COUNTRY_CODE,
   phone: '',
   email: '',
   reference: '',

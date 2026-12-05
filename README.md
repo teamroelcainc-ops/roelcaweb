@@ -50,18 +50,19 @@ En `npm run dev` no corre el servidor `/api`: los formularios muestran su mensaj
 2. Build command: `npm run build`. Deploy command: `npx wrangler deploy`. Variable de compilación `NODE_VERSION` = `22`.
 3. _Settings → Variables and Secrets_ (las llaves, como «Secret»):
 
-| Variable                           | Valor                                                                                        |
-| ---------------------------------- | -------------------------------------------------------------------------------------------- |
-| `RESEND_API_KEY`                   | la llave de Resend                                                                           |
-| `MAIL_FROM`                        | `Roelca <cotizaciones@roelca.com>`                                                           |
-| `MAIL_COTIZACIONES`                | correos que reciben cotizaciones, separados por coma                                         |
-| `MAIL_RH`                          | correos que reciben solicitudes de empleo y de constancias laborales                         |
-| `MAIL_ADMIN`                       | correos que reciben solicitudes de constancias comerciales (si falta, se usa `MAIL_RH`)      |
-| `MAIL_GERENCIA`                    | correos que reciben el buzón y las valoraciones                                              |
-| `APPROVE_KEY`                      | texto secreto largo para firmar los enlaces de Aprobar / No publicar                         |
-| `RATE_KEY`                         | opcional: si se define, el enlace de valoración debe traer `t` firmado (lo genera RoelcApp)  |
-| `BANXICO_TOKEN`                    | token gratuito de https://www.banxico.org.mx/SieAPIRest/ (tipo de cambio DOF, serie SF60653) |
-| `ROELCAPP_WEBHOOK`, `ROELCAPP_KEY` | opcional, Fase 2: para registrar cotizaciones en RoelcApp                                    |
+| Variable                           | Valor                                                                                                                 |
+| ---------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `RESEND_API_KEY`                   | la llave de Resend                                                                                                    |
+| `MAIL_FROM`                        | `Roelca <cotizaciones@roelca.com>`                                                                                    |
+| `MAIL_COTIZACIONES`                | correos que reciben cotizaciones, separados por coma                                                                  |
+| `MAIL_RH`                          | correos que reciben solicitudes de empleo y de constancias laborales                                                  |
+| `MAIL_ADMIN`                       | correos que reciben solicitudes de constancias comerciales (si falta, se usa `MAIL_RH`)                               |
+| `MAIL_GERENCIA`                    | correos que reciben el buzón y las valoraciones                                                                       |
+| `CONFIRM_KEY`                      | opcional: llave para firmar los enlaces «Confirmar mi correo» de las cotizaciones (si falta, se usa `RESEND_API_KEY`) |
+| `APPROVE_KEY`                      | texto secreto largo para firmar los enlaces de Aprobar / No publicar                                                  |
+| `RATE_KEY`                         | opcional: si se define, el enlace de valoración debe traer `t` firmado (lo genera RoelcApp)                           |
+| `BANXICO_TOKEN`                    | token gratuito de https://www.banxico.org.mx/SieAPIRest/ (tipo de cambio DOF, serie SF60653)                          |
+| `ROELCAPP_WEBHOOK`, `ROELCAPP_KEY` | opcional, Fase 2: para registrar cotizaciones en RoelcApp                                                             |
 
 4. Opiniones (opcional): crear un espacio **KV** llamado `roelca-resenas`, pegar su id en `wrangler.jsonc` (ahí está la línea, comentada) y volver a publicar. Sin esto el sitio funciona igual; solo no aparece la sección «Opiniones».
 5. Probar con la dirección `*.workers.dev` que da Cloudflare antes de cambiar el dominio: una cotización, el buzón, una constancia, una solicitud de empleo y las ligas viejas (`/historia`, `/servicios`, `/contacto`).

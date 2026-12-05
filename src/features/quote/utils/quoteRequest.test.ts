@@ -22,7 +22,7 @@ const services: QuotedService[] = [
   },
 ];
 
-const contact: QuoteContact = { name: 'Ana Pérez', company: 'Acme', email: 'ana@acme.com', whatsapp: '8671964690' };
+const contact: QuoteContact = { name: 'Ana Pérez', company: 'Acme', email: 'ana@acme.com', countryCode: '+52', whatsapp: '867 196 4690' };
 
 describe('solicitud a /api/cotizacion', () => {
   it('lleva los dos idiomas del renglón, el detalle en español y el contacto', () => {
@@ -32,7 +32,8 @@ describe('solicitud a /api/cotizacion', () => {
         { leyenda_es: services[0]?.legend.es, leyenda_en: services[0]?.legend.en, detalle: '' },
         { leyenda_es: services[1]?.legend.es, leyenda_en: services[1]?.legend.en, detalle: 'Origen: Monterrey\nDestino: Laredo' },
       ],
-      contacto: { nombre: 'Ana Pérez', empresa: 'Acme', correo: 'ana@acme.com', whatsapp: '8671964690' },
+      contacto: { nombre: 'Ana Pérez', empresa: 'Acme', correo: 'ana@acme.com', whatsapp: '+528671964690' },
+      verificacion: '',
     });
   });
 });

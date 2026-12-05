@@ -19,3 +19,15 @@
 .quote-contact__submit {
   width: 100%;
 }
+
+.quote-contact__hint {
+  color: var(--color-text-on-dark-body);
+  font-size: 13px;
+  margin: 0 0 8px;
+  text-align: center;
+}
+
+.quote-contact__phone-column {
+  flex: 1 1 200px;
+  min-width: 0;
+}

@@ -1,4 +1,5 @@
 import type { Language } from '../../../shared/i18n/language';
+import { phoneE164 } from '../../../shared/forms/phone';
 import type { QuoteContact } from '../contactSchema';
 import type { QuotedService } from '../types';
 
@@ -7,9 +8,16 @@ export type QuoteRequest = {
   lang: Language;
   servicios: { leyenda_es: string; leyenda_en: string; detalle: string }[];
   contacto: { nombre: string; empresa: string; correo: string; whatsapp: string };
+  /** Credencial de Firebase al confirmar el código por SMS: el servidor la revisa y marca el WhatsApp verificado. */
+  verificacion: string;
 };
 
-export const buildQuoteRequest = (language: Language, services: readonly QuotedService[], contact: QuoteContact): QuoteRequest => ({
+export const buildQuoteRequest = (
+  language: Language,
+  services: readonly QuotedService[],
+  contact: QuoteContact,
+  smsToken = '',
+): QuoteRequest => ({
   lang: language,
   servicios: services.map((service) => ({
     leyenda_es: service.legend.es,
@@ -17,7 +25,14 @@ export const buildQuoteRequest = (language: Language, services: readonly QuotedS
     // Roelca lee el detalle en español, sin importar el idioma del visitante.
     detalle: service.detail.es,
   })),
-  contacto: { nombre: contact.name, empresa: contact.company, correo: contact.email, whatsapp: contact.whatsapp },
+  // El WhatsApp va con lada (E.164) para que Roelca pueda abrir el chat directo desde el correo.
+  contacto: {
+    nombre: contact.name,
+    empresa: contact.company,
+    correo: contact.email,
+    whatsapp: phoneE164(contact.whatsapp, contact.countryCode),
+  },
+  verificacion: smsToken,
 });
 
 const DETAIL_INDENT = '\n   ';
