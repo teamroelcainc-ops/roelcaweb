@@ -36,7 +36,7 @@ export const LOAD_TYPE_LABELS: Record<LoadType, BilingualText> = {
 export const REGULAR_LOAD_LABEL: BilingualText = { es: 'Regular', en: 'Regular' };
 
 export const TRAILER_TYPE_LABELS: Record<TrailerType, BilingualText> = {
-  dryVan: { es: 'Caja', en: 'Dry van' },
+  dryVan: { es: 'Caja', en: 'Dry Van' },
   flatbed: { es: 'Plana', en: 'Flatbed' },
   other: { es: 'Otro', en: 'Other' },
 };

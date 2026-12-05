@@ -10,7 +10,7 @@ const importCrossing = draft({ serviceType: 'crossing', operation: 'import', cus
 describe('renglón del servicio', () => {
   it('cruce de importación: remolque, carga en femenino, aduana y sentido', () => {
     expect(buildServiceLegend(importCrossing, 'es')).toBe('Cruce de Importación - Caja - Cargada - 240 Laredo - Laredo - Nuevo Laredo');
-    expect(buildServiceLegend(importCrossing, 'en')).toBe('Crossing (Import) - Dry van - Loaded - 240 Laredo - Laredo - Nuevo Laredo');
+    expect(buildServiceLegend(importCrossing, 'en')).toBe('Import - Cross-Border - Dry Van - Loaded - 240 Laredo - Laredo - Nuevo Laredo');
   });
 
   it('cruce de exportación va de Nuevo Laredo a Laredo', () => {
@@ -47,13 +47,13 @@ describe('renglón del servicio', () => {
       destination: { country: 'unitedStates', zip: '78041', state: 'Texas', city: 'Laredo' },
     });
     expect(buildServiceLegend(freight, 'es')).toBe('Flete de Exportación - Caja - Cargada - 240 Laredo - Monterrey a Laredo');
-    expect(buildServiceLegend(freight, 'en')).toBe('Freight (Export) - Dry van - Loaded - 240 Laredo - Monterrey to Laredo');
+    expect(buildServiceLegend(freight, 'en')).toBe('Export - Freight - Dry Van - Loaded - 240 Laredo - Monterrey to Laredo');
   });
 
   it('flete consolidado nacional: sin remolque, carga «Regular» y sin aduana', () => {
     const consolidated = draft({ serviceType: 'freight', freightType: 'consolidated', operation: 'domestic', load: 'loaded' });
     expect(buildServiceLegend(consolidated, 'es')).toBe('Flete Consolidado Nacional - Regular - Origen a Destino');
-    expect(buildServiceLegend(consolidated, 'en')).toBe('Consolidated freight (Domestic) - Regular - Origin to Destination');
+    expect(buildServiceLegend(consolidated, 'en')).toBe('Domestic - Consolidated Freight - Regular - Origin to Destination');
   });
 
   it('movimiento: ciudad y lugares', () => {
@@ -66,7 +66,7 @@ describe('renglón del servicio', () => {
       moveDestination: 'Bodega 4',
     });
     expect(buildServiceLegend(move, 'es')).toBe('Movimiento - Caja - Vacía - Laredo, TX - Patio Roelca a Bodega 4');
-    expect(buildServiceLegend(move, 'en')).toBe('Local move - Dry van - Empty - Laredo, TX - Patio Roelca to Bodega 4');
+    expect(buildServiceLegend(move, 'en')).toBe('Local Move - Dry Van - Empty - Laredo, TX - Patio Roelca to Bodega 4');
   });
 
   it('otro servicio', () => {
