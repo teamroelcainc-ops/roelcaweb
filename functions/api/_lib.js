@@ -51,3 +51,19 @@ export const plantillaCliente = (cuerpo, en) => `<!doctype html><html lang="${en
   : 'Recibes este correo porque solicitaste una cotización en roelca.com.'}<br>Roelcainc, S.A. de C.V. · Mar de las Antillas #947, Col. La Paz, Nuevo Laredo, Tamaulipas, C.P. 88290 · www.roelca.com</p>
 </div></body></html>`;
 
+// ── Confirmación de correo con un clic (cotizaciones) ─────────────────────────
+// La firma evita que alguien confirme un folio ajeno. Llave: CONFIRM_KEY (opcional) o, si no existe,
+// la propia RESEND_API_KEY, que ya es secreta. Sin guardar nada: el folio y el correo viajan en el enlace.
+const llaveConfirmar = (env) => env.CONFIRM_KEY || env.RESEND_API_KEY || '';
+
+export async function enlaceConfirmarCorreo(env, origen, { folio: f, correo, lang }) {
+  const s = await sign(llaveConfirmar(env), `${f}|${String(correo).toLowerCase()}`);
+  const q = new URLSearchParams({ f, e: correo, l: lang, s });
+  return `${origen}/api/confirmar?${q}`;
+}
+
+export async function firmaConfirmarValida(env, { folio: f, correo, firma }) {
+  if (!llaveConfirmar(env) || !f || !correo || !firma) return false;
+  return firma === (await sign(llaveConfirmar(env), `${f}|${String(correo).toLowerCase()}`));
+}
+
