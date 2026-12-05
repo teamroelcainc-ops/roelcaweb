@@ -8,7 +8,7 @@ const services: QuotedService[] = [
     id: 'a',
     legend: {
       es: 'Cruce de Importación - Caja - Cargada - 240 Laredo - Laredo - Nuevo Laredo',
-      en: 'Crossing (Import) - Dry van - Loaded - 240 Laredo - Laredo - Nuevo Laredo',
+      en: 'Import - Cross-Border - Dry Van - Loaded - 240 Laredo - Laredo - Nuevo Laredo',
     },
     detail: { es: '', en: '' },
   },
@@ -16,7 +16,7 @@ const services: QuotedService[] = [
     id: 'b',
     legend: {
       es: 'Flete de Exportación - Caja - Cargada - 240 Laredo - Monterrey a Laredo',
-      en: 'Freight (Export) - Dry van - Loaded - 240 Laredo - Monterrey to Laredo',
+      en: 'Export - Freight - Dry Van - Loaded - 240 Laredo - Monterrey to Laredo',
     },
     detail: { es: 'Origen: Monterrey\nDestino: Laredo', en: 'Origin: Monterrey\nDestination: Laredo' },
   },
@@ -51,7 +51,7 @@ describe('mensaje de WhatsApp de la cotización', () => {
 
   it('en inglés y sin empresa', () => {
     const message = buildQuoteWhatsAppMessage('en', services, { ...contact, company: '' }, 'COT-1');
-    expect(message.startsWith("Hi Roelca, this is Ana Pérez. I'd like quote COT-1:\n1. Crossing (Import)")).toBe(true);
+    expect(message.startsWith("Hi Roelca, this is Ana Pérez. I'd like quote COT-1:\n1. Import - Cross-Border")).toBe(true);
     expect(message.endsWith('Email: ana@acme.com')).toBe(true);
   });
 

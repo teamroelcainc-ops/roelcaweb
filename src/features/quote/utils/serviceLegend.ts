@@ -13,7 +13,7 @@ const OPERATION_LABELS: Record<OperationType, BilingualText> = {
 };
 
 const TRAILER_LABELS: Record<TrailerType, BilingualText> = {
-  dryVan: { es: 'Caja', en: 'Dry van' },
+  dryVan: { es: 'Caja', en: 'Dry Van' },
   flatbed: { es: 'Plana', en: 'Flatbed' },
   other: { es: 'Otro', en: 'Other' },
 };
@@ -34,17 +34,17 @@ const DESTINATION: BilingualText = { es: 'Destino', en: 'Destination' };
 const routeText = (origin: string, destination: string, language: Language): string =>
   `${origin.trim() || ORIGIN[language]}${language === 'en' ? ' to ' : ' a '}${destination.trim() || DESTINATION[language]}`;
 
-/** «Cruce de Importación» / «Crossing (Import)». */
+/** «Cruce de Importación» / «Import - Cross-Border». */
 const serviceName = (draft: ServiceDraft, language: Language): string => {
-  if (draft.serviceType === 'localMove') return language === 'en' ? 'Local move' : 'Movimiento';
+  if (draft.serviceType === 'localMove') return language === 'en' ? 'Local Move' : 'Movimiento';
 
   const isConsolidated = isConsolidatedFreight(draft);
   const isFreight = draft.serviceType === 'freight';
   const operation = draft.operation ? OPERATION_LABELS[draft.operation][language] : '';
 
   if (language === 'en') {
-    const name = isConsolidated ? 'Consolidated freight' : isFreight ? 'Freight' : 'Crossing';
-    return `${name} (${operation})`;
+    const name = isConsolidated ? 'Consolidated Freight' : isFreight ? 'Freight' : 'Cross-Border';
+    return `${operation} - ${name}`;
   }
 
   const name = isConsolidated ? 'Flete Consolidado' : isFreight ? 'Flete' : 'Cruce';
