@@ -1,4 +1,5 @@
 import type { Language } from '../../../shared/i18n/language';
+import { phoneE164 } from '../../../shared/forms/phone';
 import type { QuoteContact } from '../contactSchema';
 import type { QuotedService } from '../types';
 
@@ -17,7 +18,13 @@ export const buildQuoteRequest = (language: Language, services: readonly QuotedS
     // Roelca lee el detalle en español, sin importar el idioma del visitante.
     detalle: service.detail.es,
   })),
-  contacto: { nombre: contact.name, empresa: contact.company, correo: contact.email, whatsapp: contact.whatsapp },
+  // El WhatsApp va con lada (E.164) para que Roelca pueda abrir el chat directo desde el correo.
+  contacto: {
+    nombre: contact.name,
+    empresa: contact.company,
+    correo: contact.email,
+    whatsapp: phoneE164(contact.whatsapp, contact.countryCode),
+  },
 });
 
 const DETAIL_INDENT = '\n   ';

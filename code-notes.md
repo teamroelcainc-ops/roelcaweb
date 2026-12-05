@@ -39,12 +39,12 @@
 
 ## Línea base
 
-| Comprobación | 2026-11-29 (inicio) | Actual |
-| --- | --- | --- |
-| `tsc -b` | 0 errores | 0 errores |
-| `eslint .` | 26 problemas (25 errores, 1 aviso) | 25 problemas (24 errores, 1 aviso): `node scripts/check-lint-baseline.mjs` |
-| Tests | No había | App: 15 (`npm test`) · Functions: 39 (`cd functions && npm test`) · Rules: 15 (`cd tests/rules && npm test`, requiere emulador) |
-| `npm run build` | Correcto (aviso: chunk de 649 kB) | Correcto |
+| Comprobación    | 2026-11-29 (inicio)                | Actual                                                                                                                          |
+| --------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `tsc -b`        | 0 errores                          | 0 errores                                                                                                                       |
+| `eslint .`      | 26 problemas (25 errores, 1 aviso) | 25 problemas (24 errores, 1 aviso): `node scripts/check-lint-baseline.mjs`                                                      |
+| Tests           | No había                           | App: 15 (`npm test`) · Functions: 39 (`cd functions && npm test`) · Rules: 15 (`cd tests/rules && npm test`, requiere emulador) |
+| `npm run build` | Correcto (aviso: chunk de 649 kB)  | Correcto                                                                                                                        |
 
 Regla: no empeorar estos números. Si el lint mejora, baja `BASELINE` en `scripts/check-lint-baseline.mjs`.
 
@@ -90,12 +90,13 @@ Regla: no empeorar estos números. Si el lint mejora, baja `BASELINE` en `script
 1. Cambia el proyecto `rosales-app-fbc3e` a Blaze. Instala el CLI (`npm i -g firebase-tools`) y ejecuta `firebase login`.
 2. `cd functions`, `npm install` y `npm test`.
 3. **Email (Gmail):** activa la verificación en 2 pasos en la cuenta que envía y crea una contraseña de aplicación. Luego ejecuta `firebase functions:secrets:set SMTP_PASSWORD`. Con Zoho u Outlook se usa la contraseña SMTP de ese proveedor.
-4. **SMS (Twilio):** compra un número o crea un Messaging Service. En *Messaging → Settings → Geo permissions* habilita **Venezuela**. Luego ejecuta `firebase functions:secrets:set TWILIO_AUTH_TOKEN`.
+4. **SMS (Twilio):** compra un número o crea un Messaging Service. En _Messaging → Settings → Geo permissions_ habilita **Venezuela**. Luego ejecuta `firebase functions:secrets:set TWILIO_AUTH_TOKEN`.
 5. `firebase deploy --only functions`. La primera vez pide `SMTP_USER`, `TWILIO_ACCOUNT_SID` y `TWILIO_FROM` (los demás tienen valor por defecto) y los guarda en `functions/.env.rosales-app-fbc3e`. Esos valores no son secretos y pueden ir al repo.
 6. En la app: Configuración → Avisos de vencimiento → "Enviar prueba" a tu correo y a tu teléfono. Si llegan bien, activa los canales y guarda.
 7. Revisa los resultados con `firebase functions:log` y en la colección `reward_notifications`. Para ejecutarla sin esperar a las 9:00: Google Cloud Console → Cloud Scheduler → "Forzar ejecución". Avisará a **todos** los clientes que estén dentro del plazo.
 
 **Prueba sin clientes reales (sirve en Spark):**
+
 - Crea `functions/.env.local` con `SMTP_USER`, `TWILIO_ACCOUNT_SID` y `TWILIO_FROM`, y `functions/.secret.local` con `SMTP_PASSWORD` y `TWILIO_AUTH_TOKEN`. Ambos están en `.gitignore` por `*.local`.
 - Terminal 1: `firebase emulators:start --only firestore --project demo-rosales-app`.
 - En la UI del emulador crea:
@@ -112,3 +113,5 @@ Regla: no empeorar estos números. Si el lint mejora, baja `BASELINE` en `script
 - `index.css`: las clases del login viejo (`login-wrapper`, `login-card`, `login-header`, `input-with-icon`, `login-options`, `btn-link`, `btn-block`, `divider`, `btn-login-outline`) ya no se usan. `login-error` no existe, pero `Users.tsx` la usa, así que sus errores se ven sin estilo.
 
 - Correo de confirmación al cliente (cotización): sale desde el buzón de cotizaciones (mismo remitente y respuesta, sin Reply-To distinto, que Outlook/Hotmail marcan como sospechoso), con plantilla completa, pie con datos de Roelcainc y versión en texto. Llegaba a Junk en Hotmail.
+- Cotizador: WhatsApp con selector de lada (+52 México / +1 EUA), exige 10 dígitos sin lada y manda E.164 (+52…) a /api/cotizacion; el correo interno lo muestra como enlace wa.me. Input del teléfono con width:0 + flex:1 para que no se salga de la tarjeta en celular.
+- Teléfonos de Bolsa de trabajo y Buzón (queja): mismo selector de lada con el componente compartido src/shared/forms/PhoneField (+ phone.ts: nationalDigits, phoneE164). Constancias y el contacto opcional del Buzón aceptan correo o teléfono en un solo campo: se dejaron así.

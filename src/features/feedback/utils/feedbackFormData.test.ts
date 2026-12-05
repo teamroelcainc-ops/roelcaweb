@@ -42,7 +42,7 @@ describe('solicitud a /api/buzon', () => {
     expect(formData.get('tipo')).toBe('queja');
     expect(formData.get('nombre')).toBe('Ana Pérez');
     expect(formData.get('empresa')).toBe('Acme');
-    expect(formData.get('telefono')).toBe('8671964690');
+    expect(formData.get('telefono')).toBe('+528671964690');
     expect(formData.get('correo')).toBe('ana@acme.com');
     // El servidor responde a `contacto` si `correo` faltara: en una queja es el mismo correo.
     expect(formData.get('contacto')).toBe('ana@acme.com');

@@ -1,5 +1,11 @@
 import { json, esc, folio, sendMail, isEmail, plantillaCliente, primerCorreo } from './_lib.js';
 
+// WhatsApp como enlace que abre el chat (wa.me usa el número internacional sin "+").
+const waLink = (numero) => {
+  const digitos = String(numero || '').replace(/\D/g, '');
+  return digitos.length >= 11 ? `<a href="https://wa.me/${digitos}">${esc(numero)}</a>` : esc(numero);
+};
+
 // POST /api/cotizacion  { lang, servicios:[{leyenda_es, leyenda_en, detalle}], contacto:{nombre, empresa, correo, whatsapp} }
 export async function onRequestPost({ request, env }) {
   let b;
@@ -16,7 +22,7 @@ export async function onRequestPost({ request, env }) {
     to: (env.MAIL_COTIZACIONES || 'cotizaciones@roelca.com').split(','),
     replyTo: c.correo,
     subject: `Nueva cotización ${f} · ${c.empresa || c.nombre} · ${servicios.length} servicio(s)`,
-    html: `<h2>Cotización ${f}</h2><p><b>${esc(c.nombre)}</b> ${c.empresa ? '· ' + esc(c.empresa) : ''}<br>Correo: ${esc(c.correo)}<br>WhatsApp: ${esc(c.whatsapp)}<br>Idioma: ${en ? 'inglés' : 'español'}</p><ol>${lista}</ol>`,
+    html: `<h2>Cotización ${f}</h2><p><b>${esc(c.nombre)}</b> ${c.empresa ? '· ' + esc(c.empresa) : ''}<br>Correo: ${esc(c.correo)}<br>WhatsApp: ${waLink(c.whatsapp)}<br>Idioma: ${en ? 'inglés' : 'español'}</p><ol>${lista}</ol>`,
   });
   // 2) Confirmación al cliente
   //    Sale desde el buzón de cotizaciones (mismo remitente y respuesta): Outlook marca un Reply-To distinto.
