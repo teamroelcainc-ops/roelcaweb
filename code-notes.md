@@ -110,3 +110,5 @@ Regla: no empeorar estos números. Si el lint mejora, baja `BASELINE` en `script
 - Migrar los estilos en línea, `alert`/`confirm` y los helpers repetidos de los archivos viejos. Es un refactor por archivo, sin cambio de comportamiento, para hacer después de la entrega.
 - Validación de tipos de datos en las Security Rules (hoy controlan quién escribe, no qué forma tienen los datos).
 - `index.css`: las clases del login viejo (`login-wrapper`, `login-card`, `login-header`, `input-with-icon`, `login-options`, `btn-link`, `btn-block`, `divider`, `btn-login-outline`) ya no se usan. `login-error` no existe, pero `Users.tsx` la usa, así que sus errores se ven sin estilo.
+
+- Correo de confirmación al cliente (cotización): sale desde el buzón de cotizaciones (mismo remitente y respuesta, sin Reply-To distinto, que Outlook/Hotmail marcan como sospechoso), con plantilla completa, pie con datos de Roelcainc y versión en texto. Llegaba a Junk en Hotmail.
