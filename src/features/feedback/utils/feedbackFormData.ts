@@ -1,5 +1,6 @@
 import type { Language } from '../../../shared/i18n/language';
 import type { Feedback, FeedbackType } from '../feedbackSchema';
+import { phoneE164 } from '../../../shared/forms/phone';
 
 /** Como llama el servidor a cada tipo (functions/api/buzon.js). */
 const SERVER_TYPE: Record<FeedbackType, string> = {
@@ -26,7 +27,7 @@ export const buildFeedbackFormData = (feedback: Feedback, language: Language): F
 
   formData.append('nombre', feedback.name);
   formData.append('empresa', feedback.company);
-  formData.append('telefono', feedback.phone);
+  formData.append('telefono', phoneE164(feedback.phone, feedback.countryCode));
   formData.append('correo', feedback.email);
   formData.append('contacto', feedback.email);
   formData.append('referencia', feedback.reference);

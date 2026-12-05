@@ -1,0 +1,19 @@
+/* Lada + número en la misma línea. Más específico que `.field input` / `.field select` (global.css),
+   que les dan width: 100%. */
+.phone-field__row {
+  display: flex;
+  gap: 8px;
+  min-width: 0;
+}
+
+.field .phone-field__row input {
+  /* width 0 + crecer: si no, el ancho natural del input empuja el campo fuera de la tarjeta en celular. */
+  flex: 1 1 0;
+  min-width: 0;
+  width: 0;
+}
+
+.field .phone-field__row .phone-field__country {
+  flex: 0 0 auto;
+  width: auto;
+}
