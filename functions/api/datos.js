@@ -14,14 +14,35 @@ async function clima() {
   return out;
 }
 
-// Banxico SIE, serie SF60653 = tipo de cambio FIX publicado en el DOF. Token gratuito en https://www.banxico.org.mx/SieAPIRest/
-// Fase 2: tomarlo de RoelcApp para que coincida con facturación.
-async function dof(env) {
+// Tipo de cambio del DOF: el MISMO que usa RoelcApp para facturar (función pública tipoCambioPublico, que
+// lee su tabla tipo_cambio; la llena cada medianoche con Banxico). Si RoelcApp no responde o su bandera está
+// apagada y hay BANXICO_TOKEN, se usa Banxico directo (serie SF60653 = FIX publicado en el DOF).
+const URL_TC_ROELCAPP = 'https://us-central1-roelcaapp.cloudfunctions.net/tipoCambioPublico';
+
+async function dofDeRoelcapp(env) {
+  const r = await fetch(env.TC_ROELCAPP_URL || URL_TC_ROELCAPP, { headers: { Accept: 'application/json' } });
+  if (!r.ok) return null;
+  const d = await r.json();
+  const valor = Number(String(d?.tcDof ?? '').replace(',', ''));
+  return Number.isFinite(valor) && valor > 0 ? { valor, fecha: String(d.fecha ?? '') } : null;
+}
+
+async function dofDeBanxico(env) {
   if (!env.BANXICO_TOKEN) return null;
   const r = await fetch(`https://www.banxico.org.mx/SieAPIRest/service/v1/series/SF60653/datos/oportuno?token=${env.BANXICO_TOKEN}`);
   const d = await r.json();
   const x = d?.bmx?.series?.[0]?.datos?.[0];
   return x ? { valor: Number(String(x.dato).replace(',', '')), fecha: x.fecha } : null;
+}
+
+async function dof(env) {
+  try {
+    const deRoelcapp = await dofDeRoelcapp(env);
+    if (deRoelcapp) return deRoelcapp;
+  } catch {
+    // RoelcApp no respondió: se intenta con Banxico.
+  }
+  return dofDeBanxico(env);
 }
 
 // Tiempos de espera de CBP (archivo público XML). VERIFICAR los nombres de cruce en el XML al publicar.
