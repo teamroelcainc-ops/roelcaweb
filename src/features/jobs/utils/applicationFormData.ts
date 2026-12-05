@@ -1,6 +1,7 @@
 import type { Language } from '../../../shared/i18n/language';
 import type { JobApplication } from '../applicationSchema';
 import { isDriverPosition } from '../vacancies';
+import { phoneE164 } from '../../../shared/forms/phone';
 
 /**
  * Cuerpo que espera POST /api/empleo (functions/api/empleo.js). Los nombres de los campos van en
@@ -12,7 +13,7 @@ export const buildApplicationFormData = (application: JobApplication, language: 
 
   formData.append('puesto', application.position);
   formData.append('nombre', application.fullName);
-  formData.append('telefono', application.phone);
+  formData.append('telefono', phoneE164(application.phone, application.countryCode));
   formData.append('correo', application.email);
   formData.append('ciudad', application.city);
   formData.append('mensaje', application.about);

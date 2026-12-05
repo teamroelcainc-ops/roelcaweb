@@ -20,7 +20,7 @@ describe('solicitud a /api/empleo', () => {
     expect(Object.fromEntries(formData.entries())).toEqual({
       puesto: 'Operador de tractocamión (quinta rueda)',
       nombre: 'Luis Ramos',
-      telefono: '8671964690',
+      telefono: '+528671964690',
       correo: 'luis@correo.com',
       ciudad: 'Nuevo Laredo',
       mensaje: 'Disponible de inmediato',

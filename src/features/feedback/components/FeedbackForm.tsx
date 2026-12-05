@@ -2,6 +2,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import RadioPills from '../../../shared/components/RadioPills';
+import PhoneField from '../../../shared/forms/PhoneField';
 import { useFieldErrors } from '../../../shared/forms/useFieldErrors';
 import { useLanguage } from '../../../shared/i18n/LanguageContext';
 import type { BilingualText } from '../../../shared/i18n/language';
@@ -97,7 +98,7 @@ const ERROR_MESSAGES: Record<string, BilingualText> = {
   nameRequired: { es: 'Escribe tu nombre.', en: 'Enter your name.' },
   companyRequired: { es: 'Escribe tu empresa.', en: 'Enter your company.' },
   phoneRequired: { es: 'Escribe tu teléfono.', en: 'Enter your phone number.' },
-  phoneInvalid: { es: 'El teléfono lleva al menos 10 dígitos.', en: 'The phone number needs at least 10 digits.' },
+  phoneInvalid: { es: 'El teléfono lleva 10 dígitos (sin la lada).', en: 'The phone number needs 10 digits (without the country code).' },
   emailRequired: { es: 'Escribe tu correo.', en: 'Enter your email.' },
   emailInvalid: { es: 'Revisa el correo: le falta algo.', en: 'Check the email address: something is missing.' },
   evidenceTooMany: { es: 'Adjunta hasta 5 archivos.', en: 'Attach up to 5 files.' },
@@ -205,17 +206,16 @@ const FeedbackForm = () => {
               </label>
             </div>
             <div className="form-row">
-              <label className="field field--on-light">
-                {t(TEXT.phone)}
-                <input
-                  autoComplete="tel"
-                  inputMode="tel"
-                  placeholder={t(TEXT.phonePlaceholder)}
-                  {...errorProps('phone')}
-                  {...register('phone')}
-                />
-                {renderError('phone')}
-              </label>
+              <PhoneField
+                className="field--on-light"
+                country={register('countryCode')}
+                error={renderError('phone')}
+                errorAttributes={errorProps('phone')}
+                id="feedback-phone"
+                label={t(TEXT.phone)}
+                phone={register('phone')}
+                placeholder={t(TEXT.phonePlaceholder)}
+              />
               <label className="field field--on-light">
                 {t(TEXT.email)}
                 <input autoComplete="email" type="email" {...errorProps('email')} {...register('email')} />

@@ -1,5 +1,5 @@
 import type { Language } from '../../../shared/i18n/language';
-import { whatsappE164 } from '../contactSchema';
+import { phoneE164 } from '../../../shared/forms/phone';
 import type { QuoteContact } from '../contactSchema';
 import type { QuotedService } from '../types';
 
@@ -23,7 +23,7 @@ export const buildQuoteRequest = (language: Language, services: readonly QuotedS
     nombre: contact.name,
     empresa: contact.company,
     correo: contact.email,
-    whatsapp: whatsappE164(contact.whatsapp, contact.countryCode),
+    whatsapp: phoneE164(contact.whatsapp, contact.countryCode),
   },
 });
 

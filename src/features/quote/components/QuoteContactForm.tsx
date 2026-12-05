@@ -3,7 +3,8 @@ import { useForm } from 'react-hook-form';
 import { useFieldErrors } from '../../../shared/forms/useFieldErrors';
 import { useLanguage } from '../../../shared/i18n/LanguageContext';
 import type { BilingualText } from '../../../shared/i18n/language';
-import { COUNTRY_CODES, EMPTY_QUOTE_CONTACT, quoteContactSchema } from '../contactSchema';
+import PhoneField from '../../../shared/forms/PhoneField';
+import { EMPTY_QUOTE_CONTACT, quoteContactSchema } from '../contactSchema';
 import type { QuoteContact } from '../contactSchema';
 import './QuoteContactForm.css';
 
@@ -20,7 +21,6 @@ const TEXT = {
   email: { es: 'Correo', en: 'Email' },
   emailPlaceholder: { es: 'Aquí te llega tu cotización', en: 'Your quote will arrive here' },
   whatsappPlaceholder: { es: '10 dígitos', en: '10 digits' },
-  countryCode: { es: 'Lada del país', en: 'Country code' },
   submit: { es: 'Solicitar cotización', en: 'Request a quote' },
   services: { es: 'servicios', en: 'services' },
   sending: { es: 'Enviando…', en: 'Sending…' },
@@ -83,29 +83,15 @@ const QuoteContactForm = ({ serviceCount, onSubmit }: QuoteContactFormProps) => 
             {renderError('email')}
           </label>
 
-          {/* El texto «WhatsApp» nombra el número; la lada lleva su propio nombre (lector de pantalla). */}
-          <div className="field">
-            <label htmlFor="quote-whatsapp">WhatsApp</label>
-            <span className="quote-contact__phone">
-              <select aria-label={t(TEXT.countryCode)} className="quote-contact__country" {...register('countryCode')}>
-                {COUNTRY_CODES.map((country) => (
-                  <option key={country.code} value={country.code}>
-                    {country.code} {t(country.label)}
-                  </option>
-                ))}
-              </select>
-              <input
-                autoComplete="tel-national"
-                id="quote-whatsapp"
-                inputMode="tel"
-                placeholder={t(TEXT.whatsappPlaceholder)}
-                type="tel"
-                {...errorProps('whatsapp')}
-                {...register('whatsapp')}
-              />
-            </span>
-            {renderError('whatsapp')}
-          </div>
+          <PhoneField
+            country={register('countryCode')}
+            error={renderError('whatsapp')}
+            errorAttributes={errorProps('whatsapp')}
+            id="quote-whatsapp"
+            label="WhatsApp"
+            phone={register('whatsapp')}
+            placeholder={t(TEXT.whatsappPlaceholder)}
+          />
         </div>
       </fieldset>
 

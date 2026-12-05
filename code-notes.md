@@ -113,3 +113,4 @@ Regla: no empeorar estos números. Si el lint mejora, baja `BASELINE` en `script
 - `index.css`: las clases del login viejo (`login-wrapper`, `login-card`, `login-header`, `input-with-icon`, `login-options`, `btn-link`, `btn-block`, `divider`, `btn-login-outline`) ya no se usan. `login-error` no existe, pero `Users.tsx` la usa, así que sus errores se ven sin estilo.
 
 - Cotizador: WhatsApp con selector de lada (+52 México / +1 EUA), exige 10 dígitos sin lada y manda E.164 (+52…) a /api/cotizacion; el correo interno lo muestra como enlace wa.me. Input del teléfono con width:0 + flex:1 para que no se salga de la tarjeta en celular.
+- Teléfonos de Bolsa de trabajo y Buzón (queja): mismo selector de lada con el componente compartido src/shared/forms/PhoneField (+ phone.ts: nationalDigits, phoneE164). Constancias y el contacto opcional del Buzón aceptan correo o teléfono en un solo campo: se dejaron así.
