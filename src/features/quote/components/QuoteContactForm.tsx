@@ -3,7 +3,7 @@ import { useForm } from 'react-hook-form';
 import { useFieldErrors } from '../../../shared/forms/useFieldErrors';
 import { useLanguage } from '../../../shared/i18n/LanguageContext';
 import type { BilingualText } from '../../../shared/i18n/language';
-import { EMPTY_QUOTE_CONTACT, quoteContactSchema } from '../contactSchema';
+import { COUNTRY_CODES, EMPTY_QUOTE_CONTACT, quoteContactSchema } from '../contactSchema';
 import type { QuoteContact } from '../contactSchema';
 import './QuoteContactForm.css';
 
@@ -20,6 +20,7 @@ const TEXT = {
   email: { es: 'Correo', en: 'Email' },
   emailPlaceholder: { es: 'Aquí te llega tu cotización', en: 'Your quote will arrive here' },
   whatsappPlaceholder: { es: '10 dígitos', en: '10 digits' },
+  countryCode: { es: 'Lada del país', en: 'Country code' },
   submit: { es: 'Solicitar cotización', en: 'Request a quote' },
   services: { es: 'servicios', en: 'services' },
   sending: { es: 'Enviando…', en: 'Sending…' },
@@ -31,7 +32,10 @@ const ERROR_MESSAGES: Record<string, BilingualText> = {
   emailRequired: { es: 'Escribe tu correo.', en: 'Enter your email.' },
   emailInvalid: { es: 'Revisa el correo: le falta algo.', en: 'Check the email address: something is missing.' },
   whatsappRequired: { es: 'Escribe tu WhatsApp.', en: 'Enter your WhatsApp number.' },
-  whatsappInvalid: { es: 'El WhatsApp lleva al menos 10 dígitos.', en: 'The WhatsApp number needs at least 10 digits.' },
+  whatsappInvalid: {
+    es: 'El WhatsApp lleva 10 dígitos (sin la lada).',
+    en: 'The WhatsApp number needs 10 digits (without the country code).',
+  },
   tooLong: { es: 'Es demasiado largo.', en: 'This is too long.' },
 };
 
@@ -79,17 +83,29 @@ const QuoteContactForm = ({ serviceCount, onSubmit }: QuoteContactFormProps) => 
             {renderError('email')}
           </label>
 
-          <label className="field">
-            WhatsApp
-            <input
-              autoComplete="tel"
-              placeholder={t(TEXT.whatsappPlaceholder)}
-              type="tel"
-              {...errorProps('whatsapp')}
-              {...register('whatsapp')}
-            />
+          {/* El texto «WhatsApp» nombra el número; la lada lleva su propio nombre (lector de pantalla). */}
+          <div className="field">
+            <label htmlFor="quote-whatsapp">WhatsApp</label>
+            <span className="quote-contact__phone">
+              <select aria-label={t(TEXT.countryCode)} className="quote-contact__country" {...register('countryCode')}>
+                {COUNTRY_CODES.map((country) => (
+                  <option key={country.code} value={country.code}>
+                    {country.code} {t(country.label)}
+                  </option>
+                ))}
+              </select>
+              <input
+                autoComplete="tel-national"
+                id="quote-whatsapp"
+                inputMode="tel"
+                placeholder={t(TEXT.whatsappPlaceholder)}
+                type="tel"
+                {...errorProps('whatsapp')}
+                {...register('whatsapp')}
+              />
+            </span>
             {renderError('whatsapp')}
-          </label>
+          </div>
         </div>
       </fieldset>
 
