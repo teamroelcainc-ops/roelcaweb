@@ -21,22 +21,22 @@ import './TrackingForm.css';
 
 const TEXT = {
   intro: {
-    es: 'Escribe la referencia de tu servicio y el número de caja para ver en qué estatus va.',
-    en: 'Enter your shipment reference and trailer number to see its current status.',
+    es: 'Escribe la referencia de tu servicio y tu remolque para ver en qué estatus va.',
+    en: 'Enter your shipment reference and your trailer to see its current status.',
   },
   reference: { es: 'Referencia del servicio', en: 'Shipment reference' },
   prefix: { es: 'Tipo de servicio de la referencia', en: 'Reference service type' },
   referenceNumber: { es: 'Número de la referencia', en: 'Reference number' },
-  checkCode: { es: 'Número de caja (remolque)', en: 'Trailer number' },
+  checkCode: { es: 'Remolque', en: 'Trailer' },
   checkCodeHint: {
-    es: 'Si tu servicio no lleva caja, escribe tu referencia de cliente.',
-    en: 'If your shipment has no trailer, enter your customer reference.',
+    es: 'Basta el número, sin la placa. Si tu servicio no lleva remolque, escribe tu referencia de cliente.',
+    en: 'The number is enough, no plate needed. If your shipment has no trailer, enter your customer reference.',
   },
   submit: { es: 'Consultar', en: 'Check status' },
   submitting: { es: 'Consultando…', en: 'Checking…' },
   notFound: {
-    es: 'No encontramos un servicio con esa referencia y ese número de caja. Revisa los datos e intenta de nuevo.',
-    en: 'We could not find a shipment with that reference and trailer number. Check the details and try again.',
+    es: 'No encontramos un servicio con esa referencia y ese remolque. Revisa los datos e intenta de nuevo.',
+    en: 'We could not find a shipment with that reference and trailer. Check the details and try again.',
   },
   tooMany: {
     es: 'Hiciste muchas consultas seguidas. Espera unos minutos e intenta de nuevo.',
@@ -84,7 +84,7 @@ const ERROR_MESSAGES: Record<string, BilingualText> = {
     es: 'La referencia lleva 6 dígitos de la fecha y su consecutivo, por ejemplo 160626-001.',
     en: 'The reference has the 6-digit date and its sequence number, for example 160626-001.',
   },
-  checkCodeRequired: { es: 'Escribe el número de caja.', en: 'Enter the trailer number.' },
+  checkCodeRequired: { es: 'Escribe tu remolque.', en: 'Enter your trailer.' },
   tooLong: { es: 'Es demasiado largo.', en: 'This is too long.' },
 };
 
@@ -232,7 +232,7 @@ const TrackingForm = () => {
 
           <label className="field field--on-light">
             {t(TEXT.checkCode)}
-            <input autoCapitalize="characters" placeholder="53210" {...errorProps('checkCode')} {...register('checkCode')} />
+            <input autoCapitalize="characters" placeholder="123456" {...errorProps('checkCode')} {...register('checkCode')} />
             <span className="tracking-form__hint">{t(TEXT.checkCodeHint)}</span>
             {renderError('checkCode')}
           </label>

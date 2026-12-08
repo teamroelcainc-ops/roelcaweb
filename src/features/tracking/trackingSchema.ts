@@ -1,10 +1,10 @@
 import { z } from 'zod';
 import type { Language } from '../../shared/i18n/language';
 
-// Cuenta Espejo: el cliente escribe la referencia de su servicio y el número de caja, y ve en qué estatus va.
+// Cuenta Espejo: el cliente escribe la referencia de su servicio y su remolque, y ve en qué estatus va.
 // La consulta la responde RoelcApp (función `consultarReferencia`). La referencia sola no basta porque es
-// consecutiva: sin el número de caja cualquiera podría ver todos los servicios. Si el servicio no lleva caja,
-// sirve la referencia del cliente.
+// consecutiva: sin el remolque cualquiera podría ver todos los servicios. Basta el número del remolque, sin la
+// placa (RoelcApp V00921). Si el servicio no lleva remolque, sirve la referencia del cliente.
 
 /** Los mensajes son claves: el formulario las traduce al idioma activo. */
 export const trackingSchema = z.object({
@@ -41,7 +41,7 @@ export const splitReference = (value: string): { prefix: ReferencePrefix | null;
 
 export const buildReference = (prefix: ReferencePrefix, number: string): string => `${prefix}-${number.trim()}`;
 
-/** El formulario de la Cuenta Espejo: prefijo + número de la referencia + número de caja. */
+/** El formulario de la Cuenta Espejo: prefijo + número de la referencia + remolque. */
 export const trackingFormSchema = z.object({
   prefix: z.enum(REFERENCE_PREFIXES),
   referenceNumber: z
