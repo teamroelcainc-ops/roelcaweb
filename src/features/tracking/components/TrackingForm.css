@@ -15,6 +15,41 @@
   padding: 0;
 }
 
+/* Referencia: prefijo (TR, FL o LO) + número; el guion de en medio es solo visual. */
+.tracking-form__reference {
+  border: 0;
+  margin: 0 0 14px;
+  min-width: 0;
+  padding: 0;
+}
+
+.tracking-form__legend {
+  margin-bottom: 7px;
+  padding: 0;
+}
+
+.tracking-form__reference-inputs {
+  align-items: center;
+  display: grid;
+  gap: 8px;
+  grid-template-columns: auto auto minmax(0, 1fr);
+}
+
+.tracking-form__prefix {
+  font-weight: 600;
+  min-width: 84px;
+}
+
+.tracking-form__dash {
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+.tracking-form__reference-inputs input {
+  min-width: 0;
+  width: 100%;
+}
+
 .tracking-form__hint {
   color: var(--color-text-muted);
   font-size: 13px;

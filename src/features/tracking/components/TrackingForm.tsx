@@ -1,13 +1,22 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useState } from 'react';
+import type { ChangeEvent } from 'react';
 import { useForm } from 'react-hook-form';
 import { useFieldErrors } from '../../../shared/forms/useFieldErrors';
 import { useLanguage } from '../../../shared/i18n/LanguageContext';
 import type { BilingualText } from '../../../shared/i18n/language';
 import { buildWhatsAppUrl } from '../../../shared/utils/buildWhatsAppUrl';
 import { lookUpShipment } from '../services/trackingService';
-import { EMPTY_TRACKING_REQUEST, formatTrackingTime, trackingSchema } from '../trackingSchema';
-import type { Shipment, ShipmentStage, TrackingRequest, TrackingResult } from '../trackingSchema';
+import {
+  EMPTY_TRACKING_FORM,
+  REFERENCE_PREFIXES,
+  buildReference,
+  formatTrackingTime,
+  splitReference,
+  toTrackingRequest,
+  trackingFormSchema,
+} from '../trackingSchema';
+import type { Shipment, ShipmentStage, TrackingFormValues, TrackingResult } from '../trackingSchema';
 import './TrackingForm.css';
 
 const TEXT = {
@@ -16,6 +25,8 @@ const TEXT = {
     en: 'Enter your shipment reference and trailer number to see its current status.',
   },
   reference: { es: 'Referencia del servicio', en: 'Shipment reference' },
+  prefix: { es: 'Tipo de servicio de la referencia', en: 'Reference service type' },
+  referenceNumber: { es: 'Número de la referencia', en: 'Reference number' },
   checkCode: { es: 'Número de caja (remolque)', en: 'Trailer number' },
   checkCodeHint: {
     es: 'Si tu servicio no lleva caja, escribe tu referencia de cliente.',
@@ -65,7 +76,14 @@ const STAGE_CLASS: Record<ShipmentStage, string> = {
 
 /** Texto de cada clave de error de trackingSchema. */
 const ERROR_MESSAGES: Record<string, BilingualText> = {
-  referenceRequired: { es: 'Escribe la referencia, por ejemplo TR-123456-001.', en: 'Enter the reference, for example TR-123456-001.' },
+  referenceRequired: {
+    es: 'Escribe el número de la referencia, por ejemplo 160626-001.',
+    en: 'Enter the reference number, for example 160626-001.',
+  },
+  referenceFormat: {
+    es: 'La referencia lleva 6 dígitos de la fecha y su consecutivo, por ejemplo 160626-001.',
+    en: 'The reference has the 6-digit date and its sequence number, for example 160626-001.',
+  },
   checkCodeRequired: { es: 'Escribe el número de caja.', en: 'Enter the trailer number.' },
   tooLong: { es: 'Es demasiado largo.', en: 'This is too long.' },
 };
@@ -157,14 +175,22 @@ const TrackingForm = () => {
     register,
     handleSubmit,
     getValues,
-    formState: { errors, isSubmitting },
-  } = useForm<TrackingRequest>({ resolver: zodResolver(trackingSchema), defaultValues: EMPTY_TRACKING_REQUEST });
+    setValue,
+    formState: { errors, isSubmitting, isSubmitted },
+  } = useForm<TrackingFormValues>({ resolver: zodResolver(trackingFormSchema), defaultValues: EMPTY_TRACKING_FORM });
 
   const { errorProps, renderError } = useFieldErrors(errors, ERROR_MESSAGES);
 
-  const lookUp = async (request: TrackingRequest) => {
+  const lookUp = async (values: TrackingFormValues) => {
     setResult(null);
-    setResult(await lookUpShipment(request));
+    setResult(await lookUpShipment(toTrackingRequest(values)));
+  };
+
+  // Los guiones los pone la página; si pegan la referencia completa («FL-160626-001»), también se elige su prefijo.
+  const formatReferenceInput = (event: ChangeEvent<HTMLInputElement>) => {
+    const { prefix, number } = splitReference(event.target.value);
+    if (prefix) setValue('prefix', prefix);
+    setValue('referenceNumber', number, { shouldValidate: isSubmitted });
   };
 
   if (result?.kind === 'found') {
@@ -172,18 +198,37 @@ const TrackingForm = () => {
   }
 
   const problem = result ? result.kind : null;
-  const whatsAppUrl = buildWhatsAppUrl(`${t(TEXT.whatsappMessage)}${getValues('reference')}`);
+  const whatsAppUrl = buildWhatsAppUrl(`${t(TEXT.whatsappMessage)}${buildReference(getValues('prefix'), getValues('referenceNumber'))}`);
 
   return (
     <form className="tracking-form" noValidate onSubmit={handleSubmit(lookUp)}>
       <p className="tracking-form__intro">{t(TEXT.intro)}</p>
       <fieldset className="tracking-form__group" disabled={isSubmitting}>
         <div className="form-row">
-          <label className="field field--on-light">
-            {t(TEXT.reference)}
-            <input autoCapitalize="characters" placeholder="TR-123456-001" {...errorProps('reference')} {...register('reference')} />
-            {renderError('reference')}
-          </label>
+          <fieldset className="field field--on-light tracking-form__reference">
+            <legend className="tracking-form__legend">{t(TEXT.reference)}</legend>
+            <div className="tracking-form__reference-inputs">
+              <select aria-label={t(TEXT.prefix)} className="tracking-form__prefix" {...register('prefix')}>
+                {REFERENCE_PREFIXES.map((prefix) => (
+                  <option key={prefix} value={prefix}>
+                    {prefix}
+                  </option>
+                ))}
+              </select>
+              <span aria-hidden="true" className="tracking-form__dash">
+                -
+              </span>
+              <input
+                aria-label={t(TEXT.referenceNumber)}
+                autoComplete="off"
+                inputMode="numeric"
+                placeholder="160626-001"
+                {...errorProps('referenceNumber')}
+                {...register('referenceNumber', { onChange: formatReferenceInput })}
+              />
+            </div>
+            {renderError('referenceNumber')}
+          </fieldset>
 
           <label className="field field--on-light">
             {t(TEXT.checkCode)}

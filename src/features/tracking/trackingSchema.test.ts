@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { formatTrackingTime, readTrackingResponse, trackingSchema } from './trackingSchema';
+import {
+  formatReferenceNumber,
+  formatTrackingTime,
+  readTrackingResponse,
+  splitReference,
+  toTrackingRequest,
+  trackingFormSchema,
+  trackingSchema,
+} from './trackingSchema';
 
 const consulta = {
   referencia: 'TR-021226-006',
@@ -65,5 +73,37 @@ describe('formatTrackingTime', () => {
     expect(formatTrackingTime('2026-12-02', 'en')).toBe('Dec 2, 2026');
     expect(formatTrackingTime('', 'es')).toBe('');
     expect(formatTrackingTime('mañana', 'es')).toBe('');
+  });
+});
+
+describe('referencia de la Cuenta Espejo', () => {
+  it('pone el guion al escribir el séptimo dígito', () => {
+    expect(formatReferenceNumber('160626')).toBe('160626');
+    expect(formatReferenceNumber('1606260')).toBe('160626-0');
+    expect(formatReferenceNumber('160626001')).toBe('160626-001');
+    expect(formatReferenceNumber('16 06 26 - 001')).toBe('160626-001');
+    expect(formatReferenceNumber('16062600112345')).toBe('160626-0011');
+  });
+
+  it('si pega la referencia completa, toma su prefijo', () => {
+    expect(splitReference('fl-160626-001')).toEqual({ prefix: 'FL', number: '160626-001' });
+    expect(splitReference('LO160626001')).toEqual({ prefix: 'LO', number: '160626-001' });
+    expect(splitReference('RNT-160626-001')).toEqual({ prefix: null, number: '160626-001' });
+    expect(splitReference('160626-00')).toEqual({ prefix: null, number: '160626-00' });
+  });
+
+  it('pide fecha de 6 dígitos y consecutivo de 3 o 4', () => {
+    const values = { prefix: 'TR' as const, referenceNumber: '160626-001', checkCode: '53210' };
+    expect(trackingFormSchema.safeParse(values).success).toBe(true);
+    expect(trackingFormSchema.safeParse({ ...values, referenceNumber: '' }).error?.issues[0]?.message).toBe('referenceRequired');
+    expect(trackingFormSchema.safeParse({ ...values, referenceNumber: '160626-0' }).error?.issues[0]?.message).toBe('referenceFormat');
+    expect(trackingFormSchema.safeParse({ ...values, prefix: 'RNT' }).success).toBe(false);
+  });
+
+  it('arma la referencia que se consulta', () => {
+    expect(toTrackingRequest({ prefix: 'FL', referenceNumber: '160626-001', checkCode: ' 53210 ' })).toEqual({
+      reference: 'FL-160626-001',
+      checkCode: '53210',
+    });
   });
 });

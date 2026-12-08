@@ -14,7 +14,52 @@ export const trackingSchema = z.object({
 
 export type TrackingRequest = z.infer<typeof trackingSchema>;
 
-export const EMPTY_TRACKING_REQUEST: TrackingRequest = { reference: '', checkCode: '' };
+// La referencia de RoelcApp es PREFIJO-DDMMYY-NNN (TR-160626-001). En el formulario el cliente elige el prefijo
+// (TR, FL o LO) y escribe solo los números: los guiones los pone la página.
+export const REFERENCE_PREFIXES = ['TR', 'FL', 'LO'] as const;
+export type ReferencePrefix = (typeof REFERENCE_PREFIXES)[number];
+
+const DATE_DIGITS = 6;
+/** Fecha (6) + consecutivo (3, o 4 si un día pasa de 999 servicios). */
+const MAX_NUMBER_DIGITS = 10;
+
+/** «160626001» → «160626-001». El guion aparece al escribir el séptimo dígito (así se puede borrar sin trabarse). */
+export const formatReferenceNumber = (value: string): string => {
+  const digits = value.replace(/\D/g, '').slice(0, MAX_NUMBER_DIGITS);
+  return digits.length > DATE_DIGITS ? `${digits.slice(0, DATE_DIGITS)}-${digits.slice(DATE_DIGITS)}` : digits;
+};
+
+const PASTED_PREFIX = /^\s*([a-z]{2})\s*-?/i;
+
+/** Lo que escribió o pegó el cliente. Si pegó la referencia completa («tr-160626-001»), también trae su prefijo. */
+export const splitReference = (value: string): { prefix: ReferencePrefix | null; number: string } => {
+  const pasted = PASTED_PREFIX.exec(value);
+  const candidate = pasted?.[1]?.toUpperCase() ?? '';
+  const prefix = REFERENCE_PREFIXES.find((known) => known === candidate) ?? null;
+  return { prefix, number: formatReferenceNumber(prefix && pasted ? value.slice(pasted[0].length) : value) };
+};
+
+export const buildReference = (prefix: ReferencePrefix, number: string): string => `${prefix}-${number.trim()}`;
+
+/** El formulario de la Cuenta Espejo: prefijo + número de la referencia + número de caja. */
+export const trackingFormSchema = z.object({
+  prefix: z.enum(REFERENCE_PREFIXES),
+  referenceNumber: z
+    .string()
+    .trim()
+    .min(1, 'referenceRequired')
+    .regex(/^\d{6}-\d{3,4}$/, 'referenceFormat'),
+  checkCode: z.string().trim().min(2, 'checkCodeRequired').max(40, 'tooLong'),
+});
+
+export type TrackingFormValues = z.infer<typeof trackingFormSchema>;
+
+export const EMPTY_TRACKING_FORM: TrackingFormValues = { prefix: 'TR', referenceNumber: '', checkCode: '' };
+
+export const toTrackingRequest = (values: TrackingFormValues): TrackingRequest => ({
+  reference: buildReference(values.prefix, values.referenceNumber),
+  checkCode: values.checkCode.trim(),
+});
 
 export const SHIPMENT_STAGES = ['enProceso', 'completada', 'cancelada'] as const;
 export type ShipmentStage = (typeof SHIPMENT_STAGES)[number];
