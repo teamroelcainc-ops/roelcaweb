@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { EMPTY_SERVICE_DRAFT } from '../types';
 import type { ServiceDraft } from '../types';
-import { getQuoteProgress, normalizeServiceDraft } from './quoteFlow';
+import { draftsToQuote, getQuoteProgress, normalizeServiceDraft } from './quoteFlow';
 
 const draft = (changes: Partial<ServiceDraft>): ServiceDraft => ({ ...EMPTY_SERVICE_DRAFT, ...changes });
 
@@ -45,6 +45,32 @@ describe('secuencia del cotizador', () => {
     });
   });
 
+  it('flete en caja o plana de importación: pregunta si también quiere el cruce; sin cruce no pide aduana', () => {
+    const freight = draft({ serviceType: 'freight', freightType: 'direct', operation: 'import', trailer: 'dryVan', load: 'loaded' });
+    expect(getQuoteProgress(freight)).toEqual({
+      visibleSteps: ['freightType', 'operation', 'trailer', 'load', 'crossing'],
+      isComplete: false,
+    });
+    expect(getQuoteProgress({ ...freight, crossing: 'without' })).toEqual({
+      visibleSteps: ['freightType', 'operation', 'trailer', 'load', 'crossing', 'places'],
+      isComplete: true,
+    });
+    expect(getQuoteProgress({ ...freight, trailer: 'flatbed', crossing: 'with' }).visibleSteps).toEqual([
+      'freightType',
+      'operation',
+      'trailer',
+      'load',
+      'crossing',
+      'customs',
+    ]);
+  });
+
+  it('flete en Nissan o 3.5 toneladas de importación: el cruce va incluido y pide aduana, sin preguntar', () => {
+    const pickup = draft({ serviceType: 'freight', freightType: 'direct', operation: 'import', trailer: 'pickup', load: 'loaded' });
+    expect(getQuoteProgress(pickup).visibleSteps).toEqual(['freightType', 'operation', 'trailer', 'load', 'customs']);
+    expect(getQuoteProgress({ ...pickup, trailer: 'truck35', customs: 'laredo240' }).isComplete).toBe(true);
+  });
+
   it('movimiento: ciudad, lugares, remolque y carga', () => {
     const move = draft({ serviceType: 'localMove', moveCity: 'laredoTx', load: 'empty', trailer: 'flatbed' });
     expect(getQuoteProgress(move)).toEqual({ visibleSteps: ['moveCity', 'movePlaces', 'trailer', 'load'], isComplete: true });
@@ -66,8 +92,50 @@ describe('opciones que dejan de aplicar', () => {
     expect(normalizeServiceDraft(draft({ serviceType: 'freight', freightType: 'direct', load: 'empty' })).load).toBe('empty');
   });
 
+  it('Nissan y 3.5 t solo existen en fletes', () => {
+    expect(normalizeServiceDraft(draft({ serviceType: 'crossing', trailer: 'pickup' })).trailer).toBeNull();
+    expect(normalizeServiceDraft(draft({ serviceType: 'freight', trailer: 'truck35' })).trailer).toBe('truck35');
+  });
+
+  it('al pasar de Nissan a caja se borran la aduana y la respuesta del cruce se vuelve a pedir', () => {
+    const pickup = draft({ serviceType: 'freight', freightType: 'direct', operation: 'import', trailer: 'pickup', customs: 'laredo240' });
+    const dryVan = normalizeServiceDraft({ ...pickup, trailer: 'dryVan' });
+    expect(dryVan.customs).toBeNull();
+    expect(dryVan.crossing).toBeNull();
+    expect(normalizeServiceDraft({ ...dryVan, crossing: 'with', operation: 'domestic' }).crossing).toBeNull();
+  });
+
   it('si nada cambia devuelve el mismo objeto', () => {
     const same = draft({ serviceType: 'crossing', operation: 'import' });
     expect(normalizeServiceDraft(same)).toBe(same);
+  });
+});
+
+describe('servicios que se agregan a la cotización', () => {
+  const freight = draft({
+    serviceType: 'freight',
+    freightType: 'direct',
+    operation: 'import',
+    trailer: 'dryVan',
+    load: 'loaded',
+    crossing: 'with',
+    customs: 'laredo240',
+  });
+
+  it('flete en caja CON cruce: primero el cruce (con su aduana) y luego el flete sin aduana', () => {
+    const [crossing, freightOnly] = draftsToQuote(freight);
+    expect(crossing).toMatchObject({
+      serviceType: 'crossing',
+      operation: 'import',
+      trailer: 'dryVan',
+      load: 'loaded',
+      customs: 'laredo240',
+    });
+    expect(freightOnly).toMatchObject({ serviceType: 'freight', customs: null });
+  });
+
+  it('sin cruce, o en una unidad que ya lo incluye, es un solo servicio', () => {
+    expect(draftsToQuote({ ...freight, crossing: 'without', customs: null })).toHaveLength(1);
+    expect(draftsToQuote({ ...freight, trailer: 'pickup', crossing: null })).toHaveLength(1);
   });
 });

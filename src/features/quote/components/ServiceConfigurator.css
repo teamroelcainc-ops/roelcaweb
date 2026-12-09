@@ -23,3 +23,19 @@
   font-size: 13px;
   margin: 0 0 4px;
 }
+
+/* Un renglón por servicio que se agrega (dos cuando el flete va con cruce aparte). */
+.service-configurator__legends {
+  display: grid;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.service-configurator__hint {
+  color: var(--color-text-on-dark-muted);
+  font-size: 13px;
+  line-height: 1.45;
+  margin: -6px 0 16px;
+}

@@ -141,59 +141,33 @@
   margin: 2px 0 0;
 }
 
-.tracking-status__history-title {
-  font-size: 15px;
-  margin: 0 0 10px;
+.tracking-status__detail--wide {
+  grid-column: 1 / -1;
 }
 
-.tracking-status__empty {
-  color: var(--color-text-muted);
-  margin: 0 0 18px;
+/* «¿Quieres ver más?»: invita a iniciar sesión (ahí están la ubicación, el origen y destino y los costos). */
+.tracking-status__more {
+  background: var(--color-notice-background);
+  border-radius: 14px;
+  margin: 0 0 12px;
+  padding: 16px 18px;
 }
 
-.tracking-status__steps {
-  list-style: none;
-  margin: 0 0 20px;
-  padding: 0;
-}
-
-.tracking-status__step {
-  align-items: baseline;
-  border-left: 2px solid var(--color-surface-border);
-  display: grid;
-  gap: 4px 12px;
-  grid-template-columns: 1fr auto;
-  padding: 0 0 14px 18px;
-  position: relative;
-}
-
-.tracking-status__step:last-child {
-  border-left-color: transparent;
-}
-
-.tracking-status__dot {
-  background: #3fae6c;
-  border-radius: 50%;
-  height: 10px;
-  left: -6px;
-  position: absolute;
-  top: 6px;
-  width: 10px;
-}
-
-.tracking-status__step--current .tracking-status__dot {
-  background: var(--color-accent);
-  box-shadow: 0 0 0 4px rgba(245, 165, 36, 0.25);
-}
-
-.tracking-status__step--current .tracking-status__step-name {
+.tracking-status__more-title {
+  color: var(--color-notice-text);
   font-weight: 700;
+  margin: 0 0 4px;
 }
 
-.tracking-status__step-time {
-  color: var(--color-text-muted);
-  font-size: 13px;
-  white-space: nowrap;
+.tracking-status__more-text {
+  color: var(--color-notice-text);
+  font-size: 14px;
+  line-height: 1.45;
+  margin: 0 0 12px;
+}
+
+.tracking-status__sign-in {
+  width: 100%;
 }
 
 .tracking-status__again {
@@ -205,10 +179,4 @@
 
 .tracking-status__again:hover {
   border-color: var(--color-text-muted);
-}
-
-@media (max-width: 520px) {
-  .tracking-status__step {
-    grid-template-columns: 1fr;
-  }
 }

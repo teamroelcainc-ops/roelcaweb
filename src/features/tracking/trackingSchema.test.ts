@@ -33,15 +33,30 @@ describe('trackingSchema', () => {
 });
 
 describe('readTrackingResponse', () => {
-  it('con resultado: el servicio con sus pasos', () => {
+  it('con resultado: solo lo mínimo (servicio, último estatus y fechas); origen, destino y bitácora no se leen', () => {
     const result = readTrackingResponse({ result: consulta });
     expect(result.kind).toBe('found');
     if (result.kind !== 'found') return;
-    expect(result.shipment).toMatchObject({ reference: 'TR-021226-006', stage: 'enProceso', origin: 'Patio A', destination: 'Planta B' });
-    expect(result.shipment.steps).toEqual([
-      { status: 'En Origen', time: '2026-12-02T09:00' },
-      { status: 'En Tránsito (a Aduana Mx)', time: '2026-12-02T11:02' },
-    ]);
+    expect(result.shipment).toEqual({
+      reference: 'TR-021226-006',
+      status: 'En Tránsito (a Aduana Mx)',
+      stage: 'enProceso',
+      service: 'Transfer',
+      serviceDate: '2026-12-02',
+      updatedAt: '2026-12-02T17:10:00.000Z',
+    });
+  });
+
+  it('también entiende la respuesta nueva del servidor, sin origen, destino ni bitácora', () => {
+    const minima = {
+      referencia: consulta.referencia,
+      estatus: consulta.estatus,
+      etapa: consulta.etapa,
+      servicio: 'Cruce de Importación - Caja - Cargada - 240 Nldo - Laredo - Nuevo Laredo',
+      fechaServicio: consulta.fechaServicio,
+      actualizadoEn: consulta.actualizadoEn,
+    };
+    expect(readTrackingResponse({ result: minima }).kind).toBe('found');
   });
 
   it('cada error de la función a lo que se le dice al cliente', () => {

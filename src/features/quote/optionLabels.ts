@@ -1,5 +1,15 @@
 import type { BilingualText } from '../../shared/i18n/language';
-import type { Country, CustomsOffice, FreightType, LoadType, MoveCity, OperationType, ServiceType, TrailerType } from './types';
+import type {
+  Country,
+  CrossingChoice,
+  CustomsOffice,
+  FreightType,
+  LoadType,
+  MoveCity,
+  OperationType,
+  ServiceType,
+  TrailerType,
+} from './types';
 
 // Lo que dicen los botones del cotizador. (El texto del renglón de la cotización está en serviceLegend.ts.)
 
@@ -38,7 +48,14 @@ export const REGULAR_LOAD_LABEL: BilingualText = { es: 'Regular', en: 'Regular' 
 export const TRAILER_TYPE_LABELS: Record<TrailerType, BilingualText> = {
   dryVan: { es: 'Caja', en: 'Dry van' },
   flatbed: { es: 'Plana', en: 'Flatbed' },
+  pickup: { es: 'Nissan', en: 'Pickup (Nissan)' },
+  truck35: { es: '3.5 toneladas', en: '3.5-ton truck' },
   other: { es: 'Otro', en: 'Other' },
+};
+
+export const CROSSING_CHOICE_LABELS: Record<CrossingChoice, BilingualText> = {
+  without: { es: 'Sin cruce', en: 'No crossing' },
+  with: { es: 'Con cruce', en: 'With crossing' },
 };
 
 export const MOVE_CITY_LABELS: Record<MoveCity, BilingualText> = {

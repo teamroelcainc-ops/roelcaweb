@@ -17,7 +17,13 @@ export const LOAD_TYPES = ['loaded', 'empty', 'hazmat'] as const;
 export type LoadType = (typeof LOAD_TYPES)[number];
 
 export const TRAILER_TYPES = ['dryVan', 'flatbed', 'other'] as const;
-export type TrailerType = (typeof TRAILER_TYPES)[number];
+/** Un flete directo también puede ir en una unidad chica que cruza con la carga (Nissan, 3.5 toneladas). */
+export const FREIGHT_UNIT_TYPES = ['dryVan', 'flatbed', 'pickup', 'truck35', 'other'] as const;
+export type TrailerType = (typeof FREIGHT_UNIT_TYPES)[number];
+
+/** Flete en caja o plana de importación / exportación: el cruce se cotiza aparte, si el visitante lo pide. */
+export const CROSSING_CHOICES = ['without', 'with'] as const;
+export type CrossingChoice = (typeof CROSSING_CHOICES)[number];
 
 export const MOVE_CITIES = ['nuevoLaredo', 'laredoTx'] as const;
 export type MoveCity = (typeof MOVE_CITIES)[number];
@@ -41,6 +47,8 @@ export type ServiceDraft = {
   customs: CustomsOffice | null;
   load: LoadType | null;
   trailer: TrailerType | null;
+  /** Solo flete en caja o plana de importación / exportación: ¿agrega también el cruce? */
+  crossing: CrossingChoice | null;
   moveCity: MoveCity | null;
   /** «Otro» servicio: qué necesita. */
   otherDescription: string;
@@ -64,6 +72,7 @@ export const EMPTY_SERVICE_DRAFT: ServiceDraft = {
   customs: null,
   load: null,
   trailer: null,
+  crossing: null,
   moveCity: null,
   otherDescription: '',
   otherTrailer: '',

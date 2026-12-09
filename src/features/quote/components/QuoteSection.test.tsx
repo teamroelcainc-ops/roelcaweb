@@ -31,6 +31,22 @@ const fillContact = async (user: ReturnType<typeof userEvent.setup>) => {
 };
 
 describe('Cotizador', () => {
+  it('«Limpiar formulario» borra el servicio a medias y la cotización, y empieza de cero', async () => {
+    stubServer(() => jsonResponse({ folio: 'RC-1' }));
+    const user = userEvent.setup();
+    renderWithProviders(<QuoteSection />);
+    await addImportCrossing(user);
+    await user.click(screen.getByRole('button', { name: 'Flete' }));
+
+    await user.click(screen.getByRole('button', { name: 'Limpiar formulario' }));
+
+    expect(screen.queryByText(/Tu cotización/)).not.toBeInTheDocument();
+    expect(screen.queryByLabelText('Nombre')).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Flete' })).toHaveAttribute('aria-pressed', 'false');
+    expect(screen.queryByText('Tipo de flete')).not.toBeInTheDocument();
+    expect(screen.getByText('Formulario limpio. Empieza de nuevo.')).toBeInTheDocument();
+  });
+
   it('no pide los datos de contacto hasta que hay un servicio en la cotización', async () => {
     stubServer(() => jsonResponse({ folio: 'RC-1' }));
     const user = userEvent.setup();

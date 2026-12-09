@@ -35,7 +35,7 @@ describe('renglón del servicio', () => {
     expect(buildServiceLegend({ ...importCrossing, load: 'hazmat' }, 'es')).toContain(' - HAZMAT - ');
   });
 
-  it('flete directo: aduana y ruta por ciudad', () => {
+  it('flete directo en caja: sin aduana (el cruce va aparte) y ruta por ciudad', () => {
     const freight = draft({
       serviceType: 'freight',
       freightType: 'direct',
@@ -44,10 +44,27 @@ describe('renglón del servicio', () => {
       load: 'loaded',
       trailer: 'dryVan',
       origin: { country: 'mexico', zip: '64000', state: 'Nuevo León', city: 'Monterrey' },
-      destination: { country: 'unitedStates', zip: '78041', state: 'Texas', city: 'Laredo' },
+      destination: { country: 'mexico', zip: '88000', state: 'Tamaulipas', city: 'Nuevo Laredo' },
     });
-    expect(buildServiceLegend(freight, 'es')).toBe('Flete de Exportación - Caja - Cargada - 240 Laredo - Monterrey a Laredo');
-    expect(buildServiceLegend(freight, 'en')).toBe('Freight (Export) - Dry van - Loaded - 240 Laredo - Monterrey to Laredo');
+    expect(buildServiceLegend(freight, 'es')).toBe('Flete de Exportación - Caja - Cargada - Monterrey a Nuevo Laredo');
+    expect(buildServiceLegend(freight, 'en')).toBe('Freight (Export) - Dry van - Loaded - Monterrey to Nuevo Laredo');
+  });
+
+  it('flete en Nissan o 3.5 toneladas: incluye el cruce, así que lleva la aduana', () => {
+    const pickup = draft({
+      serviceType: 'freight',
+      freightType: 'direct',
+      operation: 'import',
+      customs: 'laredo240',
+      load: 'loaded',
+      trailer: 'pickup',
+      origin: { country: 'unitedStates', zip: '78041', state: 'Texas', city: 'Laredo' },
+      destination: { country: 'mexico', zip: '64000', state: 'Nuevo León', city: 'Monterrey' },
+    });
+    expect(buildServiceLegend(pickup, 'es')).toBe('Flete de Importación - Nissan - Cargado - 240 Laredo - Laredo a Monterrey');
+    expect(buildServiceLegend({ ...pickup, trailer: 'truck35' }, 'en')).toBe(
+      'Freight (Import) - 3.5-ton truck - Loaded - 240 Laredo - Laredo to Monterrey',
+    );
   });
 
   it('flete consolidado nacional: sin remolque, carga «Regular» y sin aduana', () => {

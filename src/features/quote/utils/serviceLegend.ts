@@ -1,6 +1,6 @@
 import type { BilingualText, Language } from '../../../shared/i18n/language';
 import type { Country, CustomsOffice, LoadType, MoveCity, OperationType, Place, ServiceDraft, TrailerType } from '../types';
-import { isConsolidatedFreight } from './quoteFlow';
+import { freightIncludesCrossing, isConsolidatedFreight } from './quoteFlow';
 
 // Arma el renglón que describe un servicio («Cruce de Importación - Caja - Cargada - 240 Laredo - …») y su
 // detalle. Es lo que ve el visitante en su cotización y lo que recibe Roelca por correo, así que el
@@ -15,6 +15,8 @@ const OPERATION_LABELS: Record<OperationType, BilingualText> = {
 const TRAILER_LABELS: Record<TrailerType, BilingualText> = {
   dryVan: { es: 'Caja', en: 'Dry van' },
   flatbed: { es: 'Plana', en: 'Flatbed' },
+  pickup: { es: 'Nissan', en: 'Pickup (Nissan)' },
+  truck35: { es: '3.5 toneladas', en: '3.5-ton truck' },
   other: { es: 'Otro', en: 'Other' },
 };
 
@@ -83,7 +85,9 @@ export const buildServiceLegend = (draft: ServiceDraft, language: Language): str
   parts.push(loadText(draft.load, draft, language));
 
   if (draft.serviceType === 'freight') {
-    if (draft.operation !== 'domestic' && draft.customs) parts.push(CUSTOMS_NAMES[draft.customs]);
+    // La aduana solo va cuando el flete lleva su propio cruce (unidad chica o consolidado); en caja o plana
+    // el cruce es otro renglón de la cotización (quoteFlow.draftsToQuote).
+    if (freightIncludesCrossing(draft) && draft.customs) parts.push(CUSTOMS_NAMES[draft.customs]);
     parts.push(routeText(draft.origin.city, draft.destination.city, language));
   } else if (draft.serviceType === 'localMove') {
     if (draft.moveCity) parts.push(MOVE_CITY_NAMES[draft.moveCity]);

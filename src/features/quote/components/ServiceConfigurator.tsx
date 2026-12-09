@@ -5,6 +5,7 @@ import type { PillOption } from '../../../shared/components/PillGroup';
 import { useLanguage } from '../../../shared/i18n/LanguageContext';
 import type { BilingualText } from '../../../shared/i18n/language';
 import {
+  CROSSING_CHOICE_LABELS,
   CUSTOMS_OFFICE_LABELS,
   FREIGHT_TYPE_LABELS,
   LOAD_TYPE_LABELS,
@@ -14,9 +15,18 @@ import {
   SERVICE_TYPE_LABELS,
   TRAILER_TYPE_LABELS,
 } from '../optionLabels';
-import { CUSTOMS_OFFICES, EMPTY_SERVICE_DRAFT, FREIGHT_TYPES, MOVE_CITIES, SERVICE_TYPES, TRAILER_TYPES } from '../types';
-import type { LoadType, OperationType, QuotedService, ServiceDraft, ServiceType } from '../types';
-import { getQuoteProgress, isConsolidatedFreight, normalizeServiceDraft } from '../utils/quoteFlow';
+import {
+  CROSSING_CHOICES,
+  CUSTOMS_OFFICES,
+  EMPTY_SERVICE_DRAFT,
+  FREIGHT_TYPES,
+  FREIGHT_UNIT_TYPES,
+  MOVE_CITIES,
+  SERVICE_TYPES,
+  TRAILER_TYPES,
+} from '../types';
+import type { LoadType, OperationType, QuotedService, ServiceDraft, ServiceType, TrailerType } from '../types';
+import { draftsToQuote, getQuoteProgress, isConsolidatedFreight, normalizeServiceDraft } from '../utils/quoteFlow';
 import { buildServiceDetail, buildServiceLegend } from '../utils/serviceLegend';
 import PlaceFields from './PlaceFields';
 import './ServiceConfigurator.css';
@@ -43,8 +53,15 @@ const TEXT = {
   unNumberPlaceholder: { es: 'Ej. UN1203', en: 'e.g. UN1203' },
   unNumberHelp: { es: 'UN seguido de 4 dígitos, ej. UN1203', en: 'UN followed by 4 digits, e.g. UN1203' },
   trailer: { es: 'Tipo de remolque', en: 'Trailer type' },
+  freightUnit: { es: 'Tipo de unidad o remolque', en: 'Unit or trailer type' },
   otherTrailer: { es: '¿Qué tipo de unidad o remolque?', en: 'What type of unit or trailer?' },
-  otherTrailerPlaceholder: { es: 'Ej. Nissan, 3.5 ton, rabón, thorton', en: 'e.g. pickup, 3.5 ton, straight truck' },
+  otherTrailerPlaceholder: { es: 'Ej. rabón, thorton', en: 'e.g. straight truck' },
+  crossing: { es: '¿Necesitas también el cruce?', en: 'Do you also need the border crossing?' },
+  crossingHint: {
+    es: 'En caja o plana el flete va sin cruce y el cruce se cotiza aparte. Con cruce, agregamos los dos servicios a tu cotización.',
+    en: 'With a dry van or flatbed the freight does not include the crossing; it is quoted separately. With crossing, we add both services to your quote.',
+  },
+  yourServices: { es: 'Se agregan 2 servicios', en: '2 services will be added' },
   comments: { es: 'Mercancía / Comentarios / Instrucciones', en: 'Goods / Comments / Instructions' },
   commentsPlaceholder: {
     es: 'Ej. tipo de mercancía, volumen, peso, ¿inspección?, maniobras, horarios, etc.',
@@ -72,6 +89,10 @@ const ServiceConfigurator = ({ initialServiceType = null, onAdd }: ServiceConfig
 
   // «Nacional» solo existe en fletes; un flete consolidado no va «Vacío» y su carga normal se llama «Regular».
   const operationValues: readonly OperationType[] = isFreight ? ['export', 'import', 'domestic'] : ['export', 'import'];
+  // En flete también se puede pedir una unidad chica que cruza con la carga (Nissan, 3.5 t).
+  const trailerValues: readonly TrailerType[] = isFreight ? FREIGHT_UNIT_TYPES : TRAILER_TYPES;
+  const draftsToAdd = isComplete ? draftsToQuote(draft) : [];
+  const legendsToAdd = draftsToAdd.map((item) => buildServiceLegend(item, language));
   const loadOptions: PillOption<LoadType>[] = isConsolidated
     ? [
         { value: 'loaded', label: t(REGULAR_LOAD_LABEL) },
@@ -87,10 +108,13 @@ const ServiceConfigurator = ({ initialServiceType = null, onAdd }: ServiceConfig
     event.preventDefault();
     if (!isComplete) return;
 
-    onAdd({
-      id: crypto.randomUUID(),
-      legend: { es: buildServiceLegend(draft, 'es'), en: buildServiceLegend(draft, 'en') },
-      detail: { es: buildServiceDetail(draft, 'es'), en: buildServiceDetail(draft, 'en') },
+    // Flete en caja o plana CON cruce: se agregan dos renglones, el cruce y el flete.
+    draftsToQuote(draft).forEach((item) => {
+      onAdd({
+        id: crypto.randomUUID(),
+        legend: { es: buildServiceLegend(item, 'es'), en: buildServiceLegend(item, 'en') },
+        detail: { es: buildServiceDetail(item, 'es'), en: buildServiceDetail(item, 'en') },
+      });
     });
     setDraft(EMPTY_SERVICE_DRAFT);
   };
@@ -171,9 +195,9 @@ const ServiceConfigurator = ({ initialServiceType = null, onAdd }: ServiceConfig
       {visibleSteps.includes('trailer') && (
         <>
           <PillGroup
-            label={t(TEXT.trailer)}
+            label={t(isFreight ? TEXT.freightUnit : TEXT.trailer)}
             onChange={(trailer) => update({ trailer })}
-            options={toOptions(TRAILER_TYPES, TRAILER_TYPE_LABELS)}
+            options={toOptions(trailerValues, TRAILER_TYPE_LABELS)}
             value={draft.trailer}
           />
           {draft.trailer === 'other' && (
@@ -209,6 +233,18 @@ const ServiceConfigurator = ({ initialServiceType = null, onAdd }: ServiceConfig
         </>
       )}
 
+      {visibleSteps.includes('crossing') && (
+        <>
+          <PillGroup
+            label={t(TEXT.crossing)}
+            onChange={(crossing) => update({ crossing })}
+            options={toOptions(CROSSING_CHOICES, CROSSING_CHOICE_LABELS)}
+            value={draft.crossing}
+          />
+          <p className="service-configurator__hint">{t(TEXT.crossingHint)}</p>
+        </>
+      )}
+
       {visibleSteps.includes('customs') && (
         <PillGroup
           label={t(TEXT.customs)}
@@ -237,11 +273,15 @@ const ServiceConfigurator = ({ initialServiceType = null, onAdd }: ServiceConfig
             />
           </label>
 
-          <div className="service-configurator__summary">
-            <p className="service-configurator__summary-label">{t(TEXT.yourService)}</p>
-            <p aria-live="polite" className="service-configurator__legend">
-              {buildServiceLegend(draft, language)}
-            </p>
+          <div aria-live="polite" className="service-configurator__summary">
+            <p className="service-configurator__summary-label">{t(legendsToAdd.length > 1 ? TEXT.yourServices : TEXT.yourService)}</p>
+            <ol className="service-configurator__legends">
+              {legendsToAdd.map((legend) => (
+                <li className="service-configurator__legend" key={legend}>
+                  {legend}
+                </li>
+              ))}
+            </ol>
           </div>
 
           <button className="button button--ghost service-configurator__add" type="submit">

@@ -5,6 +5,7 @@ import { useForm } from 'react-hook-form';
 import { useFieldErrors } from '../../../shared/forms/useFieldErrors';
 import { useLanguage } from '../../../shared/i18n/LanguageContext';
 import type { BilingualText } from '../../../shared/i18n/language';
+import { APP_SIGN_IN_URL } from '../../../shared/constants/site';
 import { buildWhatsAppUrl } from '../../../shared/utils/buildWhatsAppUrl';
 import { lookUpShipment } from '../services/trackingService';
 import {
@@ -55,10 +56,15 @@ const TEXT = {
     es: 'Hola Roelca, quiero consultar mi embarque. Referencia: ',
     en: 'Hi Roelca, I would like to check my shipment. Reference: ',
   },
+  service: { es: 'Servicio', en: 'Service' },
   updated: { es: 'Actualizado', en: 'Updated' },
   serviceDate: { es: 'Fecha de servicio', en: 'Service date' },
-  history: { es: 'Historial del servicio', en: 'Shipment history' },
-  noHistory: { es: 'Aún no hay movimientos registrados.', en: 'No updates recorded yet.' },
+  seeMoreTitle: { es: '¿Quieres ver más?', en: 'Want to see more?' },
+  seeMore: {
+    es: 'Inicia sesión para ver la ubicación satelital, el origen y el destino, y el costo del servicio con sus costos adicionales.',
+    en: 'Sign in to see the satellite location, the origin and destination, and the service cost with its additional charges.',
+  },
+  signIn: { es: 'Iniciar sesión', en: 'Sign in' },
   another: { es: 'Consultar otra referencia', en: 'Check another reference' },
 } satisfies Record<string, BilingualText>;
 
@@ -105,13 +111,14 @@ type ShipmentStatusProps = {
   onCheckAnother: () => void;
 };
 
+/**
+ * Lo mínimo de un servicio (pedido de Roelca): el último estatus, el servicio y las fechas. Para ver más
+ * (ubicación, origen y destino, costos) se invita a iniciar sesión; luego, a consultar otra referencia.
+ */
 const ShipmentStatus = ({ shipment, onCheckAnother }: ShipmentStatusProps) => {
   const { language, t } = useLanguage();
   const updatedAt = formatTrackingTime(shipment.updatedAt, language);
   const serviceDate = formatTrackingTime(shipment.serviceDate, language);
-  const route = [shipment.origin, shipment.destination].filter(Boolean).join(' → ');
-  const isActive = shipment.stage === 'enProceso';
-  const lastStepIndex = shipment.steps.length - 1;
 
   return (
     <section className="tracking-status" aria-live="polite">
@@ -124,9 +131,9 @@ const ShipmentStatus = ({ shipment, onCheckAnother }: ShipmentStatusProps) => {
 
       <dl className="tracking-status__details">
         {shipment.service && (
-          <div>
-            <dt className="tracking-status__label">{shipment.service}</dt>
-            <dd className="tracking-status__value">{route}</dd>
+          <div className="tracking-status__detail--wide">
+            <dt className="tracking-status__label">{t(TEXT.service)}</dt>
+            <dd className="tracking-status__value">{shipment.service}</dd>
           </div>
         )}
         {serviceDate && (
@@ -143,23 +150,13 @@ const ShipmentStatus = ({ shipment, onCheckAnother }: ShipmentStatusProps) => {
         )}
       </dl>
 
-      <h3 className="tracking-status__history-title">{t(TEXT.history)}</h3>
-      {shipment.steps.length === 0 ? (
-        <p className="tracking-status__empty">{t(TEXT.noHistory)}</p>
-      ) : (
-        <ol className="tracking-status__steps">
-          {shipment.steps.map((step, index) => (
-            <li
-              className={`tracking-status__step${isActive && index === lastStepIndex ? ' tracking-status__step--current' : ''}`}
-              key={`${step.status}-${step.time}`}
-            >
-              <span aria-hidden="true" className="tracking-status__dot" />
-              <span className="tracking-status__step-name">{step.status}</span>
-              <span className="tracking-status__step-time">{formatTrackingTime(step.time, language)}</span>
-            </li>
-          ))}
-        </ol>
-      )}
+      <div className="tracking-status__more">
+        <p className="tracking-status__more-title">{t(TEXT.seeMoreTitle)}</p>
+        <p className="tracking-status__more-text">{t(TEXT.seeMore)}</p>
+        <a className="button tracking-status__sign-in" href={APP_SIGN_IN_URL}>
+          {t(TEXT.signIn)}
+        </a>
+      </div>
 
       <button className="button tracking-status__again" onClick={onCheckAnother} type="button">
         {t(TEXT.another)}

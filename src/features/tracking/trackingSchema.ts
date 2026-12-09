@@ -64,29 +64,29 @@ export const toTrackingRequest = (values: TrackingFormValues): TrackingRequest =
 export const SHIPMENT_STAGES = ['enProceso', 'completada', 'cancelada'] as const;
 export type ShipmentStage = (typeof SHIPMENT_STAGES)[number];
 
-/** Respuesta de RoelcApp (sus nombres de campo están en español). */
+/**
+ * Respuesta de RoelcApp (sus nombres de campo están en español). Solo se lee lo mínimo (pedido de Roelca: no dar
+ * datos que comprometan la carga): servicio, último estatus y fechas. El origen, el destino y la bitácora se ven
+ * iniciando sesión; si el servidor todavía los manda, se ignoran.
+ */
 const consultaSchema = z.object({
   referencia: z.string(),
   estatus: z.string(),
   etapa: z.enum(SHIPMENT_STAGES),
   servicio: z.string(),
   fechaServicio: z.string(),
-  origen: z.string(),
-  destino: z.string(),
   actualizadoEn: z.string(),
-  movimientos: z.array(z.object({ estatus: z.string(), fechaHora: z.string() })),
 });
 
 export type Shipment = {
   reference: string;
+  /** Último estatus. */
   status: string;
   stage: ShipmentStage;
+  /** «Cruce de Importación - Caja - Cargada - 240 Nldo - Laredo - Nuevo Laredo». */
   service: string;
   serviceDate: string;
-  origin: string;
-  destination: string;
   updatedAt: string;
-  steps: { status: string; time: string }[];
 };
 
 export type TrackingResult =
@@ -121,10 +121,7 @@ export const readTrackingResponse = (body: unknown): TrackingResult => {
         stage: consulta.etapa,
         service: consulta.servicio,
         serviceDate: consulta.fechaServicio,
-        origin: consulta.origen,
-        destination: consulta.destino,
         updatedAt: consulta.actualizadoEn,
-        steps: consulta.movimientos.map((step) => ({ status: step.estatus, time: step.fechaHora })),
       },
     };
   }

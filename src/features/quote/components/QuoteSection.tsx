@@ -27,25 +27,45 @@ const TEXT = {
   services: { es: 'servicios', en: 'services' },
   remove: { es: 'Quitar', en: 'Remove' },
   added: { es: 'Servicio agregado. Puedes configurar otro.', en: 'Service added. You can set up another one.' },
+  clear: { es: 'Limpiar formulario', en: 'Clear form' },
+  cleared: { es: 'Formulario limpio. Empieza de nuevo.', en: 'Form cleared. Start over.' },
   listHint: {
     es: 'Configura otro servicio arriba para agregarlo, o llena tus datos y solicita la cotización.',
     en: 'Set up another service above to add it, or fill in your details and request the quote.',
   },
 } satisfies Record<string, BilingualText>;
 
+/** Aviso bajo el formulario: se agregó un servicio o se limpió todo. */
+type Notice = 'added' | 'cleared';
+
 const QuoteSection = () => {
   const { language, t } = useLanguage();
   const { request } = useQuoteStart();
   const [services, setServices] = useState<readonly QuotedService[]>([]);
-  const [wasJustAdded, setWasJustAdded] = useState(false);
+  const [notice, setNotice] = useState<Notice | null>(null);
   const [outcome, setOutcome] = useState<QuoteOutcome | null>(null);
+  // «Limpiar formulario» vuelve a montar el configurador vacío, aunque haya llegado desde una tarjeta de «Servicio».
+  const [clearCount, setClearCount] = useState(0);
+  const [clearedRequestNumber, setClearedRequestNumber] = useState<number | null>(null);
+
+  const initialServiceType = request && request.requestNumber !== clearedRequestNumber ? request.service : null;
+  const configuratorKey = `${request?.requestNumber ?? 0}-${clearCount}`;
 
   const serviceCountLabel = `${services.length} ${t(services.length === 1 ? TEXT.service : TEXT.services)}`;
 
   const addService = (service: QuotedService) => {
     setServices((current) => [...current, service]);
-    setWasJustAdded(true);
+    setNotice('added');
     setOutcome(null);
+  };
+
+  /** Borra todo (el servicio que se estaba armando, la lista y el resultado) y empieza de cero. */
+  const clearForm = () => {
+    setServices([]);
+    setOutcome(null);
+    setNotice('cleared');
+    setClearedRequestNumber(request?.requestNumber ?? null);
+    setClearCount((count) => count + 1);
   };
 
   // Si el correo no sale (sin conexión, servidor caído), la cotización no se pierde: se ofrece por WhatsApp.
@@ -64,12 +84,12 @@ const QuoteSection = () => {
       whatsAppUrl: buildWhatsAppUrl(buildQuoteWhatsAppMessage(language, services, contact, folio)),
     });
     setServices([]);
-    setWasJustAdded(false);
+    setNotice(null);
   };
 
   const removeService = (service: QuotedService) => {
     setServices((current) => current.filter((item) => item.id !== service.id));
-    setWasJustAdded(false);
+    setNotice(null);
   };
 
   return (
@@ -79,14 +99,19 @@ const QuoteSection = () => {
         <h2 className="section-title">{t(TEXT.title)}</h2>
 
         <div className="quote__card">
-          <h3 className="quote__heading">{t(TEXT.configure)}</h3>
+          <div className="quote__card-header">
+            <h3 className="quote__heading">{t(TEXT.configure)}</h3>
+            <button className="quote__clear" onClick={clearForm} type="button">
+              {t(TEXT.clear)}
+            </button>
+          </div>
           <p className="quote__hint">{t(TEXT.configureHint)}</p>
 
           {/* Con `key`, cada pedido desde una tarjeta de «Servicio» abre el formulario de nuevo con ese servicio. */}
-          <ServiceConfigurator initialServiceType={request?.service ?? null} key={request?.requestNumber ?? 0} onAdd={addService} />
+          <ServiceConfigurator initialServiceType={initialServiceType} key={configuratorKey} onAdd={addService} />
 
           <p aria-live="polite" className="quote__status">
-            {wasJustAdded && t(TEXT.added)}
+            {notice && t(TEXT[notice])}
           </p>
 
           {services.length > 0 && (
