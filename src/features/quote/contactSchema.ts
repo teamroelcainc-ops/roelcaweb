@@ -22,8 +22,10 @@ export const quoteContactSchema = z.object({
     .max(40, 'tooLong')
     // Vacío ya lo avisa «whatsappRequired»: no se repite con un segundo mensaje.
     .refine((value) => value === '' || countDigits(value) >= MIN_PHONE_DIGITS, 'whatsappInvalid'),
+  // Aviso de privacidad y términos de uso (2027). No viaja al servidor: quoteRequest arma el envío campo por campo.
+  acceptsLegal: z.boolean().refine((accepted) => accepted, 'legalRequired'),
 });
 
 export type QuoteContact = z.infer<typeof quoteContactSchema>;
 
-export const EMPTY_QUOTE_CONTACT: QuoteContact = { name: '', company: '', email: '', whatsapp: '' };
+export const EMPTY_QUOTE_CONTACT: QuoteContact = { name: '', company: '', email: '', whatsapp: '', acceptsLegal: false };

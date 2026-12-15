@@ -21,7 +21,10 @@ const TEXT = {
   whatsApp: { es: 'Escríbenos por WhatsApp', en: 'Message us on WhatsApp' },
   whatsAppMessage: { es: 'Hola Roelca, ¿me podrían apoyar con un servicio?', en: 'Hi Roelca, could you help me with a service?' },
   office: { es: 'Oficina y patio', en: 'Office and yard' },
-  hours: { es: 'WhatsApp +52 867 196 4690 · Oficina: 8:30 a 19:00 hrs', en: 'WhatsApp +52 867 196 4690 · Office: 8:30 am to 7:00 pm' },
+  hours: {
+    es: 'WhatsApp +52 867 196 4690 · Oficina: L-V 9:00 a 19:00, S 8:00 a 14:00 · Tráfico: L-V 7:00 a 23:00, S 7:00 a 18:00',
+    en: 'WhatsApp +52 867 196 4690 · Office: Mon-Fri 9 am-7 pm, Sat 8 am-2 pm · Dispatch: Mon-Fri 7 am-11 pm, Sat 7 am-6 pm',
+  },
   viewOnMaps: { es: 'Ver en Google Maps', en: 'View on Google Maps' },
   directions: { es: 'Cómo llegar', en: 'Directions' },
   liveTraffic: { es: 'Ver tráfico ahora', en: 'See live traffic' },
@@ -45,8 +48,8 @@ const LOCATIONS: readonly Location[] = [
     id: 'office',
     title: { es: 'Roelca · Oficina y patio', en: 'Roelca · Office and yard' },
     description: {
-      es: `${OFFICE_ADDRESS}. Oficina de 8:30 a 19:00 hrs. De aquí salen nuestras unidades.`,
-      en: `${OFFICE_ADDRESS}. Office open 8:30 am to 7:00 pm. Our trucks dispatch from here.`,
+      es: `${OFFICE_ADDRESS}. Oficina de lunes a viernes de 9:00 a 19:00 y sábado de 8:00 a 14:00. De aquí salen nuestras unidades.`,
+      en: `${OFFICE_ADDRESS}. Office open Monday to Friday 9 am to 7 pm and Saturday 8 am to 2 pm. Our trucks dispatch from here.`,
     },
     primaryLabel: TEXT.viewOnMaps,
     primaryUrl: mapSearchUrl(OFFICE_MAP_QUERY),

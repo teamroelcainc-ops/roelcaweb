@@ -75,8 +75,8 @@ const TEXT = {
   },
   evidence: { es: 'Fotos o documentos (opcional)', en: 'Photos or documents (optional)' },
   privacy: {
-    es: 'Al enviar aceptas nuestro aviso de privacidad, al pie de la página.',
-    en: 'By sending you accept our privacy notice, at the bottom of the page.',
+    es: 'Roelca usa tus datos para responder tu solicitud y contactarte. Al enviar aceptas el aviso de privacidad y los términos de uso, al pie de la página.',
+    en: 'Roelca uses your data to respond to your request and contact you. By sending you accept the privacy notice and the terms of use, at the bottom of the page.',
   },
   send: { es: 'Enviar', en: 'Send' },
   sendComplaint: { es: 'Enviar queja', en: 'Send complaint' },

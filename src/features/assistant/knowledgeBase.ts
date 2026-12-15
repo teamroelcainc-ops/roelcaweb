@@ -38,8 +38,8 @@ export const KNOWLEDGE_BASE: readonly KnowledgeEntry[] = [
     id: 'hours',
     keywords: ['horario', 'a que hora', 'abren', 'cierran', 'atienden', 'hours', 'what time', 'open', 'close'],
     answer: {
-      es: 'Nuestra oficina atiende de 8:30 a 19:00 hrs. Fuera de horario escríbenos por WhatsApp al +52 867 196 4690.',
-      en: 'Our office is open from 8:30 am to 7:00 pm. After hours, message us on WhatsApp at +52 867 196 4690.',
+      es: 'Oficina: lunes a viernes de 9:00 a 19:00 y sábado de 8:00 a 14:00. Tráfico (operación): lunes a viernes de 7:00 a 23:00 y sábado de 7:00 a 18:00. Fuera de horario escríbenos por WhatsApp al +52 867 196 4690.',
+      en: 'Office: Monday to Friday 9:00 am to 7:00 pm and Saturday 8:00 am to 2:00 pm. Dispatch: Monday to Friday 7:00 am to 11:00 pm and Saturday 7:00 am to 6:00 pm. After hours, message us on WhatsApp at +52 867 196 4690.',
     },
   },
   {
@@ -86,8 +86,8 @@ export const KNOWLEDGE_BASE: readonly KnowledgeEntry[] = [
     id: 'privacy',
     keywords: ['privacidad', 'datos personales', 'arco', 'privacy', 'personal data'],
     answer: {
-      es: 'Puedes leer nuestro aviso de privacidad en el pie de la página. Para ejercer tus derechos sobre tus datos escribe a gerencia@roelca.com.',
-      en: 'You can read our privacy notice in the page footer. To exercise your data rights, write to gerencia@roelca.com.',
+      es: 'Puedes leer nuestro aviso de privacidad y los términos de uso en el pie de la página. Para ejercer tus derechos sobre tus datos escribe a privacidad@roelca.com.',
+      en: 'You can read our privacy notice and terms of use in the page footer. To exercise your data rights, write to privacidad@roelca.com.',
     },
   },
   {
@@ -102,8 +102,8 @@ export const KNOWLEDGE_BASE: readonly KnowledgeEntry[] = [
     id: 'safety',
     keywords: ['3 s', 'tres s', 'segur', 'safety', 'security'],
     answer: {
-      es: 'Trabajamos con los lineamientos de CTPAT: inspección de unidades, sellos verificados y evidencia en cada etapa. Mientras tu carga está con nosotros, sabemos dónde está y quién la tiene.',
-      en: 'We follow CTPAT guidelines: unit inspections, verified seals and evidence at every step. While your freight is with us, we know where it is and who has it.',
+      es: 'Somos empresa validada en CTPAT y trabajamos con sus criterios de seguridad: inspección de unidades, sellos verificados y evidencia en cada etapa. Mientras tu carga está con nosotros, sabemos dónde está y quién la tiene.',
+      en: 'We are a CTPAT-validated company and follow its security criteria: unit inspections, verified seals and evidence at every step. While your freight is with us, we know where it is and who has it.',
     },
   },
   {

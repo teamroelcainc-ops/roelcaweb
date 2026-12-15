@@ -45,8 +45,8 @@ const STEPS: readonly { title: BilingualText; description: BilingualText }[] = [
 const TEXT = {
   title: { es: 'Seguridad', en: 'Safety' },
   lead: {
-    es: 'Lineamientos CTPAT en cada paso de tu embarque.',
-    en: 'CTPAT guidelines at every step of your shipment.',
+    es: 'Empresa validada en CTPAT: sus criterios de seguridad en cada paso de tu embarque.',
+    en: 'CTPAT-validated company: its security criteria at every step of your shipment.',
   },
   step: { es: 'Paso', en: 'Step' },
 } satisfies Record<string, BilingualText>;

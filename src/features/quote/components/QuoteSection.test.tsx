@@ -28,6 +28,7 @@ const fillContact = async (user: ReturnType<typeof userEvent.setup>) => {
   await user.type(screen.getByLabelText('Nombre'), 'Ana Pérez');
   await user.type(screen.getByLabelText('Correo'), 'ana@ejemplo.com');
   await user.type(screen.getByLabelText('WhatsApp'), '8671234567');
+  await user.click(screen.getByRole('checkbox', { name: /acepto el aviso de privacidad/ }));
 };
 
 describe('Cotizador', () => {

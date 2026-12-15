@@ -21,6 +21,7 @@ const TEXT = {
   certificates: { es: 'Constancias', en: 'Employment and commercial letters' },
   feedback: { es: 'Buzón', en: 'Feedback box' },
   privacy: { es: 'Aviso de privacidad', en: 'Privacy notice' },
+  terms: { es: 'Términos de uso', en: 'Terms of use' },
   portalMessage: {
     es: 'Hola Roelca, quiero consultar mi embarque. Referencia: ',
     en: 'Hi Roelca, I would like to check my shipment. Reference: ',
@@ -63,6 +64,9 @@ const SiteFooter = () => {
           </button>
           <button className="link-button" onClick={() => openDialog('privacy')} type="button">
             {t(TEXT.privacy)}
+          </button>
+          <button className="link-button" onClick={() => openDialog('terms')} type="button">
+            {t(TEXT.terms)}
           </button>
         </nav>
       </div>

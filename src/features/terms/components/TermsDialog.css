@@ -1,0 +1,10 @@
+.terms__heading {
+  font: 600 17px var(--font-heading);
+  margin: 20px 0 6px;
+}
+
+.terms__updated {
+  font-size: 14px;
+  margin-top: 20px;
+  opacity: 0.8;
+}

@@ -55,8 +55,8 @@ export const FAQ_ITEMS: readonly FaqItem[] = [
     id: 'hours',
     question: { es: '¿Cuál es su horario?', en: 'What are your hours?' },
     answer: {
-      es: 'Nuestra oficina atiende de 8:30 a 19:00 hrs. Fuera de horario o para urgencias, escríbenos por WhatsApp.',
-      en: 'Our office is open from 8:30 am to 7:00 pm. After hours or for urgent needs, message us on WhatsApp.',
+      es: 'Oficina: lunes a viernes de 9:00 a 19:00 y sábado de 8:00 a 14:00. Tráfico atiende la operación de lunes a viernes de 7:00 a 23:00 y el sábado de 7:00 a 18:00. Fuera de horario o para urgencias, escríbenos por WhatsApp.',
+      en: 'Office: Monday to Friday 9 am to 7 pm and Saturday 8 am to 2 pm. Dispatch handles operations Monday to Friday 7 am to 11 pm and Saturday 7 am to 6 pm. After hours or for urgent needs, message us on WhatsApp.',
     },
   },
   {

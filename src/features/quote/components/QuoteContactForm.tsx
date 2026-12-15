@@ -1,8 +1,10 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
+import { useDialogs } from '../../../shared/dialogs/DialogsContext';
 import { useFieldErrors } from '../../../shared/forms/useFieldErrors';
 import { useLanguage } from '../../../shared/i18n/LanguageContext';
 import type { BilingualText } from '../../../shared/i18n/language';
+import { ACCEPT_LEGAL, ACCEPT_LEGAL_REQUIRED, PRIVACY_SHORT_NOTICE, READ_PRIVACY, READ_TERMS } from '../../../shared/legal/legalTexts';
 import { EMPTY_QUOTE_CONTACT, quoteContactSchema } from '../contactSchema';
 import type { QuoteContact } from '../contactSchema';
 import './QuoteContactForm.css';
@@ -33,10 +35,12 @@ const ERROR_MESSAGES: Record<string, BilingualText> = {
   whatsappRequired: { es: 'Escribe tu WhatsApp.', en: 'Enter your WhatsApp number.' },
   whatsappInvalid: { es: 'El WhatsApp lleva al menos 10 dígitos.', en: 'The WhatsApp number needs at least 10 digits.' },
   tooLong: { es: 'Es demasiado largo.', en: 'This is too long.' },
+  legalRequired: ACCEPT_LEGAL_REQUIRED,
 };
 
 const QuoteContactForm = ({ serviceCount, onSubmit }: QuoteContactFormProps) => {
   const { t } = useLanguage();
+  const { openDialog } = useDialogs();
   const {
     register,
     handleSubmit,
@@ -91,6 +95,21 @@ const QuoteContactForm = ({ serviceCount, onSubmit }: QuoteContactFormProps) => 
             {renderError('whatsapp')}
           </label>
         </div>
+
+        <p className="quote-contact__notice">{t(PRIVACY_SHORT_NOTICE)}</p>
+        <label className="quote-contact__legal">
+          <input type="checkbox" {...errorProps('acceptsLegal')} {...register('acceptsLegal')} />
+          <span>{t(ACCEPT_LEGAL)}</span>
+        </label>
+        <div className="quote-contact__legal-links">
+          <button className="link-button" onClick={() => openDialog('privacy')} type="button">
+            {t(READ_PRIVACY)}
+          </button>
+          <button className="link-button" onClick={() => openDialog('terms')} type="button">
+            {t(READ_TERMS)}
+          </button>
+        </div>
+        {renderError('acceptsLegal')}
       </fieldset>
 
       <button className="button quote-contact__submit" disabled={isSubmitting} type="submit">
