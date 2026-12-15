@@ -13,6 +13,7 @@ Para revisar y publicar junto con los formatos nuevos de enero de 2027.
 - **Horarios (desde el 1 de enero de 2027).** Oficina: lunes a viernes de 9:00 a 19:00 y sábado de 8:00 a 14:00. Tráfico: lunes a viernes de 7:00 a 23:00 y sábado de 7:00 a 18:00. En contacto, preguntas frecuentes y asistente.
 - **CTPAT.** «Lineamientos CTPAT» pasa a «Empresa validada en CTPAT» (sección Seguridad y asistente).
 - **Asistente.** Los derechos sobre datos se piden a privacidad@roelca.com.
+- **Claves UN de HAZMAT.** Lista de 40 claves que maneja Roelca (clases 2.1, 2.2, 3, 4.1, 4.2, 5.1, 6.1, 8 y 9) en `src/shared/constants/hazmatUnNumbers.ts`. En el cotizador aparecen como sugerencias al escribir la clave, con su descripción y clase; si la clave no está en la lista, se avisa que un ejecutivo la confirma (no se bloquea). Preguntas frecuentes y asistente ya no dicen «por confirmar».
 
 ## Antes de publicar
 
@@ -23,6 +24,6 @@ Para revisar y publicar junto con los formatos nuevos de enero de 2027.
 
 ## Verificación
 
-- `tsc -b`, `eslint .`, `vitest run` (141 pruebas), `vite build` y `prerender`: bien.
+- `tsc -b`, `eslint .`, `vitest run` (145 pruebas), `vite build` y `prerender`: bien.
 - `prettier --check .` marca 5 archivos que ya venían sin formato (`public/index.html`, `simulador/index.html`, `code-notes.md` y dos `CAMBIOS-*.md`); este cambio no los toca.
 - No se corrió `npm run e2e` (Playwright). Las dos pruebas del cotizador ya marcan la casilla nueva.

@@ -70,8 +70,8 @@ export const KNOWLEDGE_BASE: readonly KnowledgeEntry[] = [
     id: 'unNumbers',
     keywords: ['clave un', 'claves un', 'un1', 'un2', 'un3', 'un number', 'un code'],
     answer: {
-      es: 'Lista de claves UN por confirmar con Roelca. Dime tu clave y un ejecutivo te confirma si la manejamos.',
-      en: 'UN number list to be confirmed by Roelca. Tell me your number and an agent will confirm whether we handle it.',
+      es: 'Manejamos 40 claves UN de las clases 2.1, 2.2, 3, 4.1, 4.2, 5.1, 6.1, 8 y 9. En el cotizador, al elegir HAZMAT, escribe tu clave y te dice si está en nuestra lista; si no está, un ejecutivo te confirma si la manejamos.',
+      en: 'We haul 40 UN numbers in classes 2.1, 2.2, 3, 4.1, 4.2, 5.1, 6.1, 8 and 9. In the quote form, choose HAZMAT and type your UN number to see if it is on our list; if not, an agent will confirm whether we can haul it.',
     },
   },
   {
