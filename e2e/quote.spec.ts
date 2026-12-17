@@ -26,6 +26,7 @@ test.describe('Cotización', () => {
     await quote.getByLabel('Nombre').fill('Ana Pérez');
     await quote.getByLabel('Correo').fill('ana@ejemplo.com');
     await quote.getByLabel('WhatsApp').fill('8671234567');
+    await quote.getByRole('checkbox', { name: /acepto el aviso de privacidad/ }).check();
     await quote.getByRole('button', { name: 'Solicitar cotización' }).click();
 
     await expect(quote.getByRole('status')).toContainText('Solicitud RC-2026-0042 enviada a ana@ejemplo.com');
@@ -46,6 +47,7 @@ test.describe('Cotización', () => {
     await quote.getByLabel('Nombre').fill('Ana Pérez');
     await quote.getByLabel('Correo').fill('ana@ejemplo.com');
     await quote.getByLabel('WhatsApp').fill('8671234567');
+    await quote.getByRole('checkbox', { name: /acepto el aviso de privacidad/ }).check();
     await quote.getByRole('button', { name: 'Solicitar cotización' }).click();
 
     await expect(quote.getByRole('status')).toContainText('No pudimos enviar tu solicitud por correo');

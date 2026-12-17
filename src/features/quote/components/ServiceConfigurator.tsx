@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import type { FormEvent } from 'react';
 import PillGroup from '../../../shared/components/PillGroup';
+import { HAZMAT_UN_NUMBERS, findHazmatUnNumber } from '../../../shared/constants/hazmatUnNumbers';
 import type { PillOption } from '../../../shared/components/PillGroup';
 import { useLanguage } from '../../../shared/i18n/LanguageContext';
 import type { BilingualText } from '../../../shared/i18n/language';
@@ -50,8 +51,13 @@ const TEXT = {
   yardPlaceholder: { es: 'Bodega o patio', en: 'Warehouse or yard' },
   load: { es: 'Carga', en: 'Load' },
   unNumber: { es: 'Clave UN de la mercancía', en: 'UN number of the goods' },
-  unNumberPlaceholder: { es: 'Ej. UN1203', en: 'e.g. UN1203' },
-  unNumberHelp: { es: 'UN seguido de 4 dígitos, ej. UN1203', en: 'UN followed by 4 digits, e.g. UN1203' },
+  unNumberPlaceholder: { es: 'Ej. UN1993', en: 'e.g. UN1993' },
+  unNumberHelp: { es: 'UN seguido de 4 dígitos, ej. UN1993', en: 'UN followed by 4 digits, e.g. UN1993' },
+  unHazardClass: { es: 'Clase', en: 'Class' },
+  unNotListed: {
+    es: 'Esta clave no está en nuestra lista: un ejecutivo te confirma si la manejamos.',
+    en: 'This UN number is not on our list: an agent will confirm whether we can haul it.',
+  },
   trailer: { es: 'Tipo de remolque', en: 'Trailer type' },
   freightUnit: { es: 'Tipo de unidad o remolque', en: 'Unit or trailer type' },
   otherTrailer: { es: '¿Qué tipo de unidad o remolque?', en: 'What type of unit or trailer?' },
@@ -76,6 +82,7 @@ const UN_NUMBER_PATTERN = '\\s*([Uu][Nn])?\\s*\\d{4}\\s*';
 /** Arma UN servicio: muestra cada pregunta cuando la anterior ya tiene respuesta. */
 const ServiceConfigurator = ({ initialServiceType = null, onAdd }: ServiceConfiguratorProps) => {
   const { language, t } = useLanguage();
+  const unListId = useId();
   const [draft, setDraft] = useState<ServiceDraft>(() =>
     normalizeServiceDraft({ ...EMPTY_SERVICE_DRAFT, serviceType: initialServiceType }),
   );
@@ -83,6 +90,12 @@ const ServiceConfigurator = ({ initialServiceType = null, onAdd }: ServiceConfig
   const { visibleSteps, isComplete } = getQuoteProgress(draft);
   const isConsolidated = isConsolidatedFreight(draft);
   const isFreight = draft.serviceType === 'freight';
+
+  // Bajo la clave UN: qué es y su clase si está en la lista de Roelca; si no está, que un ejecutivo la confirma.
+  const listedUnNumber = findHazmatUnNumber(draft.unNumber);
+  const hasFullUnNumber = draft.unNumber.replace(/\D/g, '').length === 4;
+  const listedUnHint = listedUnNumber ? `${listedUnNumber.description} · ${t(TEXT.unHazardClass)} ${listedUnNumber.hazardClass}` : '';
+  const unNumberHint = hasFullUnNumber && !listedUnNumber ? t(TEXT.unNotListed) : listedUnHint;
 
   const toOptions = <Value extends string>(values: readonly Value[], labels: Record<Value, BilingualText>): PillOption<Value>[] =>
     values.map((value) => ({ value, label: t(labels[value]) }));
@@ -225,9 +238,18 @@ const ServiceConfigurator = ({ initialServiceType = null, onAdd }: ServiceConfig
                 pattern={UN_NUMBER_PATTERN}
                 placeholder={t(TEXT.unNumberPlaceholder)}
                 required
+                list={unListId}
                 title={t(TEXT.unNumberHelp)}
                 value={draft.unNumber}
               />
+              <datalist id={unListId}>
+                {HAZMAT_UN_NUMBERS.map((entry) => (
+                  <option key={entry.code} value={entry.code}>
+                    {`${entry.description} · ${t(TEXT.unHazardClass)} ${entry.hazardClass}`}
+                  </option>
+                ))}
+              </datalist>
+              {unNumberHint && <span className="service-configurator__un-hint">{unNumberHint}</span>}
             </label>
           )}
         </>

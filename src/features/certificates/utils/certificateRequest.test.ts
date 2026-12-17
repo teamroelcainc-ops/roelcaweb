@@ -10,6 +10,7 @@ describe('solicitud a /api/constancia', () => {
         subject: 'Luis Ramos',
         declared: 'Operador, 2019 a 2023',
         contact: 'ana@banco.com',
+        acceptsLegal: true,
       },
       'es',
     );
@@ -25,7 +26,14 @@ describe('solicitud a /api/constancia', () => {
 
   it('comercial: la relación viaja en español aunque el visitante lea en inglés', () => {
     const request = buildCertificateRequest(
-      { type: 'commercial', requester: 'John, ACME Bank', subject: 'ACM010101AAA', declared: 'Proveedor', contact: '8671964690' },
+      {
+        type: 'commercial',
+        requester: 'John, ACME Bank',
+        subject: 'ACM010101AAA',
+        declared: 'Proveedor',
+        contact: '8671964690',
+        acceptsLegal: true,
+      },
       'en',
     );
     expect(request.tipo).toBe('comercial');

@@ -37,6 +37,8 @@ export const feedbackSchema = z
     phone: z.string().trim().max(40, 'tooLong'),
     email: z.string().trim().max(160, 'tooLong'),
     reference: z.string().trim().max(60, 'tooLong'),
+    /** Aceptó el aviso de privacidad y los términos de uso (obligatorio). */
+    acceptsLegal: z.boolean().refine((accepted) => accepted, 'legalRequired'),
     /** AAAA-MM-DD, como lo entrega el campo de fecha; vacío si no se sabe. */
     serviceDate: z.string().trim().max(10, 'tooLong'),
     trailerNumber: z.string().trim().max(60, 'tooLong'),
@@ -82,4 +84,5 @@ export const EMPTY_FEEDBACK: Feedback = {
   trailerNumber: '',
   serviceType: '',
   evidence: [],
+  acceptsLegal: false,
 };

@@ -10,11 +10,14 @@ type DialogsProviderProps = {
 
 /**
  * Enlaces directos que abren una ventana al cargar la página. «#privacidad» viene del sitio anterior
- * (public/_redirects manda ahí la liga vieja del aviso de privacidad) y de los buscadores.
+ * (public/_redirects manda ahí la liga vieja del aviso de privacidad) y de los buscadores; «/privacidad» y
+ * «/terminos», que citan el aviso y los términos de uso, llegan aquí por static/_redirects.
  */
 const DIALOG_BY_HASH: Readonly<Record<string, DialogName>> = {
   '#privacidad': 'privacy',
   '#privacy': 'privacy',
+  '#terminos': 'terms',
+  '#terms': 'terms',
 };
 
 const dialogFromAddress = (): DialogName | null => (IS_BROWSER ? (DIALOG_BY_HASH[window.location.hash] ?? null) : null);

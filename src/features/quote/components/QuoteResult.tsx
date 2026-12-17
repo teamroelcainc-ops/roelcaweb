@@ -16,8 +16,8 @@ type QuoteResultProps = {
 
 const TEXT = {
   sentHint: {
-    es: 'Un ejecutivo de Roelca te enviará el precio. También puedes enviarla por WhatsApp.',
-    en: 'A Roelca agent will send you the price. You can also send it via WhatsApp.',
+    es: 'Un ejecutivo de Roelca te enviará el precio. El precio que nos obliga es el del tarifario firmado. También puedes enviarla por WhatsApp.',
+    en: 'A Roelca agent will send you the price. The binding price is the one in the signed rate sheet. You can also send it via WhatsApp.',
   },
   failedTitle: { es: 'No pudimos enviar tu solicitud por correo', en: 'We could not send your request by email' },
   failedHint: {

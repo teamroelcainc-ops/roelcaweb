@@ -40,7 +40,10 @@ const TEXT = {
     es: 'Experiencia, disponibilidad, cuándo puedes empezar',
     en: 'Experience, availability, when you can start',
   },
-  privacy: { es: 'Leí y acepto el aviso de privacidad.', en: 'I have read and accept the privacy notice.' },
+  privacy: {
+    es: 'Leí y acepto el aviso de privacidad para candidatos.',
+    en: 'I have read and accept the privacy notice for applicants.',
+  },
   readPrivacy: { es: 'Leer el aviso de privacidad', en: 'Read the privacy notice' },
   submit: { es: 'Enviar solicitud', en: 'Submit application' },
   sending: { es: 'Enviando…', en: 'Sending…' },
@@ -192,7 +195,7 @@ const JobApplicationForm = ({ initialPosition }: JobApplicationFormProps) => {
             <input type="checkbox" {...errorProps('acceptsPrivacy')} {...register('acceptsPrivacy')} />
             <span>{t(TEXT.privacy)}</span>
           </label>
-          <button className="link-button job-application__read-privacy" onClick={() => openDialog('privacy')} type="button">
+          <button className="link-button job-application__read-privacy" onClick={() => openDialog('privacyJobs')} type="button">
             {t(TEXT.readPrivacy)}
           </button>
           {renderError('acceptsPrivacy')}

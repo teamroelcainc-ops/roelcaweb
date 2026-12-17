@@ -39,3 +39,11 @@
   line-height: 1.45;
   margin: -6px 0 16px;
 }
+
+.service-configurator__un-hint {
+  display: block;
+  font-size: 13px;
+  font-weight: 400;
+  margin-top: 4px;
+  opacity: 0.85;
+}

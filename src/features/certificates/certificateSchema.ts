@@ -27,6 +27,8 @@ export const certificateSchema = z
     declared: z.string().trim().min(1, 'declaredRequired').max(500, 'tooLong'),
     /** A dónde se manda la respuesta: correo o WhatsApp. */
     contact: z.string().trim().min(1, 'contactRequired').max(500, 'tooLong'),
+    /** Aceptó el aviso de privacidad y los términos de uso (obligatorio). */
+    acceptsLegal: z.boolean().refine((accepted) => accepted, 'legalRequired'),
   })
   .superRefine((certificate, context) => {
     if (certificate.contact !== '' && !isEmailOrPhone(certificate.contact)) {
@@ -42,4 +44,5 @@ export const EMPTY_CERTIFICATE_REQUEST: CertificateRequestForm = {
   subject: '',
   declared: '',
   contact: '',
+  acceptsLegal: false,
 };

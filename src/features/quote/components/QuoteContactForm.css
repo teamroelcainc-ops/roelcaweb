@@ -19,3 +19,33 @@
 .quote-contact__submit {
   width: 100%;
 }
+
+.quote-contact__notice {
+  color: var(--color-text-on-dark-body);
+  font-size: 13px;
+  margin: 4px 0 10px;
+}
+
+.quote-contact__legal {
+  align-items: flex-start;
+  color: var(--color-text-on-dark-body);
+  display: flex;
+  font-size: 14px;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.quote-contact__legal input {
+  flex: none;
+  height: 20px;
+  margin-top: 1px;
+  width: 20px;
+}
+
+.quote-contact__legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 14px;
+  gap: 16px;
+  margin: 0 0 12px 30px;
+}

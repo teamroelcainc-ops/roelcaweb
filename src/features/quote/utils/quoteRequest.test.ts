@@ -22,7 +22,7 @@ const services: QuotedService[] = [
   },
 ];
 
-const contact: QuoteContact = { name: 'Ana Pérez', company: 'Acme', email: 'ana@acme.com', whatsapp: '8671964690' };
+const contact: QuoteContact = { name: 'Ana Pérez', company: 'Acme', email: 'ana@acme.com', whatsapp: '8671964690', acceptsLegal: true };
 
 describe('solicitud a /api/cotizacion', () => {
   it('lleva los dos idiomas del renglón, el detalle en español y el contacto', () => {

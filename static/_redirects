@@ -1,4 +1,8 @@
 # Ligas del WordPress anterior -> secciones nuevas (para no perder posicionamiento en Google)
+/privacidad                     /#privacidad  301
+/privacy                        /#privacidad  301
+/terminos                       /#terminos    301
+/terms                          /#terminos    301
 /historia/aviso-de-privacidad/  /#privacidad  301
 /historia/aviso-de-privacidad   /#privacidad  301
 /historia/*                     /#nosotros    301

@@ -47,16 +47,16 @@ export const FAQ_ITEMS: readonly FaqItem[] = [
     id: 'hazmat',
     question: { es: '¿Manejan carga HAZMAT? ¿Qué claves UN?', en: 'Do you haul HAZMAT? Which UN numbers?' },
     answer: {
-      es: 'Sí, con la documentación y placas que exige la norma, y se cotiza por separado. Claves UN que manejamos: lista por confirmar con Roelca. Si tu clave no aparece, escríbenos y lo revisamos.',
-      en: "Yes, with the documents and placards required by regulation, quoted separately. UN numbers we handle: list to be confirmed by Roelca. If yours isn't listed, message us and we'll check.",
+      es: 'Sí, con la documentación y placas que exige la norma, y se cotiza por separado. Manejamos 40 claves UN de las clases 2.1, 2.2, 3, 4.1, 4.2, 5.1, 6.1, 8 y 9: en el cotizador, al elegir HAZMAT, aparecen al escribir tu clave. Si tu clave no aparece, escríbenos y lo revisamos.',
+      en: "Yes, with the documents and placards required by regulation, quoted separately. We haul 40 UN numbers in classes 2.1, 2.2, 3, 4.1, 4.2, 5.1, 6.1, 8 and 9: in the quote form, choose HAZMAT and they appear as you type your number. If yours isn't listed, message us and we'll check.",
     },
   },
   {
     id: 'hours',
     question: { es: '¿Cuál es su horario?', en: 'What are your hours?' },
     answer: {
-      es: 'Nuestra oficina atiende de 8:30 a 19:00 hrs. Fuera de horario o para urgencias, escríbenos por WhatsApp.',
-      en: 'Our office is open from 8:30 am to 7:00 pm. After hours or for urgent needs, message us on WhatsApp.',
+      es: 'Oficina: lunes a viernes de 9:00 a 19:00 y sábado de 8:00 a 14:00. Tráfico atiende la operación de lunes a viernes de 7:00 a 23:00 y el sábado de 7:00 a 18:00. Fuera de horario o para urgencias, escríbenos por WhatsApp.',
+      en: 'Office: Monday to Friday 9 am to 7 pm and Saturday 8 am to 2 pm. Dispatch handles operations Monday to Friday 7 am to 11 pm and Saturday 7 am to 6 pm. After hours or for urgent needs, message us on WhatsApp.',
     },
   },
   {

@@ -35,6 +35,7 @@ describe('Buzón', () => {
     renderWithProviders(<FeedbackForm />);
 
     await user.type(screen.getByRole('textbox', { name: /Qué te gustaría que mejoráramos/ }), 'Avisar por WhatsApp al cruzar.');
+    await user.click(screen.getByRole('checkbox', { name: /Leí y acepto/ }));
     await user.click(screen.getByRole('button', { name: 'Enviar' }));
 
     expect(await screen.findByRole('status')).toHaveTextContent('folio BZ-0042');
@@ -63,6 +64,7 @@ describe('Buzón', () => {
     const message = screen.getByRole('textbox', { name: /Qué te gustaría que mejoráramos/ });
 
     await user.type(message, 'Avisar por WhatsApp al cruzar.');
+    await user.click(screen.getByRole('checkbox', { name: /Leí y acepto/ }));
     await user.click(screen.getByRole('button', { name: 'Enviar' }));
 
     expect(await screen.findByText(/No pudimos enviar tu mensaje/)).toBeInTheDocument();

@@ -13,6 +13,7 @@ import { ReviewsSection } from '../features/reviews';
 import { SafetySection } from '../features/safety';
 import { ServicesSection } from '../features/services';
 import { SolutionsSection } from '../features/solutions';
+import { TermsDialog } from '../features/terms';
 import { TrackingDialog } from '../features/tracking';
 import DialogsProvider from '../shared/dialogs/DialogsProvider';
 import { useScrollToAddressSection } from '../shared/hooks/useScrollToAddressSection';
@@ -49,6 +50,7 @@ const App = () => {
             <CertificateDialog />
             <FeedbackDialog />
             <PrivacyDialog />
+            <TermsDialog />
             <TrackingDialog />
           </DialogsProvider>
         </QuoteStartProvider>

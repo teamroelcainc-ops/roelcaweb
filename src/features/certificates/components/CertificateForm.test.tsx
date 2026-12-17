@@ -39,6 +39,7 @@ describe('Constancias', () => {
     await user.type(screen.getByRole('textbox', { name: /nombre completo de la persona/ }), 'Juan López');
     await user.type(screen.getByRole('textbox', { name: /Qué puesto/ }), 'Operador, 2020 a 2023');
     await user.type(screen.getByRole('textbox', { name: /A qué correo o WhatsApp/ }), 'ana@ejemplo.com');
+    await user.click(screen.getByRole('checkbox', { name: /Leí y acepto/ }));
     await user.click(screen.getByRole('button', { name: 'Solicitar constancia' }));
 
     const sent = await screen.findByRole('status');
