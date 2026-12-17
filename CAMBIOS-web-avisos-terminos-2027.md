@@ -27,3 +27,10 @@ Para revisar y publicar junto con los formatos nuevos de enero de 2027.
 - `tsc -b`, `eslint .`, `vitest run` (145 pruebas), `vite build` y `prerender`: bien.
 - `prettier --check .` marca 5 archivos que ya venían sin formato (`public/index.html`, `simulador/index.html`, `code-notes.md` y dos `CAMBIOS-*.md`); este cambio no los toca.
 - No se corrió `npm run e2e` (Playwright). Las dos pruebas del cotizador ya marcan la casilla nueva.
+
+## Casilla obligatoria en todos los formularios (17-dic-2026)
+
+- Componente compartido `src/shared/legal/LegalConsent.tsx`: casilla «Leí y acepto el aviso de privacidad y los términos de uso» con ligas a los dos textos.
+- Ahora es obligatoria también en **Solicitar constancia** y en el **Buzón** (quejas, sugerencias y felicitaciones): `acceptsLegal` en `certificateSchema` y `feedbackSchema`. Antes solo decían que al enviar se aceptaban.
+- El cotizador ya la tenía; la solicitud de empleo ya pedía el aviso para candidatos.
+- No cambia lo que se manda al servidor.

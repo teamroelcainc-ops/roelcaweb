@@ -13,6 +13,7 @@ const valid: CertificateRequestForm = {
   subject: 'Luis Ramos García',
   declared: 'Operador, 2019 a 2023',
   contact: 'ana@banco.com',
+  acceptsLegal: true,
 };
 
 describe('solicitud de constancia', () => {
@@ -23,6 +24,7 @@ describe('solicitud de constancia', () => {
       'subject:subjectRequired',
       'declared:declaredRequired',
       'contact:contactRequired',
+      'acceptsLegal:legalRequired',
     ]);
   });
 

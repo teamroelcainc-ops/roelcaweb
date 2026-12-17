@@ -9,8 +9,10 @@ const errorsOf = (input: Feedback): string[] => {
 
 const fileOf = (name: string, bytes = 10): File => new File([new Uint8Array(bytes)], name);
 
+const accepted: Feedback = { ...EMPTY_FEEDBACK, acceptsLegal: true };
+
 const complaint: Feedback = {
-  ...EMPTY_FEEDBACK,
+  ...accepted,
   type: 'complaint',
   message: 'La caja llegó tarde',
   name: 'Ana Pérez',
@@ -21,27 +23,27 @@ const complaint: Feedback = {
 
 describe('buzón: sugerencia y felicitación', () => {
   it('solo piden el mensaje; pueden ser anónimas', () => {
-    expect(errorsOf({ ...EMPTY_FEEDBACK, message: 'Más avisos por WhatsApp' })).toEqual([]);
-    expect(errorsOf({ ...EMPTY_FEEDBACK, type: 'compliment', message: 'Excelente operador' })).toEqual([]);
-    expect(errorsOf(EMPTY_FEEDBACK)).toEqual(['message:messageRequired']);
+    expect(errorsOf({ ...accepted, message: 'Más avisos por WhatsApp' })).toEqual([]);
+    expect(errorsOf({ ...accepted, type: 'compliment', message: 'Excelente operador' })).toEqual([]);
+    expect(errorsOf(EMPTY_FEEDBACK)).toEqual(['message:messageRequired', 'acceptsLegal:legalRequired']);
   });
 
   it('el contacto, si se escribe, es un correo o un teléfono de 10 dígitos', () => {
-    const suggestion = { ...EMPTY_FEEDBACK, message: 'Idea' };
+    const suggestion = { ...accepted, message: 'Idea' };
     expect(errorsOf({ ...suggestion, contact: 'ana@acme.com' })).toEqual([]);
     expect(errorsOf({ ...suggestion, contact: '867 196 4690' })).toEqual([]);
     expect(errorsOf({ ...suggestion, contact: 'Ana' })).toEqual(['contact:contactInvalid']);
   });
 
   it('no exigen los datos de una queja', () => {
-    expect(errorsOf({ ...EMPTY_FEEDBACK, message: 'Idea', evidence: [fileOf('a.exe')] })).toEqual([]);
+    expect(errorsOf({ ...accepted, message: 'Idea', evidence: [fileOf('a.exe')] })).toEqual([]);
   });
 });
 
 describe('buzón: queja', () => {
   it('pide nombre, empresa, teléfono y correo para darle seguimiento', () => {
     expect(errorsOf(complaint)).toEqual([]);
-    expect(errorsOf({ ...EMPTY_FEEDBACK, type: 'complaint', message: 'Algo pasó' })).toEqual([
+    expect(errorsOf({ ...accepted, type: 'complaint', message: 'Algo pasó' })).toEqual([
       'name:nameRequired',
       'company:companyRequired',
       'phone:phoneRequired',

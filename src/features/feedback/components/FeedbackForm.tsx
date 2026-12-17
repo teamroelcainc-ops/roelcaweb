@@ -10,6 +10,8 @@ import type { Feedback, FeedbackType } from '../feedbackSchema';
 import { submitFeedback } from '../services/feedbackService';
 import { buildFeedbackFormData } from '../utils/feedbackFormData';
 import './FeedbackForm.css';
+import LegalConsent from '../../../shared/legal/LegalConsent';
+import { ACCEPT_LEGAL_REQUIRED } from '../../../shared/legal/legalTexts';
 
 type SentFeedback = { type: FeedbackType; folio: string; firstName: string };
 
@@ -74,10 +76,6 @@ const TEXT = {
     en: "If you don't have the reference, we can find it with the date and trailer number.",
   },
   evidence: { es: 'Fotos o documentos (opcional)', en: 'Photos or documents (optional)' },
-  privacy: {
-    es: 'Roelca usa tus datos para responder tu solicitud y contactarte. Al enviar aceptas el aviso de privacidad y los términos de uso, al pie de la página.',
-    en: 'Roelca uses your data to respond to your request and contact you. By sending you accept the privacy notice and the terms of use, at the bottom of the page.',
-  },
   send: { es: 'Enviar', en: 'Send' },
   sendComplaint: { es: 'Enviar queja', en: 'Send complaint' },
   sending: { es: 'Enviando…', en: 'Sending…' },
@@ -89,6 +87,7 @@ const TEXT = {
 
 /** Texto de cada clave de error de feedbackSchema. */
 const ERROR_MESSAGES: Record<string, BilingualText> = {
+  legalRequired: ACCEPT_LEGAL_REQUIRED,
   messageRequired: { es: 'Escribe tu mensaje.', en: 'Write your message.' },
   contactInvalid: {
     es: 'Escribe un correo o un WhatsApp de 10 dígitos, o déjalo vacío.',
@@ -268,7 +267,10 @@ const FeedbackForm = () => {
         )}
       </fieldset>
 
-      <p className="feedback-form__hint">{t(TEXT.privacy)}</p>
+      <LegalConsent
+        checkbox={<input type="checkbox" {...errorProps('acceptsLegal')} {...register('acceptsLegal')} />}
+        error={renderError('acceptsLegal')}
+      />
 
       <button className="button feedback-form__submit" disabled={isSubmitting} type="submit">
         {isSubmitting ? t(TEXT.sending) : t(isComplaint ? TEXT.sendComplaint : TEXT.send)}

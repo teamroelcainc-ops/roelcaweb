@@ -1,0 +1,24 @@
+.legal-consent {
+  margin: 12px 0;
+}
+
+.legal-consent__label {
+  align-items: flex-start;
+  display: flex;
+  font-size: 14px;
+  gap: 10px;
+}
+
+.legal-consent__label input {
+  flex: none;
+  height: 20px;
+  margin-top: 1px;
+  width: 20px;
+}
+
+.legal-consent__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 6px 0 0 30px;
+}

@@ -10,6 +10,8 @@ import type { CertificateRequestForm, CertificateType } from '../certificateSche
 import { submitCertificateRequest } from '../services/certificateService';
 import { buildCertificateRequest } from '../utils/certificateRequest';
 import './CertificateForm.css';
+import LegalConsent from '../../../shared/legal/LegalConsent';
+import { ACCEPT_LEGAL_REQUIRED } from '../../../shared/legal/legalTexts';
 
 type SentRequest = { type: CertificateType; contact: string };
 
@@ -37,10 +39,6 @@ const TEXT = {
   },
   commercialDeclared: { es: '¿Qué relación te dijo que tuvo con nosotros?', en: 'What relationship did they tell you they had with us?' },
   contact: { es: '¿A qué correo o WhatsApp te enviamos la respuesta?', en: 'What email or WhatsApp should we send the answer to?' },
-  privacy: {
-    es: 'Roelca usa tus datos para responder tu solicitud y contactarte. Al enviar aceptas el aviso de privacidad y los términos de uso, al pie de la página.',
-    en: 'Roelca uses your data to respond to your request and contact you. By sending you accept the privacy notice and the terms of use, at the bottom of the page.',
-  },
   send: { es: 'Solicitar constancia', en: 'Request letter' },
   sending: { es: 'Enviando…', en: 'Sending…' },
   failed: {
@@ -51,6 +49,7 @@ const TEXT = {
 
 /** Texto de cada clave de error de certificateSchema. */
 const ERROR_MESSAGES: Record<string, BilingualText> = {
+  legalRequired: ACCEPT_LEGAL_REQUIRED,
   requesterRequired: { es: 'Escribe tu nombre y tu empresa.', en: 'Enter your name and company.' },
   subjectRequired: { es: 'Escribe de quién es la constancia.', en: 'Enter who the letter is about.' },
   declaredRequired: { es: 'Falta este dato.', en: 'This is required.' },
@@ -155,7 +154,10 @@ const CertificateForm = () => {
         </label>
       </fieldset>
 
-      <p className="certificate-form__hint">{t(TEXT.privacy)}</p>
+      <LegalConsent
+        checkbox={<input type="checkbox" {...errorProps('acceptsLegal')} {...register('acceptsLegal')} />}
+        error={renderError('acceptsLegal')}
+      />
 
       <button className="button certificate-form__submit" disabled={isSubmitting} type="submit">
         {t(isSubmitting ? TEXT.sending : TEXT.send)}
