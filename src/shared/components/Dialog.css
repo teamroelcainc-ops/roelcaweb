@@ -35,6 +35,8 @@
   background: var(--color-surface);
   border-bottom: 1px solid var(--color-surface-border);
   display: flex;
+  /* En teléfono, si el título y los botones no caben en una línea, los botones bajan a la derecha. */
+  flex-wrap: wrap;
   gap: 12px;
   justify-content: space-between;
   padding: 18px 22px;
@@ -44,4 +46,34 @@
 
 .dialog__title {
   font-size: 22px;
+}
+
+/* Botones del encabezado: los de cada ventana (actions) y «Cerrar». */
+.dialog__actions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-left: auto;
+}
+
+/* Acción del encabezado junto a «Cerrar»: mismo tamaño, en azul marino para que no se confunda con cerrar. */
+.dialog__action {
+  align-items: center;
+  background: var(--color-navy);
+  border: 1px solid var(--color-navy);
+  border-radius: 12px;
+  color: var(--color-white);
+  cursor: pointer;
+  display: inline-flex;
+  font-weight: 600;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 16px;
+  text-decoration: none;
+}
+
+.dialog__action:hover {
+  background: var(--color-navy-raised);
 }

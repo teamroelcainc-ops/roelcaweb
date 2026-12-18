@@ -60,10 +60,6 @@ const TEXT = {
   updated: { es: 'Actualizado', en: 'Updated' },
   serviceDate: { es: 'Fecha de servicio', en: 'Service date' },
   seeMoreTitle: { es: '¿Quieres ver más?', en: 'Want to see more?' },
-  seeMore: {
-    es: 'Inicia sesión para ver la ubicación satelital, el origen y el destino, y el costo del servicio con sus costos adicionales.',
-    en: 'Sign in to see the satellite location, the origin and destination, and the service cost with its additional charges.',
-  },
   signIn: { es: 'Iniciar sesión', en: 'Sign in' },
   another: { es: 'Consultar otra referencia', en: 'Check another reference' },
 } satisfies Record<string, BilingualText>;
@@ -114,6 +110,8 @@ type ShipmentStatusProps = {
 /**
  * Lo mínimo de un servicio (pedido de Roelca): el último estatus, el servicio y las fechas. Para ver más
  * (ubicación, origen y destino, costos) se invita a iniciar sesión; luego, a consultar otra referencia.
+ * El estatus va en la etiqueta junto a la referencia, con el color de su etapa (en proceso, completado o
+ * cancelado); la etapa se dice también a los lectores de pantalla (pedido de Roelca, 17-dic).
  */
 const ShipmentStatus = ({ shipment, onCheckAnother }: ShipmentStatusProps) => {
   const { language, t } = useLanguage();
@@ -124,10 +122,11 @@ const ShipmentStatus = ({ shipment, onCheckAnother }: ShipmentStatusProps) => {
     <section className="tracking-status" aria-live="polite">
       <header className="tracking-status__header">
         <b className="tracking-status__reference">{shipment.reference}</b>
-        <span className={`tracking-status__stage ${STAGE_CLASS[shipment.stage]}`}>{t(STAGE_TEXT[shipment.stage])}</span>
+        <span className={`tracking-status__stage ${STAGE_CLASS[shipment.stage]}`}>
+          <span className="tracking-status__stage-name">{t(STAGE_TEXT[shipment.stage])}: </span>
+          {shipment.status}
+        </span>
       </header>
-
-      <p className="tracking-status__current">{shipment.status}</p>
 
       <dl className="tracking-status__details">
         {shipment.service && (
@@ -152,7 +151,6 @@ const ShipmentStatus = ({ shipment, onCheckAnother }: ShipmentStatusProps) => {
 
       <div className="tracking-status__more">
         <p className="tracking-status__more-title">{t(TEXT.seeMoreTitle)}</p>
-        <p className="tracking-status__more-text">{t(TEXT.seeMore)}</p>
         <a className="button tracking-status__sign-in" href={APP_SIGN_IN_URL}>
           {t(TEXT.signIn)}
         </a>

@@ -88,17 +88,30 @@
   flex-wrap: wrap;
   gap: 10px 14px;
   justify-content: space-between;
+  margin-bottom: 16px;
 }
 
 .tracking-status__reference {
   font: 700 26px/1.2 var(--font-heading);
 }
 
+/* El estatus del servicio, con el color de su etapa. */
 .tracking-status__stage {
   border-radius: 999px;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
-  padding: 5px 12px;
+  line-height: 1.3;
+  padding: 6px 14px;
+}
+
+/* La etapa («En proceso», «Completado», «Cancelado») solo para lectores de pantalla: a la vista la dice el color. */
+.tracking-status__stage-name {
+  clip-path: inset(50%);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
 }
 
 .tracking-status__stage--active {
@@ -114,11 +127,6 @@
 .tracking-status__stage--canceled {
   background: var(--color-surface-muted);
   color: var(--color-text-muted);
-}
-
-.tracking-status__current {
-  font: 600 20px/1.3 var(--font-heading);
-  margin: 10px 0 16px;
 }
 
 .tracking-status__details {
@@ -156,13 +164,6 @@
 .tracking-status__more-title {
   color: var(--color-notice-text);
   font-weight: 700;
-  margin: 0 0 4px;
-}
-
-.tracking-status__more-text {
-  color: var(--color-notice-text);
-  font-size: 14px;
-  line-height: 1.45;
   margin: 0 0 12px;
 }
 
