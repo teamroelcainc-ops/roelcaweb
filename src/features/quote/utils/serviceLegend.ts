@@ -36,6 +36,24 @@ const DESTINATION: BilingualText = { es: 'Destino', en: 'Destination' };
 const routeText = (origin: string, destination: string, language: Language): string =>
   `${origin.trim() || ORIGIN[language]}${language === 'en' ? ' to ' : ' a '}${destination.trim() || DESTINATION[language]}`;
 
+// Pedido de Roelca: en un movimiento, origen y destino son opcionales (pedirlos «puede espantarlos»). Sin
+// ninguno de los dos se cotiza con distancia normal, y así lo dice la cotización.
+const NORMAL_DISTANCE: BilingualText = { es: 'Distancia Normal', en: 'Normal distance' };
+
+/** Movimiento sin origen ni destino: se cotiza con distancia normal. */
+export const isNormalDistanceMove = (draft: ServiceDraft): boolean =>
+  draft.serviceType === 'localMove' && !draft.moveOrigin.trim() && !draft.moveDestination.trim();
+
+/** La ruta del movimiento: «Patio a Bodega», solo uno de los dos («Desde Patio» / «Hasta Bodega») o «Distancia Normal». */
+const moveRouteText = (origin: string, destination: string, language: Language): string => {
+  const from = origin.trim();
+  const to = destination.trim();
+  if (from && to) return routeText(from, to, language);
+  if (from) return `${language === 'en' ? 'From' : 'Desde'} ${from}`;
+  if (to) return `${language === 'en' ? 'To' : 'Hasta'} ${to}`;
+  return NORMAL_DISTANCE[language];
+};
+
 /** «Cruce de Importación» / «Crossing (Import)». */
 const serviceName = (draft: ServiceDraft, language: Language): string => {
   if (draft.serviceType === 'localMove') return language === 'en' ? 'Local move' : 'Movimiento';
@@ -91,7 +109,7 @@ export const buildServiceLegend = (draft: ServiceDraft, language: Language): str
     parts.push(routeText(draft.origin.city, draft.destination.city, language));
   } else if (draft.serviceType === 'localMove') {
     if (draft.moveCity) parts.push(MOVE_CITY_NAMES[draft.moveCity]);
-    parts.push(routeText(draft.moveOrigin, draft.moveDestination, language));
+    parts.push(moveRouteText(draft.moveOrigin, draft.moveDestination, language));
   } else {
     if (draft.customs) parts.push(CUSTOMS_NAMES[draft.customs]);
     parts.push(draft.operation === 'import' ? 'Laredo - Nuevo Laredo' : 'Nuevo Laredo - Laredo');

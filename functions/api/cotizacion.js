@@ -18,14 +18,15 @@ export async function onRequestPost({ request, env }) {
     subject: `Nueva cotización ${f} · ${c.empresa || c.nombre} · ${servicios.length} servicio(s)`,
     html: `<h2>Cotización ${f}</h2><p><b>${esc(c.nombre)}</b> ${c.empresa ? '· ' + esc(c.empresa) : ''}<br>Correo: ${esc(c.correo)}<br>WhatsApp: ${esc(c.whatsapp)}<br>Idioma: ${en ? 'inglés' : 'español'}</p><ol>${lista}</ol>`,
   });
-  // 2) Confirmación al cliente
+  // 2) Confirmación al cliente. Pedido de Roelca: «te enviará la cotización» (no «el precio») y «¿Te urge?» con su WhatsApp.
+  const whatsApp = '<a href="https://wa.me/528671964690">+52 867 196 4690</a>';
   await sendMail(env, {
     to: c.correo,
     replyTo: env.MAIL_COTIZACIONES || 'cotizaciones@roelca.com',
     subject: en ? `Your quote request ${f} · Roelca` : `Tu solicitud de cotización ${f} · Roelca`,
     html: en
-      ? `<p>Hi ${esc(c.nombre)}, we received your request:</p><ol>${lista}</ol><p>A Roelca agent will send you the price shortly. Questions? WhatsApp +52 867 196 4690.</p>`
-      : `<p>Hola ${esc(c.nombre)}, recibimos tu solicitud:</p><ol>${lista}</ol><p>Un ejecutivo de Roelca te enviará el precio en breve. ¿Dudas? WhatsApp +52 867 196 4690.</p>`,
+      ? `<p>Hi ${esc(c.nombre)}, we received your request:</p><ol>${lista}</ol><p>A Roelca representative will send you the quote shortly. In a hurry? Message us on WhatsApp at ${whatsApp}.</p>`
+      : `<p>Hola ${esc(c.nombre)}, recibimos tu solicitud:</p><ol>${lista}</ol><p>Un ejecutivo de Roelca te enviará la cotización en breve. ¿Te urge? Mándanos un WhatsApp al ${whatsApp}.</p>`,
   });
   // 3) Fase 2: registrar en RoelcApp (si ya existe el webhook)
   if (env.ROELCAPP_WEBHOOK) {

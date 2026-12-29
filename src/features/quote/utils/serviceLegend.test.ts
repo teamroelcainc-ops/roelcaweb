@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { EMPTY_SERVICE_DRAFT } from '../types';
 import type { ServiceDraft } from '../types';
-import { buildServiceDetail, buildServiceLegend } from './serviceLegend';
+import { buildServiceDetail, buildServiceLegend, isNormalDistanceMove } from './serviceLegend';
 
 const draft = (changes: Partial<ServiceDraft>): ServiceDraft => ({ ...EMPTY_SERVICE_DRAFT, ...changes });
 
@@ -84,6 +84,28 @@ describe('renglón del servicio', () => {
     });
     expect(buildServiceLegend(move, 'es')).toBe('Movimiento - Caja - Vacía - Laredo, TX - Patio Roelca a Bodega 4');
     expect(buildServiceLegend(move, 'en')).toBe('Local move - Dry van - Empty - Laredo, TX - Patio Roelca to Bodega 4');
+  });
+
+  it('movimiento sin origen ni destino: «Distancia Normal» (pedido de Roelca); con uno solo, ese', () => {
+    const move = draft({
+      serviceType: 'localMove',
+      moveCity: 'nuevoLaredo',
+      load: 'loaded',
+      trailer: 'dryVan',
+      moveOrigin: ' ',
+      moveDestination: '',
+    });
+    expect(isNormalDistanceMove(move)).toBe(true);
+    expect(buildServiceLegend(move, 'es')).toBe('Movimiento - Caja - Cargada - Nuevo Laredo - Distancia Normal');
+    expect(buildServiceLegend(move, 'en')).toBe('Local move - Dry van - Loaded - Nuevo Laredo - Normal distance');
+    expect(buildServiceLegend({ ...move, moveOrigin: 'Patio Roelca' }, 'es')).toBe(
+      'Movimiento - Caja - Cargada - Nuevo Laredo - Desde Patio Roelca',
+    );
+    expect(buildServiceLegend({ ...move, moveDestination: 'Bodega 4' }, 'en')).toBe(
+      'Local move - Dry van - Loaded - Nuevo Laredo - To Bodega 4',
+    );
+    expect(isNormalDistanceMove({ ...move, moveDestination: 'Bodega 4' })).toBe(false);
+    expect(isNormalDistanceMove(draft({ serviceType: 'crossing' }))).toBe(false);
   });
 
   it('otro servicio', () => {

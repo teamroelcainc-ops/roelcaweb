@@ -27,7 +27,7 @@ import {
 } from '../types';
 import type { LoadType, OperationType, QuotedService, ServiceDraft, ServiceType, TrailerType } from '../types';
 import { draftsToQuote, getQuoteProgress, isConsolidatedFreight, normalizeServiceDraft } from '../utils/quoteFlow';
-import { buildServiceDetail, buildServiceLegend } from '../utils/serviceLegend';
+import { buildServiceDetail, buildServiceLegend, isNormalDistanceMove } from '../utils/serviceLegend';
 import PlaceFields from './PlaceFields';
 import './ServiceConfigurator.css';
 
@@ -47,6 +47,13 @@ const TEXT = {
   customs: { es: 'Aduana', en: 'Customs' },
   origin: { es: 'Origen', en: 'Origin' },
   destination: { es: 'Destino', en: 'Destination' },
+  // Pedido de Roelca: en un movimiento son opcionales; sin ellos se cotiza con distancia normal.
+  moveOrigin: { es: 'Origen (opcional)', en: 'Origin (optional)' },
+  moveDestination: { es: 'Destino (opcional)', en: 'Destination (optional)' },
+  normalDistanceHint: {
+    es: 'Si aún no los tienes, déjalos en blanco: lo cotizamos con distancia normal.',
+    en: "If you don't have them yet, leave them blank: we'll quote it at a normal distance.",
+  },
   yardPlaceholder: { es: 'Bodega o patio', en: 'Warehouse or yard' },
   load: { es: 'Carga', en: 'Load' },
   unNumber: { es: 'Clave UN de la mercancía', en: 'UN number of the goods' },
@@ -69,6 +76,7 @@ const TEXT = {
   },
   yourService: { es: 'Tu servicio', en: 'Your service' },
   add: { es: '+ Agregar a la cotización', en: '+ Add to quote' },
+  addNormalDistance: { es: '+ Agregar con Distancia Normal', en: '+ Add with normal distance' },
 } satisfies Record<string, BilingualText>;
 
 const UN_NUMBER_PATTERN = '\\s*([Uu][Nn])?\\s*\\d{4}\\s*';
@@ -161,26 +169,27 @@ const ServiceConfigurator = ({ initialServiceType = null, onAdd }: ServiceConfig
       )}
 
       {visibleSteps.includes('movePlaces') && (
-        <div className="form-row">
-          <label className="field">
-            {t(TEXT.origin)}
-            <input
-              onChange={(event) => update({ moveOrigin: event.target.value })}
-              placeholder={t(TEXT.yardPlaceholder)}
-              required
-              value={draft.moveOrigin}
-            />
-          </label>
-          <label className="field">
-            {t(TEXT.destination)}
-            <input
-              onChange={(event) => update({ moveDestination: event.target.value })}
-              placeholder={t(TEXT.yardPlaceholder)}
-              required
-              value={draft.moveDestination}
-            />
-          </label>
-        </div>
+        <>
+          <div className="form-row">
+            <label className="field">
+              {t(TEXT.moveOrigin)}
+              <input
+                onChange={(event) => update({ moveOrigin: event.target.value })}
+                placeholder={t(TEXT.yardPlaceholder)}
+                value={draft.moveOrigin}
+              />
+            </label>
+            <label className="field">
+              {t(TEXT.moveDestination)}
+              <input
+                onChange={(event) => update({ moveDestination: event.target.value })}
+                placeholder={t(TEXT.yardPlaceholder)}
+                value={draft.moveDestination}
+              />
+            </label>
+          </div>
+          <p className="service-configurator__hint">{t(TEXT.normalDistanceHint)}</p>
+        </>
       )}
 
       {visibleSteps.includes('operation') && (
@@ -285,7 +294,7 @@ const ServiceConfigurator = ({ initialServiceType = null, onAdd }: ServiceConfig
           </div>
 
           <button className="button button--ghost service-configurator__add" type="submit">
-            {t(TEXT.add)}
+            {t(isNormalDistanceMove(draft) ? TEXT.addNormalDistance : TEXT.add)}
           </button>
         </>
       )}

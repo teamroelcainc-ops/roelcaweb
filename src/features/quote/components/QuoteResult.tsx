@@ -15,9 +15,10 @@ type QuoteResultProps = {
 };
 
 const TEXT = {
+  // Pedido de Roelca: «el precio» no es como se dice; es «la cotización».
   sentHint: {
-    es: 'Un ejecutivo de Roelca te enviará el precio. También puedes enviarla por WhatsApp.',
-    en: 'A Roelca agent will send you the price. You can also send it via WhatsApp.',
+    es: 'Un ejecutivo de Roelca te enviará la cotización en breve. ¿Te urge? Mándanos un WhatsApp al +52 867 196 4690.',
+    en: 'A Roelca representative will send you the quote shortly. In a hurry? Message us on WhatsApp at +52 867 196 4690.',
   },
   failedTitle: { es: 'No pudimos enviar tu solicitud por correo', en: 'We could not send your request by email' },
   failedHint: {

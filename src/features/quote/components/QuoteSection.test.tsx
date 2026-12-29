@@ -84,6 +84,10 @@ describe('Cotizador', () => {
 
     const result = await screen.findByRole('status');
     expect(within(result).getByText('Solicitud RC-2026-0042 enviada a ana@ejemplo.com')).toBeInTheDocument();
+    // Pedido de Roelca: «te enviará la cotización» (no «el precio») y su WhatsApp si le urge.
+    expect(result).toHaveTextContent(
+      'Un ejecutivo de Roelca te enviará la cotización en breve. ¿Te urge? Mándanos un WhatsApp al +52 867 196 4690.',
+    );
     expect(fetchMock.mock.calls.filter(([input]) => String(input).includes(API_ROUTES.quote))).toHaveLength(1);
     // La cotización enviada se vacía: los datos de contacto ya no están.
     expect(screen.queryByLabelText('Nombre')).not.toBeInTheDocument();
