@@ -14,6 +14,8 @@ export const WHATSAPP_NUMBER = '528671964690';
 /** Funciones de Cloudflare Pages (carpeta functions/api). */
 export const API_ROUTES = {
   certificate: '/api/constancia',
+  /** Textos editables publicados desde RoelcApp → «Página Web». */
+  content: '/api/contenido',
   feedback: '/api/buzon',
   jobApplication: '/api/empleo',
   liveData: '/api/datos',

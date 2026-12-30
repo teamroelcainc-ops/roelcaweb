@@ -19,6 +19,7 @@ import { useScrollToAddressSection } from '../shared/hooks/useScrollToAddressSec
 import LanguageProvider from '../shared/i18n/LanguageProvider';
 import LiveDataProvider from '../shared/liveData/LiveDataProvider';
 import QuoteStartProvider from '../shared/quoteStart/QuoteStartProvider';
+import SiteContentProvider from '../shared/siteContent/SiteContentProvider';
 import { IS_BROWSER } from '../shared/utils/environment';
 
 // Cada sección es una feature de src/features/. El avance de la migración está en code-notes.md.
@@ -28,30 +29,32 @@ const App = () => {
   return (
     <LanguageProvider>
       <LiveDataProvider>
-        <QuoteStartProvider>
-          <DialogsProvider>
-            <SiteHeader />
-            <main>
-              <HomeHero />
-              <AboutSection />
-              <ServicesSection />
-              <SafetySection />
-              <SolutionsSection />
-              <QuoteSection />
-              <ReviewsSection />
-              <FaqSection />
-              <ContactSection />
-              <JobsSection />
-            </main>
-            <SiteFooter />
-            {/* El asistente depende de la fecha y de datos en vivo: solo existe en el navegador. */}
-            {IS_BROWSER && <Assistant />}
-            <CertificateDialog />
-            <FeedbackDialog />
-            <PrivacyDialog />
-            <TrackingDialog />
-          </DialogsProvider>
-        </QuoteStartProvider>
+        <SiteContentProvider>
+          <QuoteStartProvider>
+            <DialogsProvider>
+              <SiteHeader />
+              <main>
+                <HomeHero />
+                <AboutSection />
+                <ServicesSection />
+                <SafetySection />
+                <SolutionsSection />
+                <QuoteSection />
+                <ReviewsSection />
+                <FaqSection />
+                <ContactSection />
+                <JobsSection />
+              </main>
+              <SiteFooter />
+              {/* El asistente depende de la fecha y de datos en vivo: solo existe en el navegador. */}
+              {IS_BROWSER && <Assistant />}
+              <CertificateDialog />
+              <FeedbackDialog />
+              <PrivacyDialog />
+              <TrackingDialog />
+            </DialogsProvider>
+          </QuoteStartProvider>
+        </SiteContentProvider>
       </LiveDataProvider>
     </LanguageProvider>
   );

@@ -4,6 +4,7 @@
 import * as aprobar from '../functions/api/aprobar.js';
 import * as buzon from '../functions/api/buzon.js';
 import * as constancia from '../functions/api/constancia.js';
+import * as contenido from '../functions/api/contenido.js';
 import * as cotizacion from '../functions/api/cotizacion.js';
 import * as datos from '../functions/api/datos.js';
 import * as empleo from '../functions/api/empleo.js';
@@ -14,6 +15,7 @@ const ROUTES = {
   '/api/aprobar': aprobar,
   '/api/buzon': buzon,
   '/api/constancia': constancia,
+  '/api/contenido': contenido,
   '/api/cotizacion': cotizacion,
   '/api/datos': datos,
   '/api/empleo': empleo,

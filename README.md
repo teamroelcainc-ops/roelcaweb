@@ -14,6 +14,7 @@ functions/api/
   cotizacion.js       POST: manda la cotización a Roelca y la confirmación al cliente
   empleo.js           POST: manda la solicitud de empleo con el currículum a RH
   datos.js            GET: clima de Nuevo Laredo, tipo de cambio DOF y tiempos de espera de carga
+  contenido.js        GET: textos que el Admin publica en RoelcApp → «Página Web» (2 min en caché)
   constancia.js       POST: solicitud de constancia laboral o comercial → RH / administración
   buzon.js            POST: queja, sugerencia o felicitación → Gerencia
   valoracion.js       POST: estrellas y comentario de un embarque → Gerencia (con enlaces Aprobar / No publicar)
