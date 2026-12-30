@@ -4,6 +4,7 @@ import { SECTION_IDS } from '../../../shared/constants/site';
 import { useDialogs } from '../../../shared/dialogs/DialogsContext';
 import { useLanguage } from '../../../shared/i18n/LanguageContext';
 import type { BilingualText } from '../../../shared/i18n/language';
+import { useSiteContent } from '../../../shared/siteContent/SiteContentContext';
 import { buildWhatsAppUrl } from '../../../shared/utils/buildWhatsAppUrl';
 import './SolutionsSection.css';
 
@@ -38,53 +39,55 @@ const ICON_PATHS = {
 const SolutionsSection = () => {
   const { t } = useLanguage();
   const { openDialog } = useDialogs();
+  // Los textos los puede cambiar el Admin en RoelcApp → «Página Web»; lo que hace cada tarjeta, no.
+  const text = useSiteContent().solutions ?? TEXT;
 
   // El portal en línea llega con RoelcApp; mientras tanto «Mi embarque» abre WhatsApp con el mensaje listo.
-  const shipmentUrl = buildWhatsAppUrl(t(TEXT.shipmentMessage));
+  const shipmentUrl = buildWhatsAppUrl(t(text.shipmentMessage));
 
   return (
     <section className="band" id={SECTION_IDS.solutions}>
       <div className="wrap">
-        <SectionHeading lead={t(TEXT.lead)} title={t(TEXT.title)} />
+        <SectionHeading lead={t(text.lead)} title={t(text.title)} />
 
         <ul className="solutions__grid">
           <li>
             <IconLinkCard
-              actionLabel={t(TEXT.quoteAction)}
-              description={t(TEXT.quoteDescription)}
+              actionLabel={t(text.quoteAction)}
+              description={t(text.quoteDescription)}
               href={`#${SECTION_IDS.portal}`}
               iconPath={ICON_PATHS.quote}
-              title={t(TEXT.quoteTitle)}
+              title={t(text.quoteTitle)}
             />
           </li>
           <li>
             <IconLinkCard
-              actionLabel={t(TEXT.shipmentAction)}
-              description={t(TEXT.shipmentDescription)}
+              actionLabel={t(text.shipmentAction)}
+              description={t(text.shipmentDescription)}
               href={shipmentUrl}
               iconPath={ICON_PATHS.shipment}
               isExternal
-              title={t(TEXT.shipmentTitle)}
+              title={t(text.shipmentTitle)}
             />
           </li>
           <li>
             <IconLinkCard
-              actionLabel={t(TEXT.contactAction)}
-              description={t(TEXT.contactDescription)}
+              actionLabel={t(text.contactAction)}
+              description={t(text.contactDescription)}
               href={`#${SECTION_IDS.contact}`}
               iconPath={ICON_PATHS.contact}
-              title={t(TEXT.contactTitle)}
+              title={t(text.contactTitle)}
             />
           </li>
           <li>
             <IconLinkCard
-              actionLabel={t(TEXT.assistantAction)}
-              description={t(TEXT.assistantDescription)}
+              actionLabel={t(text.assistantAction)}
+              description={t(text.assistantDescription)}
               iconPath={ICON_PATHS.assistant}
               onSelect={() => {
                 openDialog('assistant');
               }}
-              title={t(TEXT.assistantTitle)}
+              title={t(text.assistantTitle)}
             />
           </li>
         </ul>

@@ -3,6 +3,7 @@ import { SECTION_IDS } from '../../../shared/constants/site';
 import { useDialogs } from '../../../shared/dialogs/DialogsContext';
 import { useLanguage } from '../../../shared/i18n/LanguageContext';
 import type { BilingualText } from '../../../shared/i18n/language';
+import { useSiteContent } from '../../../shared/siteContent/SiteContentContext';
 import { buildWhatsAppUrl } from '../../../shared/utils/buildWhatsAppUrl';
 import './SiteFooter.css';
 
@@ -34,6 +35,8 @@ const TEXT = {
 const SiteFooter = () => {
   const { t } = useLanguage();
   const { openDialog } = useDialogs();
+  // La línea de derechos la puede cambiar el Admin en RoelcApp → «Página Web».
+  const text = { ...TEXT, ...useSiteContent().footer };
 
   // El portal en línea llega con RoelcApp; mientras tanto abre WhatsApp con el mensaje listo.
   const portalUrl = buildWhatsAppUrl(t(TEXT.portalMessage));
@@ -67,7 +70,7 @@ const SiteFooter = () => {
         </nav>
       </div>
 
-      <p className="site-footer__legal wrap">{t(TEXT.legal)}</p>
+      <p className="site-footer__legal wrap">{t(text.legal)}</p>
     </footer>
   );
 };

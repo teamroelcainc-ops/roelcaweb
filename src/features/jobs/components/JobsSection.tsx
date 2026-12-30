@@ -3,7 +3,9 @@ import { SECTION_IDS } from '../../../shared/constants/site';
 import { useIsHashActive } from '../../../shared/hooks/useIsHashActive';
 import { useLanguage } from '../../../shared/i18n/LanguageContext';
 import type { BilingualText } from '../../../shared/i18n/language';
-import { GENERAL_POOL_POSITION, VACANCIES } from '../vacancies';
+import { useSiteContent } from '../../../shared/siteContent/SiteContentContext';
+import { useVacancies } from '../hooks/useVacancies';
+import { GENERAL_POOL_POSITION } from '../vacancies';
 import JobApplicationForm from './JobApplicationForm';
 import VacancyCard from './VacancyCard';
 import './JobsSection.css';
@@ -26,6 +28,10 @@ const TEXT = {
  */
 const JobsSection = () => {
   const { t } = useLanguage();
+  // Textos y vacantes los publica el Admin (o RH) en RoelcApp → «Página Web».
+  const published = useSiteContent().jobs;
+  const text = published ? { ...TEXT, eyebrow: published.eyebrow, title: published.title, noVacancies: published.noVacancies } : TEXT;
+  const vacancies = useVacancies();
   const isVisible = useIsHashActive(SECTION_IDS.jobs);
   const sectionRef = useRef<HTMLElement>(null);
   /** Puesto del formulario abierto; null = cerrado. */
@@ -44,12 +50,12 @@ const JobsSection = () => {
         <a className="jobs__back" href={`#${SECTION_IDS.home}`}>
           {t(TEXT.back)}
         </a>
-        <p className="eyebrow">{t(TEXT.eyebrow)}</p>
-        <h2 className="section-title">{t(TEXT.title)}</h2>
+        {t(text.eyebrow) && <p className="eyebrow">{t(text.eyebrow)}</p>}
+        <h2 className="section-title">{t(text.title)}</h2>
 
-        {VACANCIES.length > 0 ? (
+        {vacancies.length > 0 ? (
           <ul className="jobs__vacancies">
-            {VACANCIES.map((vacancy) => (
+            {vacancies.map((vacancy) => (
               <li key={vacancy.id}>
                 <VacancyCard
                   applyLabel={t(TEXT.apply)}
@@ -62,7 +68,7 @@ const JobsSection = () => {
             ))}
           </ul>
         ) : (
-          <p className="jobs__empty">{t(TEXT.noVacancies)}</p>
+          <p className="jobs__empty">{t(text.noVacancies)}</p>
         )}
 
         {applyingPosition === null ? (

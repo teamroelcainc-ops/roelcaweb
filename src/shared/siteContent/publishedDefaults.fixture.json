@@ -1,0 +1,437 @@
+{
+  "inicio": {
+    "titulo": {
+      "es": "Cruzamos tu carga a tiempo, sin tantas vueltas.",
+      "en": "We cross your freight on time, no runaround."
+    },
+    "lema": {
+      "es": "Servicio · Seguridad · Soluciones",
+      "en": "Service · Safety · Solutions"
+    },
+    "fundada": {
+      "es": "Est. 2009",
+      "en": "Est. 2009"
+    },
+    "boton": {
+      "es": "Cotizar",
+      "en": "Get a quote"
+    }
+  },
+  "nosotros": {
+    "etiqueta": {
+      "es": "NOSOTROS",
+      "en": "ABOUT US"
+    },
+    "titulo": {
+      "es": "Una empresa familiar de la frontera, con visión de futuro.",
+      "en": "A family business from the border, with a vision for the future."
+    },
+    "temas": [
+      {
+        "nombre": {
+          "es": "Nuestra historia",
+          "en": "Our story"
+        },
+        "texto": {
+          "es": "Roelca nació en 2009 en Nuevo Laredo como una empresa familiar. Hoy somos una empresa de transporte y logística internacional, con una red de socios estratégicos y procesos modernizados que nos permiten dar seguimiento en tiempo real a cada servicio, con responsabilidad, puntualidad y respuesta inmediata.",
+          "en": "Roelca was founded in 2009 in Nuevo Laredo as a family business. Today we are an international transportation and logistics company with a network of strategic partners and modern processes that let us track every service in real time, with responsibility, punctuality and immediate response."
+        }
+      },
+      {
+        "nombre": {
+          "es": "Misión",
+          "en": "Mission"
+        },
+        "texto": {
+          "es": "Dar soluciones logísticas confiables, rápidas y eficientes al comercio entre México y Estados Unidos, con operaciones puntuales, transparentes y seguras, apoyadas en la tecnología y en el trabajo con nuestros socios para simplificar procesos, reducir tiempos y hacer más productivos a nuestros clientes.",
+          "en": "To provide reliable, fast and efficient logistics solutions for trade between Mexico and the United States, with punctual, transparent and secure operations, backed by technology and our partners, to simplify processes, cut lead times and make our customers more productive."
+        }
+      },
+      {
+        "nombre": {
+          "es": "Visión",
+          "en": "Vision"
+        },
+        "texto": {
+          "es": "Ser la red logística líder en la frontera México–Estados Unidos, reconocida como el socio estratégico que une personas, empresas y fronteras, y transformar la experiencia del transporte con innovación, eficiencia y nuestra filosofía de Respuesta Inmediata.",
+          "en": "To be the leading logistics network on the Mexico–U.S. border, recognized as the strategic partner that connects people, businesses and borders, and to transform the transportation experience through innovation, efficiency and our Immediate Response philosophy."
+        }
+      }
+    ]
+  },
+  "servicio": {
+    "titulo": {
+      "es": "Servicio",
+      "en": "Service"
+    },
+    "subtitulo": {
+      "es": "Movemos lo que tu negocio necesita, a donde lo necesite.",
+      "en": "We move what your business needs, wherever it needs it."
+    },
+    "enlace": {
+      "es": "Cotizar →",
+      "en": "Get a quote →"
+    },
+    "tarjetas": [
+      {
+        "icono": "cruce",
+        "cotizar": "crossing",
+        "titulo": {
+          "es": "Cruces",
+          "en": "Crossings"
+        },
+        "texto": {
+          "es": "Tu carga del otro lado, a tiempo. Importación y exportación por la 240 Laredo y la 800 Colombia.",
+          "en": "Your freight on the other side, on time. Import and export through customs 240 Laredo and 800 Colombia."
+        }
+      },
+      {
+        "icono": "flete",
+        "cotizar": "freight",
+        "titulo": {
+          "es": "Fletes",
+          "en": "Freight"
+        },
+        "texto": {
+          "es": "De la planta a su destino, directo o consolidado, en México y Estados Unidos.",
+          "en": "From the plant to its destination, direct or consolidated, across Mexico and the United States."
+        }
+      },
+      {
+        "icono": "caja",
+        "cotizar": "other",
+        "titulo": {
+          "es": "Otros servicios",
+          "en": "Other services"
+        },
+        "texto": {
+          "es": "¿Algo fuera de lo común? Movimientos locales, FTZ, forwarding, IMMEX… lo resolvemos.",
+          "en": "Something out of the ordinary? Local moves, FTZ, forwarding, IMMEX… we've got it."
+        }
+      }
+    ]
+  },
+  "seguridad": {
+    "titulo": {
+      "es": "Seguridad",
+      "en": "Safety"
+    },
+    "subtitulo": {
+      "es": "Lineamientos CTPAT en cada paso de tu embarque.",
+      "en": "CTPAT guidelines at every step of your shipment."
+    },
+    "pasos": [
+      {
+        "titulo": {
+          "es": "Cotiza",
+          "en": "Quote"
+        },
+        "texto": {
+          "es": "Tu solicitud queda registrada con folio.",
+          "en": "Your request is logged with a folio number."
+        }
+      },
+      {
+        "titulo": {
+          "es": "Regístrate",
+          "en": "Sign up"
+        },
+        "texto": {
+          "es": "Llena nuestro formulario en minutos. Validamos a cada socio.",
+          "en": "Fill out our form in minutes. We vet every partner."
+        }
+      },
+      {
+        "titulo": {
+          "es": "Programa",
+          "en": "Schedule"
+        },
+        "texto": {
+          "es": "Envía tus documentos (formato CCP, carta de instrucciones, etc.). Los revisamos antes de mover tu carga.",
+          "en": "Send your documents (Carta Porte, letter of instructions, etc.). We review them before moving your freight."
+        }
+      },
+      {
+        "titulo": {
+          "es": "Rastrea",
+          "en": "Track"
+        },
+        "texto": {
+          "es": "Inspección, sellos verificados y estatus en tiempo real.",
+          "en": "Inspection, verified seals and real-time status."
+        }
+      },
+      {
+        "titulo": {
+          "es": "Listo",
+          "en": "Done"
+        },
+        "texto": {
+          "es": "Entrega con evidencia. Descarga tu POD y factura.",
+          "en": "Delivery with evidence. Download your POD and invoice."
+        }
+      }
+    ]
+  },
+  "soluciones": {
+    "titulo": {
+      "es": "Soluciones",
+      "en": "Solutions"
+    },
+    "subtitulo": {
+      "es": "Todo a un clic.",
+      "en": "Everything one click away."
+    },
+    "cotizaTitulo": {
+      "es": "Cotiza",
+      "en": "Quote"
+    },
+    "cotizaTexto": {
+      "es": "Arma tu cotización en un minuto.",
+      "en": "Build your quote in a minute."
+    },
+    "cotizaEnlace": {
+      "es": "Cotizar →",
+      "en": "Get a quote →"
+    },
+    "embarqueTitulo": {
+      "es": "Mi embarque",
+      "en": "My shipment"
+    },
+    "embarqueTexto": {
+      "es": "Cuenta espejo, POD y factura.",
+      "en": "Mirror account, POD and invoice."
+    },
+    "embarqueEnlace": {
+      "es": "Consultar →",
+      "en": "Check →"
+    },
+    "embarqueMensaje": {
+      "es": "Hola Roelca, quiero consultar mi embarque. Referencia:",
+      "en": "Hi Roelca, I would like to check my shipment. Reference:"
+    },
+    "contactoTitulo": {
+      "es": "Contacto",
+      "en": "Contact"
+    },
+    "contactoTexto": {
+      "es": "WhatsApp, oficina y ubicaciones.",
+      "en": "WhatsApp, office and locations."
+    },
+    "contactoEnlace": {
+      "es": "Ver →",
+      "en": "View →"
+    },
+    "asistenteTitulo": {
+      "es": "Asistente",
+      "en": "Assistant"
+    },
+    "asistenteTexto": {
+      "es": "Pregúntame lo que necesites.",
+      "en": "Ask me anything you need."
+    },
+    "asistenteEnlace": {
+      "es": "Abrir →",
+      "en": "Open →"
+    }
+  },
+  "cotiza": {
+    "etiqueta": {
+      "es": "COTIZA",
+      "en": "QUOTE"
+    },
+    "titulo": {
+      "es": "Arma tu cotización en un minuto.",
+      "en": "Build your quote in a minute."
+    },
+    "nota": {
+      "es": "Puedes agregar varios servicios a la misma cotización: por ejemplo una importación, una exportación, un movimiento y un flete.",
+      "en": "You can add several services to the same quote: for example an import, an export, a local move and a freight."
+    }
+  },
+  "opiniones": {
+    "etiqueta": {
+      "es": "OPINIONES",
+      "en": "REVIEWS"
+    },
+    "titulo": {
+      "es": "Lo que dicen nuestros clientes.",
+      "en": "What our customers say."
+    }
+  },
+  "preguntas": {
+    "etiqueta": {
+      "es": "PREGUNTAS FRECUENTES",
+      "en": "FREQUENTLY ASKED QUESTIONS"
+    },
+    "titulo": {
+      "es": "Lo que más nos preguntan.",
+      "en": "What people ask us most."
+    },
+    "preguntas": [
+      {
+        "pregunta": {
+          "es": "¿Qué servicios ofrecen?",
+          "en": "What services do you offer?"
+        },
+        "respuesta": {
+          "es": "Cruces de importación y exportación por Nuevo Laredo, fletes nacionales directos y consolidados, movimientos locales en Nuevo Laredo y Laredo, TX, FTZ y forwarding, y apoyo a empresas IMMEX.",
+          "en": "Import and export crossings through Nuevo Laredo, direct and consolidated domestic freight, local moves in Nuevo Laredo and Laredo, TX, FTZ and forwarding, and support for IMMEX companies."
+        }
+      },
+      {
+        "pregunta": {
+          "es": "¿Por qué puentes y aduanas cruzan?",
+          "en": "Which bridges and customs offices do you use?"
+        },
+        "respuesta": {
+          "es": "Por Puente III (Comercio Mundial), con despacho en la aduana 240 Laredo, y por Puente Colombia, con despacho en la aduana 800 Colombia. Elegimos según el origen de tu carga y tu agente aduanal.",
+          "en": "The World Trade Bridge (Puente III), cleared through customs office 240 Laredo, and the Colombia Bridge, cleared through customs office 800 Colombia. We choose based on your freight's origin and your customs broker."
+        }
+      },
+      {
+        "pregunta": {
+          "es": "¿Cómo cotizo un servicio?",
+          "en": "How do I get a quote?"
+        },
+        "respuesta": {
+          "es": "En la sección Cotiza armas tu servicio en un minuto: tipo de servicio, operación, carga y remolque. Te llega por correo y también puedes enviarla por WhatsApp.",
+          "en": "In the Quote section you build your service in a minute: service type, operation, load and trailer. It arrives by email and you can also send it via WhatsApp."
+        }
+      },
+      {
+        "pregunta": {
+          "es": "¿Qué documentos necesito para cruzar?",
+          "en": "What documents do I need to cross?"
+        },
+        "respuesta": {
+          "es": "En México, el CFDI con complemento Carta Porte y el pedimento de tu agente aduanal; del lado americano, la documentación de tu broker. Si te falta algo, te lo decimos antes de programar.",
+          "en": "In Mexico, the CFDI invoice with the Carta Porte supplement and the pedimento from your customs broker; on the U.S. side, your broker's documents. If anything is missing, we tell you before scheduling."
+        }
+      },
+      {
+        "pregunta": {
+          "es": "¿Manejan carga HAZMAT? ¿Qué claves UN?",
+          "en": "Do you haul HAZMAT? Which UN numbers?"
+        },
+        "respuesta": {
+          "es": "Sí, con la documentación y placas que exige la norma, y se cotiza por separado. Claves UN que manejamos: lista por confirmar con Roelca. Si tu clave no aparece, escríbenos y lo revisamos.",
+          "en": "Yes, with the documents and placards required by regulation, quoted separately. UN numbers we handle: list to be confirmed by Roelca. If yours isn't listed, message us and we'll check."
+        }
+      },
+      {
+        "pregunta": {
+          "es": "¿Cuál es su horario?",
+          "en": "What are your hours?"
+        },
+        "respuesta": {
+          "es": "Nuestra oficina atiende de 8:30 a 19:00 hrs. Fuera de horario o para urgencias, escríbenos por WhatsApp.",
+          "en": "Our office is open from 8:30 am to 7:00 pm. After hours or for urgent needs, message us on WhatsApp."
+        }
+      },
+      {
+        "pregunta": {
+          "es": "¿Cómo aplico para trabajar en Roelca?",
+          "en": "How do I apply to work at Roelca?"
+        },
+        "respuesta": {
+          "es": "En Bolsa de trabajo ves las vacantes y envías tu currículum. Si no ves tu puesto, aplica a la bolsa general y te contactamos.",
+          "en": "In Careers you see the openings and send your résumé. If you don't see your position, apply to the general pool and we'll contact you."
+        }
+      },
+      {
+        "pregunta": {
+          "es": "¿Dan constancias laborales o comerciales?",
+          "en": "Do you issue employment or commercial letters?"
+        },
+        "respuesta": {
+          "es": "Sí. Pídelas en «Constancias», al pie de la página, con los datos de la persona o empresa. Recursos Humanos o administración los revisa y, de haber existido la relación, te envía la constancia.",
+          "en": "Yes. Request them under \"Employment and commercial letters\", at the bottom of the page, with the details of the person or company. Human Resources or administration reviews them and, if the relationship existed, sends you the letter."
+        }
+      }
+    ]
+  },
+  "contacto": {
+    "etiqueta": {
+      "es": "CONTACTO",
+      "en": "CONTACT"
+    },
+    "titulo": {
+      "es": "¿Tienes alguna urgencia?",
+      "en": "Got something urgent?"
+    },
+    "mensaje": {
+      "es": "Escríbenos y juntos encontramos la solución.",
+      "en": "Message us and together we'll find the solution."
+    },
+    "boton": {
+      "es": "Escríbenos por WhatsApp",
+      "en": "Message us on WhatsApp"
+    },
+    "mensajeWhatsApp": {
+      "es": "Hola Roelca, ¿me podrían apoyar con un servicio?",
+      "en": "Hi Roelca, could you help me with a service?"
+    },
+    "oficina": {
+      "es": "Oficina y patio",
+      "en": "Office and yard"
+    },
+    "direccion": {
+      "es": "Mar de las Antillas #947, Col. La Paz, Nuevo Laredo, Tamaulipas, C.P. 88290",
+      "en": "Mar de las Antillas #947, Col. La Paz, Nuevo Laredo, Tamaulipas, C.P. 88290"
+    },
+    "horario": {
+      "es": "WhatsApp +52 867 196 4690 · Oficina: 8:30 a 19:00 hrs",
+      "en": "WhatsApp +52 867 196 4690 · Office: 8:30 am to 7:00 pm"
+    },
+    "oficinaTitulo": {
+      "es": "Roelca · Oficina y patio",
+      "en": "Roelca · Office and yard"
+    },
+    "oficinaTexto": {
+      "es": "Mar de las Antillas #947, Col. La Paz, Nuevo Laredo, Tamaulipas, C.P. 88290. Oficina de 8:30 a 19:00 hrs. De aquí salen nuestras unidades.",
+      "en": "Mar de las Antillas #947, Col. La Paz, Nuevo Laredo, Tamaulipas, C.P. 88290. Office open 8:30 am to 7:00 pm. Our trucks dispatch from here."
+    },
+    "puente3Titulo": {
+      "es": "Puente III · Comercio Mundial",
+      "en": "World Trade Bridge (Puente III)"
+    },
+    "puente3Texto": {
+      "es": "Puente de carga entre Nuevo Laredo y Laredo, TX, para despacho por la aduana de Laredo.",
+      "en": "Cargo bridge between Nuevo Laredo and Laredo, TX, cleared through Laredo customs."
+    },
+    "colombiaTitulo": {
+      "es": "Puente Colombia",
+      "en": "Colombia Bridge"
+    },
+    "colombiaTexto": {
+      "es": "Puente de carga Colombia–Solidaridad, al noroeste de Nuevo Laredo, para despacho por la aduana de Colombia.",
+      "en": "Colombia–Solidarity cargo bridge, northwest of Nuevo Laredo, cleared through Colombia customs."
+    },
+    "nota": {
+      "es": "Los enlaces abren Google Maps en una pestaña nueva. \"Ver tráfico ahora\" abre el puente con la capa de tráfico encendida.",
+      "en": "Links open Google Maps in a new tab. \"See live traffic\" opens the bridge with the traffic layer on."
+    }
+  },
+  "empleo": {
+    "etiqueta": {
+      "es": "BOLSA DE TRABAJO",
+      "en": "CAREERS"
+    },
+    "titulo": {
+      "es": "Trabaja con nosotros.",
+      "en": "Work with us."
+    },
+    "sinVacantes": {
+      "es": "Por ahora no hay vacantes publicadas. Envía tu currículum a nuestra bolsa general y te contactamos.",
+      "en": "There are no open positions right now. Send your résumé to our general pool and we'll contact you."
+    },
+    "vacantes": []
+  },
+  "pie": {
+    "derechos": {
+      "es": "© Roelcainc, S.A. de C.V. · Transporte y Logística Internacional · Desde 2009",
+      "en": "© Roelcainc, S.A. de C.V. · ROELCA INC · International Transportation and Logistics · Since 2009"
+    }
+  }
+}

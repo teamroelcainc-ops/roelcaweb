@@ -9,7 +9,8 @@ import { EMPTY_JOB_APPLICATION, RESUME_ACCEPT, jobApplicationSchema } from '../a
 import type { JobApplication } from '../applicationSchema';
 import { submitJobApplication } from '../services/jobsService';
 import { buildApplicationFormData } from '../utils/applicationFormData';
-import { DRIVER_DOCUMENTS, GENERAL_POOL_POSITION, VACANCIES, isDriverPosition } from '../vacancies';
+import { useVacancies } from '../hooks/useVacancies';
+import { DRIVER_DOCUMENTS, GENERAL_POOL_POSITION, isDriverPosition } from '../vacancies';
 import './JobApplicationForm.css';
 
 type JobApplicationFormProps = {
@@ -76,6 +77,7 @@ const JobApplicationForm = ({ initialPosition }: JobApplicationFormProps) => {
   const [outcome, setOutcome] = useState<SubmitOutcome | null>(null);
   /** Cambia en cada envío correcto: es la key del campo de archivo, que no se puede vaciar de otra forma. */
   const [sentCount, setSentCount] = useState(0);
+  const vacancies = useVacancies();
   const {
     control,
     register,
@@ -122,7 +124,7 @@ const JobApplicationForm = ({ initialPosition }: JobApplicationFormProps) => {
           <label className="field">
             {t(TEXT.position)}
             <select {...errorProps('position')} {...register('position')}>
-              {VACANCIES.map((vacancy) => (
+              {vacancies.map((vacancy) => (
                 <option key={vacancy.id} value={vacancy.position.es}>
                   {t(vacancy.position)}
                 </option>

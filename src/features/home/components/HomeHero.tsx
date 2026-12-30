@@ -1,6 +1,7 @@
 import { SECTION_IDS } from '../../../shared/constants/site';
 import { useLanguage } from '../../../shared/i18n/LanguageContext';
 import type { BilingualText } from '../../../shared/i18n/language';
+import { useSiteContent } from '../../../shared/siteContent/SiteContentContext';
 import ShipmentSampleCard from './ShipmentSampleCard';
 import './HomeHero.css';
 
@@ -13,16 +14,18 @@ const TEXT = {
 
 const HomeHero = () => {
   const { t } = useLanguage();
+  // Lo publicado en RoelcApp → «Página Web» (si no hay, el texto de siempre).
+  const text = useSiteContent().home ?? TEXT;
 
   return (
     <section className="home-hero" id={SECTION_IDS.home}>
       <div className="home-hero__grid wrap">
         <div>
-          <h1 className="home-hero__title">{t(TEXT.title)}</h1>
-          <p className="home-hero__tagline">{t(TEXT.tagline)}</p>
-          <p className="home-hero__established">{t(TEXT.established)}</p>
+          <h1 className="home-hero__title">{t(text.title)}</h1>
+          {t(text.tagline) && <p className="home-hero__tagline">{t(text.tagline)}</p>}
+          {t(text.established) && <p className="home-hero__established">{t(text.established)}</p>}
           <a className="button home-hero__quote" href={`#${SECTION_IDS.portal}`}>
-            {t(TEXT.quote)}
+            {t(text.quote)}
           </a>
         </div>
 

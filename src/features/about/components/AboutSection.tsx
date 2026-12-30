@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { SECTION_IDS } from '../../../shared/constants/site';
 import { useLanguage } from '../../../shared/i18n/LanguageContext';
 import type { BilingualText } from '../../../shared/i18n/language';
+import { useSiteContent } from '../../../shared/siteContent/SiteContentContext';
+import type { AboutContent } from '../../../shared/siteContent/siteContentSchema';
 import './AboutSection.css';
 
 const TOPICS = [
@@ -31,8 +33,6 @@ const TOPICS = [
   },
 ] as const satisfies readonly { id: string; label: BilingualText; body: BilingualText }[];
 
-type TopicId = (typeof TOPICS)[number]['id'];
-
 const TEXT = {
   eyebrow: { es: 'NOSOTROS', en: 'ABOUT US' },
   title: {
@@ -42,25 +42,30 @@ const TEXT = {
   topicGroup: { es: 'Sobre Roelca', en: 'About Roelca' },
 } satisfies Record<string, BilingualText>;
 
+/** El texto de siempre: se muestra mientras no haya nada publicado desde RoelcApp → «Página Web». */
+const DEFAULT_ABOUT: AboutContent = { eyebrow: TEXT.eyebrow, title: TEXT.title, topics: TOPICS };
+
 const AboutSection = () => {
   const { t } = useLanguage();
-  const [activeTopicId, setActiveTopicId] = useState<TopicId>('story');
+  const content = useSiteContent().about ?? DEFAULT_ABOUT;
+  // Los temas los puede cambiar el Admin: se elige por posición (el primero, abierto).
+  const [activeIndex, setActiveIndex] = useState(0);
 
-  const activeTopic = TOPICS.find((topic) => topic.id === activeTopicId) ?? TOPICS[0];
+  const activeTopic = content.topics[activeIndex] ?? content.topics[0];
 
   return (
     <section className="band" id={SECTION_IDS.about}>
       <div className="wrap">
-        <p className="eyebrow">{t(TEXT.eyebrow)}</p>
-        <h2 className="section-title">{t(TEXT.title)}</h2>
+        {t(content.eyebrow) && <p className="eyebrow">{t(content.eyebrow)}</p>}
+        <h2 className="section-title">{t(content.title)}</h2>
 
         <div aria-label={t(TEXT.topicGroup)} className="about__topics" role="group">
-          {TOPICS.map((topic) => (
+          {content.topics.map((topic, index) => (
             <button
-              aria-pressed={topic.id === activeTopicId}
-              className={`about__topic${topic.id === activeTopicId ? ' about__topic--active' : ''}`}
-              key={topic.id}
-              onClick={() => setActiveTopicId(topic.id)}
+              aria-pressed={index === activeIndex}
+              className={`about__topic${index === activeIndex ? ' about__topic--active' : ''}`}
+              key={topic.label.es}
+              onClick={() => setActiveIndex(index)}
               type="button"
             >
               {t(topic.label)}
@@ -69,7 +74,7 @@ const AboutSection = () => {
         </div>
 
         <p aria-live="polite" className="about__body">
-          {t(activeTopic.body)}
+          {activeTopic ? t(activeTopic.body) : ''}
         </p>
       </div>
     </section>

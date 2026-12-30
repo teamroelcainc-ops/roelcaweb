@@ -18,7 +18,7 @@ const SectionHeading = ({ title, lead }: SectionHeadingProps) => {
         </span>
         <span aria-hidden="true">{rest}</span>
       </h2>
-      <p className="section-lead">{lead}</p>
+      {lead && <p className="section-lead">{lead}</p>}
     </>
   );
 };

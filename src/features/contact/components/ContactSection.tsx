@@ -1,6 +1,7 @@
 import { SECTION_IDS } from '../../../shared/constants/site';
 import { useLanguage } from '../../../shared/i18n/LanguageContext';
 import type { BilingualText } from '../../../shared/i18n/language';
+import { useSiteContent } from '../../../shared/siteContent/SiteContentContext';
 import { buildWhatsAppUrl } from '../../../shared/utils/buildWhatsAppUrl';
 import LocationCard from './LocationCard';
 import './ContactSection.css';
@@ -32,7 +33,7 @@ const TEXT = {
 } satisfies Record<string, BilingualText>;
 
 type Location = {
-  id: string;
+  id: 'office' | 'worldTradeBridge' | 'colombiaBridge';
   title: BilingualText;
   description: BilingualText;
   primaryLabel: BilingualText;
@@ -78,41 +79,53 @@ const LOCATIONS: readonly Location[] = [
 
 const ContactSection = () => {
   const { t } = useLanguage();
+  // Textos, dirección y ubicaciones los publica el Admin en RoelcApp → «Página Web». El número de WhatsApp y los
+  // enlaces de los puentes no cambian; el mapa de la oficina busca la dirección publicada.
+  const published = useSiteContent().contact;
+  const text = { ...TEXT, ...published };
+  const address = published ? t(published.address) : OFFICE_ADDRESS;
+  const officeQuery = published ? encodeURIComponent(published.address.es) : OFFICE_MAP_QUERY;
+  const locations = LOCATIONS.map((location) => {
+    const override = published?.locations[location.id];
+    const officeLinks =
+      location.id === 'office' && published ? { primaryUrl: mapSearchUrl(officeQuery), directionsUrl: mapDirectionsUrl(officeQuery) } : {};
+    return { ...location, ...override, ...officeLinks };
+  });
 
   return (
     <section className="band" id={SECTION_IDS.contact}>
       <div className="wrap">
-        <p className="eyebrow">{t(TEXT.eyebrow)}</p>
-        <h2 className="section-title">{t(TEXT.title)}</h2>
+        {t(text.eyebrow) && <p className="eyebrow">{t(text.eyebrow)}</p>}
+        <h2 className="section-title">{t(text.title)}</h2>
 
         <div className="contact__call">
-          <p className="contact__lead">{t(TEXT.lead)}</p>
-          <a className="button button--whatsapp" href={buildWhatsAppUrl(t(TEXT.whatsAppMessage))} rel="noopener" target="_blank">
-            {t(TEXT.whatsApp)}
+          {t(text.lead) && <p className="contact__lead">{t(text.lead)}</p>}
+          <a className="button button--whatsapp" href={buildWhatsAppUrl(t(text.whatsAppMessage))} rel="noopener" target="_blank">
+            {t(text.whatsApp)}
           </a>
         </div>
 
         <address className="contact__office">
           <span>
-            <b>{t(TEXT.office)}</b> · {OFFICE_ADDRESS}
+            <b>{t(text.office)}</b> · {address}
           </span>
-          <span>{t(TEXT.hours)}</span>
+          {t(text.hours) && <span>{t(text.hours)}</span>}
         </address>
 
         <ul className="contact__locations">
-          {LOCATIONS.map((location) => (
+          {locations.map((location) => (
             <li key={location.id}>
               <LocationCard
                 description={t(location.description)}
                 primaryLink={{ label: t(location.primaryLabel), url: location.primaryUrl }}
-                secondaryLink={{ label: t(TEXT.directions), url: location.directionsUrl }}
+                secondaryLink={{ label: t(text.directions), url: location.directionsUrl }}
                 title={t(location.title)}
               />
             </li>
           ))}
         </ul>
 
-        <p className="contact__hint">{t(TEXT.mapsHint)}</p>
+        {t(text.mapsHint) && <p className="contact__hint">{t(text.mapsHint)}</p>}
       </div>
     </section>
   );

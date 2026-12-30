@@ -12,6 +12,7 @@ import QuoteContactForm from './QuoteContactForm';
 import QuoteResult from './QuoteResult';
 import type { QuoteOutcome } from './QuoteResult';
 import ServiceConfigurator from './ServiceConfigurator';
+import { useSiteContent } from '../../../shared/siteContent/SiteContentContext';
 import './QuoteSection.css';
 
 const TEXT = {
@@ -40,6 +41,8 @@ type Notice = 'added' | 'cleared';
 
 const QuoteSection = () => {
   const { language, t } = useLanguage();
+  // Título y nota los puede cambiar el Admin en RoelcApp → «Página Web»; el formulario, no.
+  const text = { ...TEXT, ...useSiteContent().quote };
   const { request } = useQuoteStart();
   const [services, setServices] = useState<readonly QuotedService[]>([]);
   const [notice, setNotice] = useState<Notice | null>(null);
@@ -95,8 +98,8 @@ const QuoteSection = () => {
   return (
     <section className="band quote" id={SECTION_IDS.portal}>
       <div className="wrap">
-        <p className="eyebrow eyebrow--on-dark">{t(TEXT.eyebrow)}</p>
-        <h2 className="section-title">{t(TEXT.title)}</h2>
+        {t(text.eyebrow) && <p className="eyebrow eyebrow--on-dark">{t(text.eyebrow)}</p>}
+        <h2 className="section-title">{t(text.title)}</h2>
 
         <div className="quote__card">
           <div className="quote__card-header">
@@ -105,7 +108,7 @@ const QuoteSection = () => {
               {t(TEXT.clear)}
             </button>
           </div>
-          <p className="quote__hint">{t(TEXT.configureHint)}</p>
+          {t(text.configureHint) && <p className="quote__hint">{t(text.configureHint)}</p>}
 
           {/* Con `key`, cada pedido desde una tarjeta de «Servicio» abre el formulario de nuevo con ese servicio. */}
           <ServiceConfigurator initialServiceType={initialServiceType} key={configuratorKey} onAdd={addService} />

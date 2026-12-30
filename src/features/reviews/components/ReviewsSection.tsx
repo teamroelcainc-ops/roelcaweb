@@ -1,6 +1,7 @@
 import { SECTION_IDS } from '../../../shared/constants/site';
 import { useLanguage } from '../../../shared/i18n/LanguageContext';
 import type { BilingualText } from '../../../shared/i18n/language';
+import { useSiteContent } from '../../../shared/siteContent/SiteContentContext';
 import { formatMonthYear } from '../../../shared/utils/formatMonthYear';
 import { useReviews } from '../hooks/useReviews';
 import { MAX_RATING } from '../reviewsSchema';
@@ -15,6 +16,8 @@ const TEXT = {
 /** Opiniones que Gerencia aprobó. Como en la página actual, la sección no aparece si no hay ninguna. */
 const ReviewsSection = () => {
   const { language, t } = useLanguage();
+  // Título publicado en RoelcApp → «Página Web»; las opiniones vienen de Google.
+  const heading = { ...TEXT, ...useSiteContent().reviews };
   const reviews = useReviews();
 
   if (reviews.length === 0) return null;
@@ -22,8 +25,8 @@ const ReviewsSection = () => {
   return (
     <section className="band" id={SECTION_IDS.reviews}>
       <div className="wrap">
-        <p className="eyebrow">{t(TEXT.eyebrow)}</p>
-        <h2 className="section-title">{t(TEXT.title)}</h2>
+        {t(heading.eyebrow) && <p className="eyebrow">{t(heading.eyebrow)}</p>}
+        <h2 className="section-title">{t(heading.title)}</h2>
 
         <ul className="reviews__grid">
           {reviews.map((review) => (

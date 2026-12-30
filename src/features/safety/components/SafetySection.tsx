@@ -2,6 +2,8 @@ import SectionHeading from '../../../shared/components/SectionHeading';
 import { SECTION_IDS } from '../../../shared/constants/site';
 import { useLanguage } from '../../../shared/i18n/LanguageContext';
 import type { BilingualText } from '../../../shared/i18n/language';
+import { useSiteContent } from '../../../shared/siteContent/SiteContentContext';
+import type { SafetyContent } from '../../../shared/siteContent/siteContentSchema';
 import './SafetySection.css';
 
 const STEPS: readonly { title: BilingualText; description: BilingualText }[] = [
@@ -51,17 +53,22 @@ const TEXT = {
   step: { es: 'Paso', en: 'Step' },
 } satisfies Record<string, BilingualText>;
 
+/** El texto de siempre: se muestra mientras no haya nada publicado desde RoelcApp → «Página Web». */
+const DEFAULT_SAFETY: SafetyContent = { title: TEXT.title, lead: TEXT.lead, steps: STEPS };
+
 const SafetySection = () => {
   const { t } = useLanguage();
+  const content = useSiteContent().safety ?? DEFAULT_SAFETY;
 
   return (
     <section className="band" id={SECTION_IDS.security}>
       <div className="wrap">
-        <SectionHeading lead={t(TEXT.lead)} title={t(TEXT.title)} />
+        <SectionHeading lead={t(content.lead)} title={t(content.title)} />
 
         <ol className="safety__steps">
-          {STEPS.map((step, index) => (
-            <li className="safety__step" key={step.title.es}>
+          {content.steps.map((step, index) => (
+            // El Admin puede repetir títulos: la posición es su identidad.
+            <li className="safety__step" key={index}>
               <b className="safety__step-number">
                 {t(TEXT.step)} {index + 1}
               </b>
