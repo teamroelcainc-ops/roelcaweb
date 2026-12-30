@@ -4,7 +4,7 @@ Este zip es del SITIO WEB (repo roelcaweb). No va en Roelca-app.
 
 Pedido: que el Admin cambie los apartados de la página desde la app, sin tocar código.
 
-- Nueva ruta **`GET /api/contenido`**: trae lo que se publicó en RoelcApp → Configuración → «Página Web» (función pública de solo lectura `contenidoWeb`) y lo guarda **2 minutos** en Cloudflare.
+- Nueva ruta **`GET /api/contenido`**: trae lo que se publicó en RoelcApp → Configuración → «Página Web» (función de solo lectura `contenidoWeb`, callable como la del rastreo; necesita RoelcApp V01180 desplegada) y lo guarda **2 minutos** en Cloudflare.
 - La página lo pide **una vez** al abrir. Si no llega o viene mal, cada sección se queda con su **texto de siempre**.
 - Todo se pinta como texto, nunca como HTML.
 - Por sí solo no cambia nada visible: «Servicio» lo usa en el zip 2 (`roelcaweb-servicio-editable.zip`).
