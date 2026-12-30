@@ -11,12 +11,16 @@ export async function onRequestPost({ request, env }) {
   const f = folio('COT');
   const lista = servicios.map((s, i) => `<li><b>${esc(en ? s.leyenda_en : s.leyenda_es)}</b>${s.detalle ? `<br><span style="color:#555;white-space:pre-line">${esc(s.detalle)}</span>` : ''}</li>`).join('');
 
+  // El WhatsApp del cliente llega con su lada (+52 / +1): se abre directo en WhatsApp desde el correo.
+  const digitosWhatsApp = String(c.whatsapp).replace(/\D/g, '');
+  const whatsAppCliente = digitosWhatsApp.length >= 11 ? `<a href="https://wa.me/${digitosWhatsApp}">${esc(c.whatsapp)}</a>` : esc(c.whatsapp);
+
   // 1) Aviso interno a Roelca
   await sendMail(env, {
     to: (env.MAIL_COTIZACIONES || 'cotizaciones@roelca.com').split(','),
     replyTo: c.correo,
     subject: `Nueva cotización ${f} · ${c.empresa || c.nombre} · ${servicios.length} servicio(s)`,
-    html: `<h2>Cotización ${f}</h2><p><b>${esc(c.nombre)}</b> ${c.empresa ? '· ' + esc(c.empresa) : ''}<br>Correo: ${esc(c.correo)}<br>WhatsApp: ${esc(c.whatsapp)}<br>Idioma: ${en ? 'inglés' : 'español'}</p><ol>${lista}</ol>`,
+    html: `<h2>Cotización ${f}</h2><p><b>${esc(c.nombre)}</b> ${c.empresa ? '· ' + esc(c.empresa) : ''}<br>Correo: ${esc(c.correo)}<br>WhatsApp: ${whatsAppCliente}<br>Idioma: ${en ? 'inglés' : 'español'}</p><ol>${lista}</ol>`,
   });
   // 2) Confirmación al cliente. Pedido de Roelca: «te enviará la cotización» (no «el precio») y «¿Te urge?» con su WhatsApp.
   const whatsApp = '<a href="https://wa.me/528671964690">+52 867 196 4690</a>';

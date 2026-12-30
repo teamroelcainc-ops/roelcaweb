@@ -15,6 +15,12 @@ const stubServer = (quoteResponse: () => Response) => {
   return fetchMock;
 };
 
+/** El cuerpo que se mandó a /api/cotizacion. */
+const quoteBody = (fetchMock: ReturnType<typeof stubServer>): { contacto: { whatsapp: string } } => {
+  const call = fetchMock.mock.calls.find(([input]) => String(input).includes(API_ROUTES.quote)) as unknown[] | undefined;
+  return JSON.parse(String((call?.[1] as RequestInit | undefined)?.body ?? '{}')) as { contacto: { whatsapp: string } };
+};
+
 const addImportCrossing = async (user: ReturnType<typeof userEvent.setup>) => {
   await user.click(screen.getByRole('button', { name: 'Cruce' }));
   await user.click(screen.getByRole('button', { name: 'Importación' }));
@@ -89,8 +95,24 @@ describe('Cotizador', () => {
       'Un ejecutivo de Roelca te enviará la cotización en breve. ¿Te urge? Mándanos un WhatsApp al +52 867 196 4690.',
     );
     expect(fetchMock.mock.calls.filter(([input]) => String(input).includes(API_ROUTES.quote))).toHaveLength(1);
+    // Pedido de Roelca: el WhatsApp llega con la lada del país (empieza en México).
+    expect(quoteBody(fetchMock).contacto.whatsapp).toBe('+52 867 123 4567');
     // La cotización enviada se vacía: los datos de contacto ya no están.
     expect(screen.queryByLabelText('Nombre')).not.toBeInTheDocument();
+  });
+
+  it('con +1 (USA/Canadá) el WhatsApp llega con esa lada', async () => {
+    const fetchMock = stubServer(() => jsonResponse({ folio: 'RC-2026-0043' }));
+    const user = userEvent.setup();
+    renderWithProviders(<QuoteSection />);
+    await addImportCrossing(user);
+    await fillContact(user);
+    await user.selectOptions(screen.getByLabelText('Lada del país'), '+1');
+
+    await user.click(screen.getByRole('button', { name: 'Solicitar cotización' }));
+
+    await screen.findByRole('status');
+    expect(quoteBody(fetchMock).contacto.whatsapp).toBe('+1 867 123 4567');
   });
 
   it('si el correo no sale, ofrece mandar la cotización por WhatsApp', async () => {

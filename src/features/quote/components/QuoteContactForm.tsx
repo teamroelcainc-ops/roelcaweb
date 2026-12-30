@@ -1,9 +1,10 @@
 import { zodResolver } from '@hookform/resolvers/zod';
+import { useId } from 'react';
 import { useForm } from 'react-hook-form';
 import { useFieldErrors } from '../../../shared/forms/useFieldErrors';
 import { useLanguage } from '../../../shared/i18n/LanguageContext';
 import type { BilingualText } from '../../../shared/i18n/language';
-import { EMPTY_QUOTE_CONTACT, quoteContactSchema } from '../contactSchema';
+import { COUNTRY_CODES, COUNTRY_CODE_LABELS, EMPTY_QUOTE_CONTACT, quoteContactSchema } from '../contactSchema';
 import type { QuoteContact } from '../contactSchema';
 import './QuoteContactForm.css';
 
@@ -20,6 +21,7 @@ const TEXT = {
   email: { es: 'Correo', en: 'Email' },
   emailPlaceholder: { es: 'Aquí te llega tu cotización', en: 'Your quote will arrive here' },
   whatsappPlaceholder: { es: '10 dígitos', en: '10 digits' },
+  countryCode: { es: 'Lada del país', en: 'Country code' },
   submit: { es: 'Solicitar cotización', en: 'Request a quote' },
   services: { es: 'servicios', en: 'services' },
   sending: { es: 'Enviando…', en: 'Sending…' },
@@ -31,17 +33,25 @@ const ERROR_MESSAGES: Record<string, BilingualText> = {
   emailRequired: { es: 'Escribe tu correo.', en: 'Enter your email.' },
   emailInvalid: { es: 'Revisa el correo: le falta algo.', en: 'Check the email address: something is missing.' },
   whatsappRequired: { es: 'Escribe tu WhatsApp.', en: 'Enter your WhatsApp number.' },
-  whatsappInvalid: { es: 'El WhatsApp lleva al menos 10 dígitos.', en: 'The WhatsApp number needs at least 10 digits.' },
+  whatsappInvalid: {
+    es: 'Escribe los 10 dígitos de tu WhatsApp (la lada se elige a la izquierda).',
+    en: 'Enter the 10 digits of your WhatsApp number (pick the country code on the left).',
+  },
   tooLong: { es: 'Es demasiado largo.', en: 'This is too long.' },
 };
 
 const QuoteContactForm = ({ serviceCount, onSubmit }: QuoteContactFormProps) => {
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
+  const whatsappId = useId();
+  // Empieza en México; quien ve la página en inglés suele ser de Estados Unidos o Canadá.
   const {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
-  } = useForm<QuoteContact>({ resolver: zodResolver(quoteContactSchema), defaultValues: EMPTY_QUOTE_CONTACT });
+  } = useForm<QuoteContact>({
+    resolver: zodResolver(quoteContactSchema),
+    defaultValues: { ...EMPTY_QUOTE_CONTACT, countryCode: language === 'en' ? '+1' : '+52' },
+  });
 
   const submitLabel = serviceCount > 1 ? `${t(TEXT.submit)} (${serviceCount} ${t(TEXT.services)})` : t(TEXT.submit);
 
@@ -79,17 +89,27 @@ const QuoteContactForm = ({ serviceCount, onSubmit }: QuoteContactFormProps) => 
             {renderError('email')}
           </label>
 
-          <label className="field">
-            WhatsApp
-            <input
-              autoComplete="tel"
-              placeholder={t(TEXT.whatsappPlaceholder)}
-              type="tel"
-              {...errorProps('whatsapp')}
-              {...register('whatsapp')}
-            />
+          <div className="field">
+            <label htmlFor={whatsappId}>WhatsApp</label>
+            <div className="quote-contact__phone">
+              <select aria-label={t(TEXT.countryCode)} {...register('countryCode')}>
+                {COUNTRY_CODES.map((code) => (
+                  <option key={code} value={code}>
+                    {t(COUNTRY_CODE_LABELS[code])}
+                  </option>
+                ))}
+              </select>
+              <input
+                autoComplete="tel-national"
+                id={whatsappId}
+                placeholder={t(TEXT.whatsappPlaceholder)}
+                type="tel"
+                {...errorProps('whatsapp')}
+                {...register('whatsapp')}
+              />
+            </div>
             {renderError('whatsapp')}
-          </label>
+          </div>
         </div>
       </fieldset>
 

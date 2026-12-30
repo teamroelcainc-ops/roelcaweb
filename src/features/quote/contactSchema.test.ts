@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { quoteContactSchema } from './contactSchema';
+import { quoteContactSchema, whatsappWithCode } from './contactSchema';
 
-const valid = { name: ' Ana Pérez ', company: '', email: ' ana@empresa.com ', whatsapp: '867 196 4690' };
+const valid = { name: ' Ana Pérez ', company: '', email: ' ana@empresa.com ', countryCode: '+52', whatsapp: '867 196 4690' };
 
 const firstError = (input: unknown): string | undefined => {
   const result = quoteContactSchema.safeParse(input);
@@ -10,7 +10,13 @@ const firstError = (input: unknown): string | undefined => {
 
 describe('datos de contacto de la cotización', () => {
   it('acepta datos correctos y quita los espacios de los extremos', () => {
-    expect(quoteContactSchema.parse(valid)).toEqual({ name: 'Ana Pérez', company: '', email: 'ana@empresa.com', whatsapp: '867 196 4690' });
+    expect(quoteContactSchema.parse(valid)).toEqual({
+      name: 'Ana Pérez',
+      company: '',
+      email: 'ana@empresa.com',
+      countryCode: '+52',
+      whatsapp: '867 196 4690',
+    });
   });
 
   it('la empresa es opcional; nombre, correo y WhatsApp no', () => {
@@ -24,8 +30,21 @@ describe('datos de contacto de la cotización', () => {
     expect(firstError({ ...valid, email: 'ana empresa.com' })).toBe('emailInvalid');
   });
 
-  it('WhatsApp: al menos 10 dígitos, con o sin lada, espacios o guiones', () => {
+  it('WhatsApp: 10 dígitos, con o sin la lada repetida, espacios o guiones', () => {
     expect(firstError({ ...valid, whatsapp: '867196' })).toBe('whatsappInvalid');
+    expect(firstError({ ...valid, whatsapp: '867 196 46901' })).toBe('whatsappInvalid');
     expect(firstError({ ...valid, whatsapp: '+52 (867) 196-4690' })).toBeUndefined();
+    expect(firstError({ ...valid, countryCode: '+1', whatsapp: '1 (956) 123-4567' })).toBeUndefined();
+    expect(firstError({ ...valid, countryCode: '+44' })).toBeDefined();
+  });
+
+  // Pedido de Roelca: +52 para México, +1 para Estados Unidos y Canadá.
+  it('el WhatsApp se escribe con su lada y no la duplica', () => {
+    expect(whatsappWithCode('(867) 196-4690', '+52')).toBe('+52 867 196 4690');
+    expect(whatsappWithCode('+52 867 196 4690', '+52')).toBe('+52 867 196 4690');
+    expect(whatsappWithCode('+52 1 867 196 4690', '+52')).toBe('+52 867 196 4690');
+    expect(whatsappWithCode('956 123 4567', '+1')).toBe('+1 956 123 4567');
+    expect(whatsappWithCode('+1 956 123 4567', '+1')).toBe('+1 956 123 4567');
+    expect(whatsappWithCode('12345', '+52')).toBeNull();
   });
 });

@@ -16,6 +16,30 @@
   padding: 0 6px;
 }
 
+/* El WhatsApp con la lada del país a la izquierda (pedido de Roelca). */
+.quote-contact__phone {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: minmax(0, 10rem) minmax(0, 1fr);
+}
+
+.quote-contact__phone select {
+  cursor: pointer;
+  min-width: 0;
+  padding-right: 8px;
+}
+
+.quote-contact__phone input {
+  min-width: 0;
+}
+
+/* En teléfonos angostos la lada va arriba del número: así el número se ve completo. */
+@media (max-width: 420px) {
+  .quote-contact__phone {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .quote-contact__submit {
   width: 100%;
 }

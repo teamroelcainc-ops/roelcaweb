@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import christmasMascotUrl from '../../../assets/mascot-christmas.webp';
+import newYearMascotUrl from '../../../assets/mascot-new-year.webp';
 import regularMascotUrl from '../../../assets/mascot-regular.webp';
 import { useDialogs } from '../../../shared/dialogs/DialogsContext';
 import { useLanguage } from '../../../shared/i18n/LanguageContext';
@@ -7,6 +8,7 @@ import type { BilingualText } from '../../../shared/i18n/language';
 import { useRotatingFact } from '../hooks/useRotatingFact';
 import { findReply } from '../utils/findReply';
 import { seasonOf } from '../utils/season';
+import type { Season } from '../utils/season';
 import AssistantPanel from './AssistantPanel';
 import type { ChatMessage } from './AssistantPanel';
 import './Assistant.css';
@@ -15,6 +17,13 @@ const TEXT = {
   open: { es: 'Abrir el asistente Roelca', en: 'Open the Roelca assistant' },
   bubble: { es: '¡Hola! Soy tu asistente Roelca.', en: "Hi! I'm your Roelca assistant." },
 } satisfies Record<string, BilingualText>;
+
+/** El personaje de cada temporada (el de Año Nuevo lleva el gorro de 2027). */
+const MASCOT_BY_SEASON: Record<Season, string> = {
+  christmas: christmasMascotUrl,
+  newYear: newYearMascotUrl,
+  regular: regularMascotUrl,
+};
 
 /** Lo que tarda en contestar, para que se sienta como una conversación. */
 const REPLY_DELAY_MILLISECONDS = 450;
@@ -32,7 +41,7 @@ const Assistant = () => {
 
   const isOpen = activeDialog === 'assistant';
   const fact = useRotatingFact(isOpen);
-  const mascotUrl = seasonOf(new Date()) === 'christmas' ? christmasMascotUrl : regularMascotUrl;
+  const mascotUrl = MASCOT_BY_SEASON[seasonOf(new Date())];
 
   // Si la página se desmonta con una respuesta en camino, se cancela.
   useEffect(() => {

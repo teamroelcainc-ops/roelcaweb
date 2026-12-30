@@ -1,4 +1,5 @@
 import type { Language } from '../../../shared/i18n/language';
+import { whatsappWithCode } from '../contactSchema';
 import type { QuoteContact } from '../contactSchema';
 import type { QuotedService } from '../types';
 
@@ -17,7 +18,13 @@ export const buildQuoteRequest = (language: Language, services: readonly QuotedS
     // Roelca lee el detalle en español, sin importar el idioma del visitante.
     detalle: service.detail.es,
   })),
-  contacto: { nombre: contact.name, empresa: contact.company, correo: contact.email, whatsapp: contact.whatsapp },
+  contacto: {
+    nombre: contact.name,
+    empresa: contact.company,
+    correo: contact.email,
+    // Con la lada del país («+52 867 196 4690»), para que Roelca le escriba sin adivinar de dónde es.
+    whatsapp: whatsappWithCode(contact.whatsapp, contact.countryCode) ?? contact.whatsapp,
+  },
 });
 
 const DETAIL_INDENT = '\n   ';
