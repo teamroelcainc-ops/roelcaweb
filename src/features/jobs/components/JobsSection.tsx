@@ -3,6 +3,7 @@ import { SECTION_IDS } from '../../../shared/constants/site';
 import { useIsHashActive } from '../../../shared/hooks/useIsHashActive';
 import { useLanguage } from '../../../shared/i18n/LanguageContext';
 import type { BilingualText } from '../../../shared/i18n/language';
+import { isPreviewMode } from '../../../shared/preview/previewMode';
 import { useSiteContent } from '../../../shared/siteContent/SiteContentContext';
 import { useVacancies } from '../hooks/useVacancies';
 import { GENERAL_POOL_POSITION } from '../vacancies';
@@ -32,15 +33,18 @@ const JobsSection = () => {
   const published = useSiteContent().jobs;
   const text = published ? { ...TEXT, eyebrow: published.eyebrow, title: published.title, noVacancies: published.noVacancies } : TEXT;
   const vacancies = useVacancies();
-  const isVisible = useIsHashActive(SECTION_IDS.jobs);
+  const isLinkedTo = useIsHashActive(SECTION_IDS.jobs);
+  // En la vista previa de RoelcApp se muestra siempre, para poder editarla.
+  const isVisible = isLinkedTo || isPreviewMode();
   const sectionRef = useRef<HTMLElement>(null);
   /** Puesto del formulario abierto; null = cerrado. */
   const [applyingPosition, setApplyingPosition] = useState<string | null>(null);
 
   // La sección aparece DESPUÉS de que el navegador intentó ir a #empleo: hay que llevarlo ahí.
+  //   (En la vista previa no: se abriría la página directo en la Bolsa de trabajo.)
   useEffect(() => {
-    if (isVisible) sectionRef.current?.scrollIntoView({ block: 'start' });
-  }, [isVisible]);
+    if (isLinkedTo) sectionRef.current?.scrollIntoView({ block: 'start' });
+  }, [isLinkedTo]);
 
   if (!isVisible) return null;
 

@@ -1,0 +1,44 @@
+/* Vista previa para editar (dentro de RoelcApp → «Página Web»): un ✏️ en cada apartado. */
+.vista-previa :is(section[id], footer.site-footer) {
+  position: relative;
+}
+
+.vista-previa :is(section[id], footer.site-footer):hover {
+  outline: 2px dashed var(--color-accent);
+  outline-offset: -2px;
+}
+
+/* El apartado que se está editando en la app. */
+.vista-previa [data-editando] {
+  outline: 3px solid var(--color-accent);
+  outline-offset: -3px;
+}
+
+.edit-pencil {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 30;
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-accent);
+  color: var(--color-navy);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgb(11 18 32 / 25%);
+  cursor: pointer;
+}
+
+.edit-pencil:hover {
+  background: var(--color-brand-orange);
+}
+
+.edit-pencil:focus-visible {
+  outline: 3px solid var(--color-navy);
+  outline-offset: 2px;
+}

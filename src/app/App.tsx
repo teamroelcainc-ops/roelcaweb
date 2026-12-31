@@ -18,6 +18,8 @@ import DialogsProvider from '../shared/dialogs/DialogsProvider';
 import { useScrollToAddressSection } from '../shared/hooks/useScrollToAddressSection';
 import LanguageProvider from '../shared/i18n/LanguageProvider';
 import LiveDataProvider from '../shared/liveData/LiveDataProvider';
+import EditPencils from '../shared/preview/EditPencils';
+import { isPreviewMode } from '../shared/preview/previewMode';
 import QuoteStartProvider from '../shared/quoteStart/QuoteStartProvider';
 import SiteContentProvider from '../shared/siteContent/SiteContentProvider';
 import { IS_BROWSER } from '../shared/utils/environment';
@@ -25,6 +27,8 @@ import { IS_BROWSER } from '../shared/utils/environment';
 // Cada sección es una feature de src/features/. El avance de la migración está en code-notes.md.
 const App = () => {
   useScrollToAddressSection();
+  // Dentro de RoelcApp → «Página Web»: ✏️ en cada apartado y sin el asistente flotante (tapa los lápices).
+  const editing = isPreviewMode();
 
   return (
     <LanguageProvider>
@@ -47,7 +51,8 @@ const App = () => {
               </main>
               <SiteFooter />
               {/* El asistente depende de la fecha y de datos en vivo: solo existe en el navegador. */}
-              {IS_BROWSER && <Assistant />}
+              {IS_BROWSER && !editing && <Assistant />}
+              {editing && <EditPencils />}
               <CertificateDialog />
               <FeedbackDialog />
               <PrivacyDialog />
